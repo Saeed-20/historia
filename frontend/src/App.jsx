@@ -162,8 +162,15 @@ export default function App() {
         </div>
         {page === 'home' && !routePlayer && (<>
         <header className="hero">
-          <h1>Every World Cup.<br />Every <span className="rotating" key={wordIdx}>{ROTATING[wordIdx]}</span>.</h1>
-          <p>Every World Cup story — winner, top scorer, player of the tournament and best goalkeeper, all in one place.</p>
+          <p className="hero-kicker">Football History Archive · 1930 — 2022</p>
+          <h1 className="grunge-title">HISTORIA</h1>
+          <h2 className="grunge-sub"><span className="orange-line" /> Every World Cup</h2>
+          <p>The definitive chronicle of the greatest tournament on earth. Every final, every legend,
+            every goal and every match that changed football forever — 22 editions, 965 matches, {allPlayers.length.toLocaleString()} players.</p>
+          <div className="hero-ctas">
+            <button className="cta-black" onClick={() => go('/world-cup/1930')}>Start the journey →</button>
+            <button className="cta-link" onClick={() => go('/category/finals')}>View timeline ↗</button>
+          </div>
           <div className="search-wrap">
             <input className="search" placeholder="Search any player, team or year... e.g. Messi, 2022, Brazil"
               value={search} onChange={e => { setSearch(e.target.value); setSelectedPlayer(null); setCategory('all'); }} />
