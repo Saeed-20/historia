@@ -363,8 +363,12 @@ export default function App() {
                   <button className="row clickable match-row" key={m.id}
                     onClick={() => go(`/world-cup/${selected.year}/match/${m.id}`)}>
                     <span className="rank">{m.date ? m.date.slice(5) : ''}</span>
-                    <span className="row-main"><Flag team={m.team1} /> {m.team1} <strong>{m.ft ? `${m.ft[0]}–${m.ft[1]}` : 'vs'}</strong> <Flag team={m.team2} /> {m.team2}</span>
+                    <span className="row-main"><Flag team={m.team1} /> {m.team1} <strong>{m.et ? `${m.et[0]}–${m.et[1]}` : m.ft ? `${m.ft[0]}–${m.ft[1]}` : 'vs'}</strong> <Flag team={m.team2} /> {m.team2}</span>
                     <span className="muted">{m.group || m.round}{m.ground ? ` · ${m.ground}` : ''}</span>
+                    {((m.goals1||[]).length + (m.goals2||[]).length) > 0 &&
+                      <span className="match-goals">
+                        {[...(m.goals1||[]).map(g=>`${g.name} ${g.minute}'`), ...(m.goals2||[]).map(g=>`${g.name} ${g.minute}'`)].join(' · ')}
+                      </span>}
                   </button>
                 ))}
               </section>
@@ -408,7 +412,7 @@ export default function App() {
                 <div>
                   <p className="muted">{m.group || m.round} · FIFA World Cup {selected.year}</p>
                   <h2><Flag team={m.team1} /> {m.team1} vs <Flag team={m.team2} /> {m.team2}</h2>
-                  <p className="dp-final">{m.ft ? `${m.ft[0]} – ${m.ft[1]}` : 'Score unavailable'}
+                  <p className="dp-final">{m.et ? `${m.et[0]} – ${m.et[1]}` : m.ft ? `${m.ft[0]} – ${m.ft[1]}` : 'Score unavailable'}
                     {m.p ? ` · Penalties ${m.p[0]}–${m.p[1]}` : ''}{m.et ? ` · After extra time ${m.et[0]}–${m.et[1]}` : ''}</p>
                 </div>
               </div>
