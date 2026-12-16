@@ -115,3 +115,10 @@ footer { text-align: center; color: #7fa58c; margin-top: 36px; }
 .final-team { font-size: 34px; display: grid; gap: 6px; }
 .final-score { font-size: 54px; font-weight: 800; color: #f5c542; }
 .dp-nav { display: flex; justify-content: space-between; margin-top: 28px; gap: 12px; flex-wrap: wrap; }
+[data-theme="southafrica"] .sidebar { background: linear-gradient(180deg,#063d1e,#041f10); border-color:#f2c23088; }
+[data-theme="southafrica"] .logo, [data-theme="southafrica"] .detail-year, [data-theme="southafrica"] .card-year, [data-theme="southafrica"] .rank { color:#f2c230; }
+[data-theme="southafrica"] .hero { background: radial-gradient(650px 320px at 50% 0%, #f59e0b66, transparent), linear-gradient(135deg,#063d1e,#7c2d12); border-color:#f2c23088; }
+[data-theme="southafrica"] .hero h1 { background: linear-gradient(90deg,#f2c230,#fff7d6,#22c55e); -webkit-background-clip:text; background-clip:text; }
+[data-theme="southafrica"] .card, [data-theme="southafrica"] .panel, [data-theme="southafrica"] .detail { background: linear-gradient(160deg,#063d1e,#041f10); border-color:#f2c23066; }
+[data-theme="southafrica"] .card:hover, [data-theme="southafrica"] .nav.active { border-color:#f2c230; }
+[data-theme="southafrica"] .detail-page { background: radial-gradient(800px 400px at 50% 0%, #f59e0b44, transparent), #041f10; }
