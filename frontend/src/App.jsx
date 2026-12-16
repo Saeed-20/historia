@@ -41,6 +41,9 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [category, setCategory] = useState('all');
   const [theme, setTheme] = useState('royal');
+  const [wordIdx, setWordIdx] = useState(0);
+  const ROTATING = ['legends', 'champions', 'goals', 'stories'];
+  useEffect(() => { const t = setInterval(() => setWordIdx(i => (i + 1) % ROTATING.length), 2200); return () => clearInterval(t); }, []);
   const [page, setPage] = useState('home');
   const [tab, setTab] = useState('overview');
   const [source, setSource] = useState('');
@@ -104,7 +107,7 @@ export default function App() {
 
       <div className="main">
         <header className="hero">
-          <h1>Historia</h1>
+          <h1>Every World Cup.<br />Every <span className="rotating" key={wordIdx}>{ROTATING[wordIdx]}</span>.</h1>
           <p>Every World Cup story — winner, top scorer, player of the tournament and best goalkeeper, all in one place.</p>
           <div className="search-wrap">
             <input className="search" placeholder="Search any player, team or year... e.g. Messi, 2022, Brazil"
