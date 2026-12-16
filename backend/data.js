@@ -23,4 +23,139 @@ const worldCups = [
   { year:2018, host:"Russia", winner:"France", runnerUp:"Croatia", finalScore:"4-2", topScorer:"Harry Kane", topScorerGoals:6, playerOfTournament:"Luka Modric", bestGoalkeeper:"Thibaut Courtois" },
   { year:2022, host:"Qatar", winner:"Argentina", runnerUp:"France", finalScore:"3-3 (4-2 pens)", topScorer:"Kylian Mbappe", topScorerGoals:8, playerOfTournament:"Lionel Messi", bestGoalkeeper:"Emiliano Martinez" },
 ];
+const finalDetails = {
+  "1930": {
+    "winnerScorers": "Dorado, Cea, Iriarte, Castro",
+    "runnerUpScorers": "Peucelle, Stabile",
+    "redCards": null,
+    "summary": "Uruguay came from 2-1 down at half-time to win the first ever World Cup final at home."
+  },
+  "1934": {
+    "winnerScorers": "Orsi, Schiavio",
+    "runnerUpScorers": "Puc",
+    "redCards": null,
+    "summary": "Italy equalised late and won in extra time to lift the trophy in Rome."
+  },
+  "1938": {
+    "winnerScorers": "Colaussi (2), Piola (2)",
+    "runnerUpScorers": "Titkos, Sarosi",
+    "redCards": null,
+    "summary": "Italy defended their title, the first team to win back-to-back World Cups."
+  },
+  "1950": {
+    "winnerScorers": "Schiaffino, Ghiggia",
+    "runnerUpScorers": "Friaca",
+    "redCards": null,
+    "summary": "The Maracanazo: Uruguay shocked Brazil in front of a huge home crowd to steal the title."
+  },
+  "1954": {
+    "winnerScorers": "Morlock, Rahn (2)",
+    "runnerUpScorers": "Puskas, Czibor",
+    "redCards": null,
+    "summary": "The Miracle of Bern: West Germany came back from 2-0 down against the mighty Hungary."
+  },
+  "1958": {
+    "winnerScorers": "Vava (2), Pele (2), Zagallo",
+    "runnerUpScorers": "Liedholm, Simonsson",
+    "redCards": null,
+    "summary": "17-year-old Pele announced himself to the world as Brazil won their first title."
+  },
+  "1962": {
+    "winnerScorers": "Amarildo, Zito, Vava",
+    "runnerUpScorers": "Masopust",
+    "redCards": null,
+    "summary": "Brazil retained the trophy in Chile even without the injured Pele for most of the tournament."
+  },
+  "1966": {
+    "winnerScorers": "Hurst (3), Peters",
+    "runnerUpScorers": "Haller, Weber",
+    "redCards": null,
+    "summary": "Geoff Hurst scored the only World Cup final hat-trick as England won at Wembley."
+  },
+  "1970": {
+    "winnerScorers": "Pele, Gerson, Jairzinho, Carlos Alberto",
+    "runnerUpScorers": "Boninsegna",
+    "redCards": null,
+    "summary": "Brazil's legendary 1970 team finished with Carlos Alberto's famous team goal."
+  },
+  "1974": {
+    "winnerScorers": "Breitner (pen), Muller",
+    "runnerUpScorers": "Neeskens (pen)",
+    "redCards": null,
+    "summary": "West Germany beat Cruyff's Total Football Netherlands in Munich."
+  },
+  "1978": {
+    "winnerScorers": "Kempes (2), Bertoni",
+    "runnerUpScorers": "Nanninga",
+    "redCards": null,
+    "summary": "Argentina won at home in extra time, Kempes finishing as top scorer."
+  },
+  "1982": {
+    "winnerScorers": "Rossi, Tardelli, Altobelli",
+    "runnerUpScorers": "Breitner",
+    "redCards": null,
+    "summary": "Paolo Rossi completed his redemption story as Italy won their third title."
+  },
+  "1986": {
+    "winnerScorers": "Brown, Valdano, Burruchaga",
+    "runnerUpScorers": "Rummenigge, Voller",
+    "redCards": null,
+    "summary": "Maradona's Argentina survived a German comeback, Burruchaga scoring the late winner."
+  },
+  "1990": {
+    "winnerScorers": "Brehme (pen)",
+    "runnerUpScorers": "",
+    "redCards": null,
+    "summary": "A late Andreas Brehme penalty settled a tight final in Rome."
+  },
+  "1994": {
+    "winnerScorers": "",
+    "runnerUpScorers": "",
+    "redCards": null,
+    "summary": "The first final decided on penalties. Roberto Baggio missed the decisive kick for Italy."
+  },
+  "1998": {
+    "winnerScorers": "Zidane (2), Petit",
+    "runnerUpScorers": "",
+    "redCards": "Desailly (France)",
+    "summary": "Zidane's two headers stunned Brazil as France won their first World Cup at home."
+  },
+  "2002": {
+    "winnerScorers": "Ronaldo (2)",
+    "runnerUpScorers": "",
+    "redCards": null,
+    "summary": "Ronaldo completed his comeback story with both goals in Yokohama."
+  },
+  "2006": {
+    "winnerScorers": "Materazzi",
+    "runnerUpScorers": "Zidane (pen)",
+    "redCards": "Zidane (France)",
+    "summary": "Zidane was sent off for a headbutt in his last match, Italy won on penalties."
+  },
+  "2010": {
+    "winnerScorers": "Iniesta",
+    "runnerUpScorers": "",
+    "redCards": "Heitinga (Netherlands)",
+    "summary": "Iniesta scored in extra time in Johannesburg, Spain's first World Cup. A record 14 yellow cards were shown."
+  },
+  "2014": {
+    "winnerScorers": "Gotze",
+    "runnerUpScorers": "",
+    "redCards": null,
+    "summary": "Substitute Mario Gotze scored a brilliant extra-time winner at the Maracana."
+  },
+  "2018": {
+    "winnerScorers": "Mandzukic (og), Griezmann (pen), Pogba, Mbappe",
+    "runnerUpScorers": "Perisic, Mandzukic",
+    "redCards": null,
+    "summary": "France won a six-goal thriller, 19-year-old Mbappe scoring in the final."
+  },
+  "2022": {
+    "winnerScorers": "Messi (2), Di Maria",
+    "runnerUpScorers": "Mbappe (3)",
+    "redCards": null,
+    "summary": "An all-time classic: Argentina led 2-0, Mbappe dragged France back, Messi won it on penalties."
+  }
+};
+worldCups.forEach(w => Object.assign(w, finalDetails[w.year] || {}));
 module.exports = worldCups;
