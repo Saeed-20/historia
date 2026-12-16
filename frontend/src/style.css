@@ -153,3 +153,11 @@ footer { text-align: center; color: #7fa58c; margin-top: 36px; }
 .player-card { background:#07130ccc; border:1px solid #2563eb55; border-radius:16px; padding:18px; margin-top:14px; animation:pop .3s ease; }
 .player-card h3 { font-size:22px; margin-bottom:12px; }
 .search-results { margin-bottom: 8px; }
+
+.search-wrap { position: relative; width: min(560px, 100%); margin: 0 auto; }
+.search-wrap .search { width: 100%; }
+.suggestions { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 20; background: #0b1e3acc; backdrop-filter: blur(8px); border: 1px solid #2563eb66; border-radius: 16px; overflow: hidden; text-align: left; box-shadow: 0 18px 40px #0009; }
+.suggestion { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 16px; background: transparent; border: 0; border-bottom: 1px solid #ffffff14; color: #fff; font-size: 15px; cursor: pointer; text-align: left; }
+.suggestion:last-child { border-bottom: 0; }
+.suggestion:hover { background: #2563eb33; }
+@media (max-width: 640px) { .suggestion { flex-direction: column; gap: 2px; } }
