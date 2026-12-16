@@ -135,6 +135,10 @@ export default function App() {
           </div>
         </header>
 
+        <div className="marquee" aria-hidden="true"><div className="marquee-track">
+          {[0,1].map(k => <span key={k}>{cups.map(w => `${w.year} ${w.winner}`).join('  ·  ')}  ·  </span>)}
+        </div></div>
+
 
         {selectedPlayer && (
           <section className="panel search-results">
@@ -372,6 +376,7 @@ export default function App() {
             </a>
           </div>
           <div className="muted">Historia — Every World Cup. Every Legend. One History.</div>
+          <div className="giant-wordmark" aria-hidden="true">{"HISTORIA".split("").map((ch,i)=><span key={i} style={{animationDelay:`${i*60}ms`}}>{ch}</span>)}</div>
         </footer>
       </div>
     </div>
