@@ -30,7 +30,7 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState(null);
   const [category, setCategory] = useState('all');
-  const [theme, setTheme] = useState('emerald');
+  const [theme, setTheme] = useState('royal');
   const [page, setPage] = useState('home');
   const [tab, setTab] = useState('overview');
   const [source, setSource] = useState('');
