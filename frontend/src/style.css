@@ -210,3 +210,5 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.12}
   color:rgba(27,33,36,.07);user-select:none;margin-top:.5rem}
 .giant-wordmark span{display:inline-block;animation:rise .5s var(--ease) both}
 .match-row{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);text-align:left}
+.match-goals{flex:1 1 100%;color:var(--muted);font-size:.88rem;padding-left:3.4rem}
+@media(max-width:40rem){.match-goals{padding-left:0}}
