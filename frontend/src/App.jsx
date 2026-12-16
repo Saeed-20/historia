@@ -150,6 +150,16 @@ export default function App() {
       </aside>
 
       <div className="main">
+        <div className="pill-header">
+          <button className="pill-logo" onClick={() => go('/')}>Historia</button>
+          <nav className="pill-nav">
+            {CATEGORIES.map(c => (
+              <button key={c.id} className={page === 'home' && category === c.id ? 'pill-link active' : 'pill-link'}
+                onClick={() => go(c.id === 'all' ? '/' : `/category/${c.id}`)}>{c.label}</button>
+            ))}
+          </nav>
+          <a className="pill-cta" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
         {page === 'home' && !routePlayer && (<>
         <header className="hero">
           <h1>Every World Cup.<br />Every <span className="rotating" key={wordIdx}>{ROTATING[wordIdx]}</span>.</h1>
@@ -252,7 +262,9 @@ export default function App() {
           </section>
         )}
 
-        {page === 'home' && !routePlayer && category === 'all' && (
+        {page === 'home' && !routePlayer && category === 'all' && (<>
+          <div className="section-head"><span>01</span><h2>All World Cups</h2>
+            <p className="muted">Open any edition for its matches, scorers and story.</p></div>
           <main className="grid">
             {filtered.map((w, i) => (
               <button key={w.year} style={{ animationDelay: `${i * 40}ms` }}
@@ -269,7 +281,7 @@ export default function App() {
               </button>
             ))}
           </main>
-        )}
+        </>)}
 
         {page === 'home' && !routePlayer && category === 'titles' && (
           <section className="panel">
