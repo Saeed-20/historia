@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import fallbackData from './data.json';
-import fallbackPlayers from './players.json';
+import allPlayers from './allPlayers.json';
 
 const FLAGS = {
   Uruguay: '🇺🇾', Italy: '🇮🇹', Brazil: '🇧🇷', 'West Germany': '🇩🇪', Germany: '🇩🇪',
@@ -8,6 +8,14 @@ const FLAGS = {
   Netherlands: '🇳🇱', Hungary: '🇭🇺', Czechoslovakia: '🇨🇿', Sweden: '🇸🇪', Croatia: '🇭🇷',
 };
 const flag = t => FLAGS[t] || '🏳️';
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const ageNow = birthDate => {
+  if (!birthDate) return null;
+  const b = new Date(birthDate), now = new Date();
+  let age = now.getFullYear() - b.getFullYear();
+  if (now < new Date(now.getFullYear(), b.getMonth(), b.getDate())) age--;
+  return age;
+};
 
 const THEMES = [
   { id: 'emerald', label: '🟢 Emerald Gold' },
@@ -35,6 +43,7 @@ export default function App() {
   const [page, setPage] = useState('home');
   const [tab, setTab] = useState('overview');
   const [source, setSource] = useState('');
+  const [selectedPlayer, setSelectedPlayer] = useState(null);
 
   useEffect(() => {
     fetch('/api/world-cups')
@@ -50,8 +59,13 @@ export default function App() {
   }, [cups]);
 
   const q = search.trim().toLowerCase();
-  const foundPlayers = q ? fallbackPlayers.filter(p =>
-    p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q)) : [];
+  const nq = norm(search.trim());
+  const suggestions = nq.length >= 2 && !selectedPlayer
+    ? allPlayers.filter(p => norm(p.name).includes(nq))
+        .sort((a, b) => (norm(a.name).startsWith(nq) ? 0 : 1) - (norm(b.name).startsWith(nq) ? 0 : 1)
+          || b.goals - a.goals)
+        .slice(0, 8)
+    : [];
   const foundTeams = q ? [...new Set(cups.flatMap(w => [w.winner, w.runnerUp]))]
     .filter(t => t.toLowerCase().includes(q))
     .map(team => ({
@@ -91,29 +105,59 @@ export default function App() {
         <header className="hero">
           <h1>🏆 Historia</h1>
           <p>Every World Cup story — winner, top scorer, player of the tournament and best goalkeeper, all in one place.</p>
-          <input className="search" placeholder="Search year, team or player... e.g. Messi, 2022, Brazil"
-            value={search} onChange={e => { setSearch(e.target.value); setCategory('all'); }} />
+          <div className="search-wrap">
+            <input className="search" placeholder="Search any player, team or year... e.g. Messi, 2022, Brazil"
+              value={search} onChange={e => { setSearch(e.target.value); setSelectedPlayer(null); setCategory('all'); }} />
+            {suggestions.length > 0 && (
+              <div className="suggestions">
+                {suggestions.map(p => (
+                  <button key={p.name + p.years.join()} className="suggestion"
+                    onClick={() => { setSelectedPlayer(p); setSearch(p.name); }}>
+                    <span>👤 {p.name}</span>
+                    <span className="muted">{p.team} · {p.years[0]}–{p.years[p.years.length - 1]} · {p.goals} goals</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <p className="muted" style={{marginTop:10}}>{allPlayers.length.toLocaleString()} players in the database — every World Cup squad from 1930 to 2022. Type a name and pick from the list.</p>
         </header>
 
 
-        {q && (
+        {selectedPlayer && (
+          <section className="panel search-results">
+            <div className="player-card">
+              <h3>👤 {selectedPlayer.name} <span className="muted">{selectedPlayer.team}</span></h3>
+              <p className="muted">{selectedPlayer.position}
+                {selectedPlayer.birthDate && <> · Born {selectedPlayer.birthDate} · Age {ageNow(selectedPlayer.birthDate)}</>}
+              </p>
+              <div className="facts">
+                <div className="fact"><span>World Cups</span><strong>{selectedPlayer.worldCups}</strong><em>{selectedPlayer.years.join(', ')}</em></div>
+                <div className="fact"><span>Matches</span><strong>{selectedPlayer.matches ?? '—'}</strong>
+                  {selectedPlayer.starts != null && <em>{selectedPlayer.starts} starts · {selectedPlayer.subApps} as substitute</em>}
+                  {selectedPlayer.matches == null && <em>Match records start in 1970</em>}</div>
+                <div className="fact"><span>Goals</span><strong>{selectedPlayer.goals}</strong>
+                  {selectedPlayer.penaltyGoals > 0 && <em>{selectedPlayer.penaltyGoals} from penalties</em>}</div>
+                {selectedPlayer.assists != null &&
+                  <div className="fact"><span>Assists</span><strong>{selectedPlayer.assists}</strong></div>}
+                {selectedPlayer.yellowCards != null &&
+                  <div className="fact"><span>Cards</span><strong>🟨 {selectedPlayer.yellowCards} · 🟥 {selectedPlayer.redCards}</strong></div>}
+                <div className="fact"><span>Titles</span><strong>{'⭐'.repeat(selectedPlayer.titles) || '0'}</strong><em>{selectedPlayer.titles} World Cup{selectedPlayer.titles === 1 ? '' : 's'} won</em></div>
+                {selectedPlayer.birthDate &&
+                  <div className="fact"><span>Age at World Cups</span><strong>{selectedPlayer.years[0] - Number(selectedPlayer.birthDate.slice(0, 4))}–{selectedPlayer.years[selectedPlayer.years.length - 1] - Number(selectedPlayer.birthDate.slice(0, 4))}</strong><em>First to last tournament</em></div>}
+              </div>
+              {selectedPlayer.note && <p className="muted" style={{marginTop:10}}>{selectedPlayer.note}</p>}
+              <button className="nav" style={{marginTop:14}} onClick={() => { setSelectedPlayer(null); setSearch(''); }}>✕ Clear player</button>
+            </div>
+          </section>
+        )}
+
+        {q && !selectedPlayer && (
           <section className="panel search-results">
             <h2>🔍 Results for "{search}"</h2>
-            {foundPlayers.length === 0 && foundTeams.length === 0 && filtered.length === 0 &&
+            {suggestions.length > 0 && <p className="muted">Pick a player from the list under the search bar to see only their full record 👆</p>}
+            {foundTeams.length === 0 && filtered.length === 0 && suggestions.length === 0 &&
               <p className="muted">No player, team or World Cup found. Try Messi, Ronaldo, Brazil, 2022...</p>}
-            {foundPlayers.map(p => (
-              <div className="player-card" key={p.name}>
-                <h3>👤 {p.name} <span className="muted">{flag(p.team)} {p.team}</span></h3>
-                <div className="facts">
-                  <div className="fact"><span>World Cups</span><strong>{p.worldCups}</strong><em>{p.years}</em></div>
-                  <div className="fact"><span>Matches</span><strong>{p.matches}</strong></div>
-                  <div className="fact"><span>Goals</span><strong>{p.goals}</strong></div>
-                  <div className="fact"><span>Assists</span><strong>{p.assists}</strong></div>
-                  <div className="fact"><span>Titles</span><strong>{'⭐'.repeat(p.titles) || '0'}</strong><em>{p.titles} World Cup{p.titles === 1 ? '' : 's'} won</em></div>
-                </div>
-                <p className="muted" style={{marginTop:10}}>{p.note}</p>
-              </div>
-            ))}
             {foundTeams.map(t => (
               <div className="player-card" key={t.team}>
                 <h3>{flag(t.team)} {t.team}</h3>
