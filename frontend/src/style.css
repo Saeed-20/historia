@@ -122,3 +122,31 @@ footer { text-align: center; color: #7fa58c; margin-top: 36px; }
 [data-theme="southafrica"] .card, [data-theme="southafrica"] .panel, [data-theme="southafrica"] .detail { background: linear-gradient(160deg,#063d1e,#041f10); border-color:#f2c23066; }
 [data-theme="southafrica"] .card:hover, [data-theme="southafrica"] .nav.active { border-color:#f2c230; }
 [data-theme="southafrica"] .detail-page { background: radial-gradient(800px 400px at 50% 0%, #f59e0b44, transparent), #041f10; }
+.scorers { font-size: 16px; color: #b9d6c2; font-weight: 600; }
+/* Mobile adaptive */
+@media (max-width: 640px) {
+  .main { padding: 16px 12px 36px; }
+  .hero { padding: 28px 12px 20px; }
+  .hero h1 { font-size: 38px; }
+  .search { font-size: 15px; padding: 12px 16px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card { padding: 13px; }
+  .card-year { font-size: 18px; }
+  .card-winner { font-size: 16px; }
+  .detail { padding: 18px; gap: 14px; }
+  .detail-year { font-size: 52px; }
+  .detail h2 { font-size: 24px; }
+  .facts { grid-template-columns: 1fr; }
+  .detail-page { padding: 16px 12px 36px; }
+  .dp-hero { flex-direction: column; text-align: center; gap: 10px; }
+  .dp-hero h2 { font-size: 32px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .tab { white-space: nowrap; padding: 9px 14px; font-size: 14px; }
+  .final-score { font-size: 38px; }
+  .final-team { font-size: 26px; }
+  .row { gap: 10px; font-size: 14px; padding: 11px 8px; }
+  .rank { min-width: 36px; }
+  .sidebar { padding: 18px 14px; }
+  .logo { font-size: 24px; }
+}
+@media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
