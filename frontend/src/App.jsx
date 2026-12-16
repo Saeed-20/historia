@@ -203,7 +203,7 @@ export default function App() {
               </div>
             </div>
             <div className="tabs">
-              {[['overview','📋 Overview'],['players','👥 Players & Awards'],['final','🏟️ Final']].map(([id,label]) => (
+              {[['overview','📋 Overview'],['matches','⚽ Matches'],['players','👥 Players & Awards'],['final','🏟️ Final']].map(([id,label]) => (
                 <button key={id} className={tab === id ? 'tab active' : 'tab'} onClick={() => setTab(id)}>{label}</button>
               ))}
             </div>
@@ -213,6 +213,25 @@ export default function App() {
                 <div className="fact"><span>🥈 Runner-up</span><strong>{flag(selected.runnerUp)} {selected.runnerUp}</strong><em>Final {selected.finalScore}</em></div>
                 <div className="fact"><span>🌍 Host</span><strong>{selected.host}</strong><em>FIFA World Cup</em></div>
                 <div className="fact"><span>⚽ Top Scorer</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
+              </div>
+            )}
+
+            {tab === 'matches' && (
+              <div>
+                <div className="final-box">
+                  <div className="final-team">{flag(selected.winner)}<strong>{selected.winner}</strong>
+                    <span className="scorers">{selected.winnerScorers || 'No goals'}</span></div>
+                  <div className="final-score">{selected.finalScore}</div>
+                  <div className="final-team">{flag(selected.runnerUp)}<strong>{selected.runnerUp}</strong>
+                    <span className="scorers">{selected.runnerUpScorers || 'No goals'}</span></div>
+                  <p className="muted">🏟️ Final · Host: {selected.host} · {selected.year}</p>
+                </div>
+                <div className="facts" style={{marginTop:16}}>
+                  <div className="fact"><span>⚽ Goals — {selected.winner}</span><strong>{selected.winnerScorers || 'None'}</strong></div>
+                  <div className="fact"><span>⚽ Goals — {selected.runnerUp}</span><strong>{selected.runnerUpScorers || 'None'}</strong></div>
+                  <div className="fact"><span>🟥 Red Cards</span><strong>{selected.redCards || 'No red card in the final'}</strong></div>
+                  <div className="fact"><span>📖 Match Story</span><strong>{selected.summary}</strong></div>
+                </div>
               </div>
             )}
             {tab === 'players' && (
