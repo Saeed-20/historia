@@ -150,3 +150,6 @@ footer { text-align: center; color: #7fa58c; margin-top: 36px; }
   .logo { font-size: 24px; }
 }
 @media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
+.player-card { background:#07130ccc; border:1px solid #2563eb55; border-radius:16px; padding:18px; margin-top:14px; animation:pop .3s ease; }
+.player-card h3 { font-size:22px; margin-bottom:12px; }
+.search-results { margin-bottom: 8px; }
