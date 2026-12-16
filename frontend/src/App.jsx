@@ -27,7 +27,7 @@ const THEMES = [
 
 const IMG = (n) => `${import.meta.env.BASE_URL}images/${n}.jpg`;
 const CARD_IMGS = ['trophy','maracana','fans','wembley','azteca','ball','lusail','stadium'];
-const imgForYear = (y) => y===2014?'maracana':y===2022?'lusail':y===1966?'wembley':(y===1970||y===1986)?'azteca':y===2010?'fans':'trophy';
+const imgForYear = (y) => `years/${y}`;
 const CATEGORIES = [
   { id: 'all', label: '🏆 All World Cups' },
   { id: 'titles', label: '⭐ Titles by Team' },
@@ -205,7 +205,7 @@ export default function App() {
               <button key={w.year} style={{ animationDelay: `${i * 40}ms` }}
                 className={'card' + (selected?.year === w.year ? ' active' : '')}
                 onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
-                <div className="card-img"><img src={IMG(CARD_IMGS[i % CARD_IMGS.length])} alt="" loading="lazy" />
+                <div className="card-img"><img src={IMG(imgForYear(w.year))} alt={`${w.year} FIFA World Cup official poster`} loading="lazy" />
                   <span className="card-badge">{w.year}</span></div>
                 <div className="card-year">{w.year} <span className="card-host">{w.host}</span></div>
                 <div className="card-winner">{flag(w.winner)} {w.winner}</div>
