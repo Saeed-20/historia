@@ -15,6 +15,18 @@ const Flag = ({ team }) => FLAG_CODES[team]
   ? <img className="flag-img" src={`${import.meta.env.BASE_URL}images/flags/${FLAG_CODES[team]}.png`} alt={`${team} flag`} loading="lazy" />
   : null;
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const goalMinuteValue = minute => {
+  const [base, extra] = String(minute).split('+').map(Number);
+  return (base || 0) + (extra || 0) / 100;
+};
+// goals1/goals2 hold goals credited to each team (so an own goal sits on the
+// benefiting team's side); the scorer's own team is the other one.
+const sortedGoals = m => [
+  ...(m.goals1 || []).map(g => ({ ...g, team: g.owngoal ? m.team2 : m.team1 })),
+  ...(m.goals2 || []).map(g => ({ ...g, team: g.owngoal ? m.team1 : m.team2 })),
+].sort((a, b) => goalMinuteValue(a.minute) - goalMinuteValue(b.minute));
+const halfTimeScore = m => [1, 2].map(side =>
+  (m[`goals${side}`] || []).filter(g => goalMinuteValue(g.minute) < 46).length);
 const ageNow = birthDate => {
   if (!birthDate) return null;
   const b = new Date(birthDate), now = new Date();
@@ -365,9 +377,9 @@ export default function App() {
                     <span className="rank">{m.date ? m.date.slice(5) : ''}</span>
                     <span className="row-main"><Flag team={m.team1} /> {m.team1} <strong>{m.et ? `${m.et[0]}–${m.et[1]}` : m.ft ? `${m.ft[0]}–${m.ft[1]}` : 'vs'}</strong> <Flag team={m.team2} /> {m.team2}</span>
                     <span className="muted">{m.group || m.round}{m.ground ? ` · ${m.ground}` : ''}</span>
-                    {((m.goals1||[]).length + (m.goals2||[]).length) > 0 &&
+                    {sortedGoals(m).length > 0 &&
                       <span className="match-goals">
-                        {[...(m.goals1||[]).map(g=>`${g.name} ${g.minute}'`), ...(m.goals2||[]).map(g=>`${g.name} ${g.minute}'`)].join(' · ')}
+                        {sortedGoals(m).map(g=>`${g.name} ${g.minute}'${g.penalty ? ' (pen)' : ''}${g.owngoal ? ' (OG)' : ''}`).join(' · ')}
                       </span>}
                   </button>
                 ))}
@@ -400,10 +412,8 @@ export default function App() {
           const m = (matchesData[selected.year] || []).find(x => x.id === routeMatchId);
           if (!m) return <section className="panel"><h2>Match not found</h2>
             <button className="back" onClick={() => history.back()}>← Back</button></section>;
-          const goals = [
-            ...(m.goals1 || []).map(g => ({ ...g, team: m.team1 })),
-            ...(m.goals2 || []).map(g => ({ ...g, team: m.team2 })),
-          ].sort((a, b) => parseInt(a.minute) - parseInt(b.minute));
+          const goals = sortedGoals(m);
+          const ht = halfTimeScore(m);
           return (
             <div className="detail-page">
               <button className="back" onClick={() => history.back()}>← Back to {selected.year} matches</button>
@@ -419,7 +429,7 @@ export default function App() {
               <div className="facts">
                 <div className="fact"><span>Date</span><strong>{m.date || '—'}</strong>{m.time && <em>Kick-off {m.time}</em>}</div>
                 <div className="fact"><span>Venue</span><strong>{m.ground || '—'}</strong></div>
-                <div className="fact"><span>Half-time</span><strong>{m.ht ? `${m.ht[0]} – ${m.ht[1]}` : '—'}</strong></div>
+                <div className="fact"><span>Half-time</span><strong>{`${ht[0]} – ${ht[1]}`}</strong></div>
                 <div className="fact"><span>Round</span><strong>{m.round || '—'}</strong>{m.group && <em>{m.group}</em>}</div>
               </div>
               <section className="panel">
