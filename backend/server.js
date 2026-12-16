@@ -64,6 +64,17 @@ app.get('/api/search', (req, res) => {
   res.json({ players: foundPlayers, teams, worldCups: foundCups });
 });
 
+app.get('/api/world-cups/:year/matches', (req, res) => {
+  const list = matchesData[req.params.year];
+  if (!list) return res.status(404).json({ error: 'World Cup not found' });
+  res.json(list);
+});
+app.get('/api/world-cups/:year/matches/:id', (req, res) => {
+  const m = (matchesData[req.params.year] || []).find(x => x.id === Number(req.params.id));
+  if (!m) return res.status(404).json({ error: 'Match not found' });
+  res.json(m);
+});
+
 app.get('/', (req, res) => res.json({ name: 'Historia API', endpoints: ['/api/world-cups', '/api/world-cups/:year', '/api/stats/titles', '/api/players?q=', '/api/search?q='] }));
 
 const PORT = process.env.PORT || 5000;
