@@ -230,3 +230,11 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.12}
 .section-head{display:grid;gap:.2rem}
 .section-head span{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.12em}
 .section-head h2{font-size:clamp(1.4rem,3.4vw,2rem)}
+
+/* Pill header fix: single compact row, never wraps into an oval */
+.pill-header{flex-wrap:nowrap;border-radius:999px;padding:.35rem .45rem .35rem 1rem;gap:.5rem}
+.pill-logo{flex:0 0 auto;min-height:2.5rem}
+.pill-nav{flex:1 1 auto;min-width:0}
+.pill-link{padding:.5rem .75rem;min-height:2.5rem;font-size:.92rem}
+.pill-cta{flex:0 0 auto;padding:.55rem 1rem}
+@media(max-width:56rem){.pill-logo{display:none}}
