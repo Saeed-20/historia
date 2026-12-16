@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import fallbackData from './data.json';
 
 export default function App() {
   const [cups, setCups] = useState([]);
@@ -9,10 +10,15 @@ export default function App() {
 
   useEffect(() => {
     fetch('/api/world-cups')
-      .then(r => r.json())
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(data => { setCups(data); setSelected(data[data.length - 1]); })
-      .catch(() => setError('Backend se connect nahi ho raha. Pehle backend chalao: cd backend && npm start'));
-    fetch('/api/stats/titles').then(r => r.json()).then(setTitles).catch(() => {});
+      .catch(() => { setCups(fallbackData); setSelected(fallbackData[fallbackData.length - 1]); });
+    fetch('/api/stats/titles').then(r => { if (!r.ok) throw new Error(); return r.json(); }).then(setTitles)
+      .catch(() => {
+        const t = {};
+        fallbackData.forEach(w => { t[w.winner] = (t[w.winner] || 0) + 1; });
+        setTitles(Object.entries(t).map(([team, count]) => ({ team, count })).sort((a, b) => b.count - a.count));
+      });
   }, []);
 
   const filtered = cups.filter(w =>
