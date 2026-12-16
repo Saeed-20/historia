@@ -212,3 +212,21 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.12}
 .match-row{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);text-align:left}
 .match-goals{flex:1 1 100%;color:var(--muted);font-size:.88rem;padding-left:3.4rem}
 @media(max-width:40rem){.match-goals{padding-left:0}}
+
+/* Project Brain: floating pill header + numbered editorial sections */
+.pill-header{position:sticky;top:.75rem;z-index:40;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;
+  background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:999px;
+  padding:.45rem .6rem .45rem 1.1rem;box-shadow:0 10px 30px rgba(16,24,40,.1);backdrop-filter:blur(10px)}
+.pill-logo{background:none;border:0;font-weight:800;font-size:1.05rem;letter-spacing:-.02em;min-height:2.75rem}
+.pill-nav{display:flex;gap:.25rem;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
+.pill-nav::-webkit-scrollbar{display:none}
+.pill-link{background:none;border:0;border-radius:999px;padding:.55rem .9rem;font-weight:600;white-space:nowrap;
+  min-height:2.75rem;color:var(--muted);transition:background .2s,color .2s}
+.pill-link:hover{background:#f1f6fd;color:var(--accent-dark)}
+.pill-link.active{background:var(--accent-soft);color:var(--accent-dark)}
+.pill-cta{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;
+  padding:.65rem 1.15rem;transition:background .2s}
+.pill-cta:hover{background:var(--accent-dark)}
+.section-head{display:grid;gap:.2rem}
+.section-head span{color:var(--accent);font-weight:800;font-size:.85rem;letter-spacing:.12em}
+.section-head h2{font-size:clamp(1.4rem,3.4vw,2rem)}
