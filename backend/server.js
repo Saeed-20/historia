@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const worldCups = require('./data');
+const players = require('./players');
 
 const app = express();
 app.use(cors());            // frontend (React) ko allow karo
@@ -31,6 +32,28 @@ app.get('/api/stats/titles', (req, res) => {
   worldCups.forEach(w => { titles[w.winner] = (titles[w.winner] || 0) + 1; });
   res.json(Object.entries(titles).map(([team, count]) => ({ team, count }))
     .sort((a, b) => b.count - a.count));
+});
+
+// Players
+app.get('/api/players', (req, res) => res.json(players));
+
+// Search players, teams and World Cups
+app.get('/api/search', (req, res) => {
+  const q = (req.query.q || '').toLowerCase();
+  if (!q) return res.json({ players: [], teams: [], worldCups: [] });
+  const foundPlayers = players.filter(p => p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q));
+  const teamNames = [...new Set(worldCups.flatMap(w => [w.winner, w.runnerUp]))]
+    .filter(t => t.toLowerCase().includes(q));
+  const teams = teamNames.map(team => ({
+    team,
+    titles: worldCups.filter(w => w.winner === team).length,
+    finals: worldCups.filter(w => w.winner === team || w.runnerUp === team).length,
+    runnerUps: worldCups.filter(w => w.runnerUp === team).length,
+    winningYears: worldCups.filter(w => w.winner === team).map(w => w.year),
+    finalYears: worldCups.filter(w => w.winner === team || w.runnerUp === team).map(w => w.year),
+  }));
+  const foundCups = worldCups.filter(w => JSON.stringify(w).toLowerCase().includes(q));
+  res.json({ players: foundPlayers, teams, worldCups: foundCups });
 });
 
 app.get('/', (req, res) => res.json({ name: 'Historia API', endpoints: ['/api/world-cups', '/api/world-cups/:year', '/api/stats/titles'] }));
