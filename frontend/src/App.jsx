@@ -13,6 +13,7 @@ const THEMES = [
   { id: 'vice', label: '🌴 Vice City Neon' },
   { id: 'royal', label: '🔵 Royal Blue' },
   { id: 'sunset', label: '🌅 Sunset Orange' },
+  { id: 'southafrica', label: '🇿🇦 South Africa 2010' },
 ];
 
 const CATEGORIES = [
