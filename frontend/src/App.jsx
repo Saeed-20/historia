@@ -25,6 +25,9 @@ const THEMES = [
   { id: 'southafrica', label: '🇿🇦 South Africa 2010' },
 ];
 
+const IMG = (n) => `${import.meta.env.BASE_URL}images/${n}.jpg`;
+const CARD_IMGS = ['trophy','maracana','fans','wembley','azteca','ball','lusail','stadium'];
+const imgForYear = (y) => y===2014?'maracana':y===2022?'lusail':y===1966?'wembley':(y===1970||y===1986)?'azteca':y===2010?'fans':'trophy';
 const CATEGORIES = [
   { id: 'all', label: '🏆 All World Cups' },
   { id: 'titles', label: '⭐ Titles by Team' },
@@ -121,6 +124,14 @@ export default function App() {
             )}
           </div>
           <p className="muted" style={{marginTop:10}}>{allPlayers.length.toLocaleString()} players in the database — every World Cup squad from 1930 to 2022. Type a name and pick from the list.</p>
+          <div className="hero-photo"><img src={IMG('trophy')} alt="World Cup champions lifting the trophy" />
+            <span className="hero-caption">Germany, champions of Brazil 2014 — one of 22 World Cup stories inside</span></div>
+          <div className="hero-stats">
+            <div><strong>22</strong><span>World Cups</span></div>
+            <div><strong>8</strong><span>Champion teams</span></div>
+            <div><strong>{allPlayers.length.toLocaleString()}</strong><span>Players</span></div>
+            <div><strong>1930–2022</strong><span>92 years of history</span></div>
+          </div>
         </header>
 
 
@@ -194,6 +205,8 @@ export default function App() {
               <button key={w.year} style={{ animationDelay: `${i * 40}ms` }}
                 className={'card' + (selected?.year === w.year ? ' active' : '')}
                 onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                <div className="card-img"><img src={IMG(CARD_IMGS[i % CARD_IMGS.length])} alt="" loading="lazy" />
+                  <span className="card-badge">{w.year}</span></div>
                 <div className="card-year">{w.year} <span className="card-host">{w.host}</span></div>
                 <div className="card-winner">{flag(w.winner)} {w.winner}</div>
                 <div className="muted">beat {w.runnerUp} {w.finalScore}</div>
@@ -279,6 +292,7 @@ export default function App() {
           <div className="detail-page">
             <button className="back" onClick={() => setPage('home')}>← Back to all World Cups</button>
             <div className="dp-hero">
+              <img className="dp-img" src={IMG(imgForYear(selected.year))} alt="" />
               <div className="detail-year">{selected.year}</div>
               <div>
                 <h2>{flag(selected.winner)} {selected.winner}</h2>
