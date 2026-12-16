@@ -2,12 +2,17 @@ import { useEffect, useMemo, useState } from 'react';
 import fallbackData from './data.json';
 import allPlayers from './allPlayers.json';
 
-const FLAGS = {
-  Uruguay: '🇺🇾', Italy: '🇮🇹', Brazil: '🇧🇷', 'West Germany': '🇩🇪', Germany: '🇩🇪',
-  England: '🏴󐁧󐁢󐁥󐁮󐁧󐁿', Argentina: '🇦🇷', France: '🇫🇷', Spain: '🇪🇸',
-  Netherlands: '🇳🇱', Hungary: '🇭🇺', Czechoslovakia: '🇨🇿', Sweden: '🇸🇪', Croatia: '🇭🇷',
-};
-const flag = t => FLAGS[t] || '🏳️';
+const FLAG_CODES = { Uruguay:'uy', Italy:'it', Brazil:'br', 'West Germany':'de', Germany:'de',
+  England:'gb-eng', Argentina:'ar', France:'fr', Spain:'es', Netherlands:'nl', Hungary:'hu',
+  Czechoslovakia:'cz', Sweden:'se', Croatia:'hr', Portugal:'pt', Belgium:'be', Mexico:'mx',
+  'United States':'us', Japan:'jp', 'South Korea':'kr', Australia:'au', Nigeria:'ng', Cameroon:'cm',
+  Ghana:'gh', Senegal:'sn', Morocco:'ma', Poland:'pl', Denmark:'dk', Switzerland:'ch', Austria:'at',
+  Serbia:'rs', Ukraine:'ua', Russia:'ru', Turkey:'tr', Greece:'gr', Ireland:'ie', Wales:'gb-wls',
+  Scotland:'gb-sct', Canada:'ca', Colombia:'co', Chile:'cl', Peru:'pe', Paraguay:'py', Ecuador:'ec',
+  Iran:'ir', 'Saudi Arabia':'sa', Qatar:'qa', Egypt:'eg', Tunisia:'tn', Algeria:'dz', 'South Africa':'za' };
+const Flag = ({ team }) => FLAG_CODES[team]
+  ? <img className="flag-img" src={`${import.meta.env.BASE_URL}images/flags/${FLAG_CODES[team]}.png`} alt={`${team} flag`} loading="lazy" />
+  : null;
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const ageNow = birthDate => {
   if (!birthDate) return null;
@@ -17,24 +22,17 @@ const ageNow = birthDate => {
   return age;
 };
 
-const THEMES = [
-  { id: 'emerald', label: '🟢 Emerald Gold' },
-  { id: 'vice', label: '🌴 Vice City Neon' },
-  { id: 'royal', label: '🔵 Royal Blue' },
-  { id: 'sunset', label: '🌅 Sunset Orange' },
-  { id: 'southafrica', label: '🇿🇦 South Africa 2010' },
-];
 
 const IMG = (n) => `${import.meta.env.BASE_URL}images/${n}.jpg`;
 const CARD_IMGS = ['trophy','maracana','fans','wembley','azteca','ball','lusail','stadium'];
 const imgForYear = (y) => `years/${y}`;
 const CATEGORIES = [
-  { id: 'all', label: '🏆 All World Cups' },
-  { id: 'titles', label: '⭐ Titles by Team' },
-  { id: 'scorers', label: '⚽ Top Scorers' },
-  { id: 'players', label: '🌟 Player of the Tournament' },
-  { id: 'keepers', label: '🧤 Best Goalkeepers' },
-  { id: 'finals', label: '🏟️ Finals' },
+  { id: 'all', label: 'All World Cups' },
+  { id: 'titles', label: 'Titles by Team' },
+  { id: 'scorers', label: 'Top Scorers' },
+  { id: 'players', label: 'Player of the Tournament' },
+  { id: 'keepers', label: 'Best Goalkeepers' },
+  { id: 'finals', label: 'Finals' },
 ];
 
 export default function App() {
@@ -89,7 +87,7 @@ export default function App() {
   return (
     <div className="layout" data-theme={theme}>
       <aside className="sidebar">
-        <div className="logo">🏆 Historia</div>
+        <div className="logo">Historia</div>
         <p className="side-sub">World Cup History<br />1930 — 2022</p>
         <nav>
           {CATEGORIES.map(c => (
@@ -106,7 +104,7 @@ export default function App() {
 
       <div className="main">
         <header className="hero">
-          <h1>🏆 Historia</h1>
+          <h1>Historia</h1>
           <p>Every World Cup story — winner, top scorer, player of the tournament and best goalkeeper, all in one place.</p>
           <div className="search-wrap">
             <input className="search" placeholder="Search any player, team or year... e.g. Messi, 2022, Brazil"
@@ -116,7 +114,7 @@ export default function App() {
                 {suggestions.map(p => (
                   <button key={p.name + p.years.join()} className="suggestion"
                     onClick={() => { setSelectedPlayer(p); setSearch(p.name); }}>
-                    <span>👤 {p.name}</span>
+                    <span>{p.name}</span>
                     <span className="muted">{p.team} · {p.years[0]}–{p.years[p.years.length - 1]} · {p.goals} goals</span>
                   </button>
                 ))}
@@ -138,7 +136,7 @@ export default function App() {
         {selectedPlayer && (
           <section className="panel search-results">
             <div className="player-card">
-              <h3>👤 {selectedPlayer.name} <span className="muted">{selectedPlayer.team}</span></h3>
+              <h3>{selectedPlayer.name} <span className="muted">{selectedPlayer.team}</span></h3>
               <p className="muted">{selectedPlayer.position}
                 {selectedPlayer.birthDate && <> · Born {selectedPlayer.birthDate} · Age {ageNow(selectedPlayer.birthDate)}</>}
               </p>
@@ -152,26 +150,26 @@ export default function App() {
                 {selectedPlayer.assists != null &&
                   <div className="fact"><span>Assists</span><strong>{selectedPlayer.assists}</strong></div>}
                 {selectedPlayer.yellowCards != null &&
-                  <div className="fact"><span>Cards</span><strong>🟨 {selectedPlayer.yellowCards} · 🟥 {selectedPlayer.redCards}</strong></div>}
-                <div className="fact"><span>Titles</span><strong>{'⭐'.repeat(selectedPlayer.titles) || '0'}</strong><em>{selectedPlayer.titles} World Cup{selectedPlayer.titles === 1 ? '' : 's'} won</em></div>
+                  <div className="fact"><span>Cards</span><strong>{selectedPlayer.yellowCards} · {selectedPlayer.redCards}</strong></div>}
+                <div className="fact"><span>Titles</span><strong>{''.repeat(selectedPlayer.titles) || '0'}</strong><em>{selectedPlayer.titles} World Cup{selectedPlayer.titles === 1 ? '' : 's'} won</em></div>
                 {selectedPlayer.birthDate &&
                   <div className="fact"><span>Age at World Cups</span><strong>{selectedPlayer.years[0] - Number(selectedPlayer.birthDate.slice(0, 4))}–{selectedPlayer.years[selectedPlayer.years.length - 1] - Number(selectedPlayer.birthDate.slice(0, 4))}</strong><em>First to last tournament</em></div>}
               </div>
               {selectedPlayer.note && <p className="muted" style={{marginTop:10}}>{selectedPlayer.note}</p>}
-              <button className="nav" style={{marginTop:14}} onClick={() => { setSelectedPlayer(null); setSearch(''); }}>✕ Clear player</button>
+              <button className="nav" style={{marginTop:14}} onClick={() => { setSelectedPlayer(null); setSearch(''); }}>Clear player</button>
             </div>
           </section>
         )}
 
         {q && !selectedPlayer && (
           <section className="panel search-results">
-            <h2>🔍 Results for "{search}"</h2>
-            {suggestions.length > 0 && <p className="muted">Pick a player from the list under the search bar to see only their full record 👆</p>}
+            <h2>Results for "{search}"</h2>
+            {suggestions.length > 0 && <p className="muted">Pick a player from the list under the search bar to see only their full record </p>}
             {foundTeams.length === 0 && filtered.length === 0 && suggestions.length === 0 &&
               <p className="muted">No player, team or World Cup found. Try Messi, Ronaldo, Brazil, 2022...</p>}
             {foundTeams.map(t => (
               <div className="player-card" key={t.team}>
-                <h3>{flag(t.team)} {t.team}</h3>
+                <h3><Flag team={t.team} /> {t.team}</h3>
                 <div className="facts">
                   <div className="fact"><span>Titles</span><strong>{t.titles}</strong><em>{t.winningYears.join(', ') || 'No titles yet'}</em></div>
                   <div className="fact"><span>Finals played</span><strong>{t.finals}</strong></div>
@@ -179,7 +177,7 @@ export default function App() {
                 </div>
               </div>
             ))}
-            {filtered.length > 0 && <p className="muted" style={{marginTop:12}}>{filtered.length} World Cup{filtered.length === 1 ? '' : 's'} match below 👇</p>}
+            {filtered.length > 0 && <p className="muted" style={{marginTop:12}}>{filtered.length} World Cup{filtered.length === 1 ? '' : 's'} match below </p>}
           </section>
         )}
 
@@ -187,13 +185,13 @@ export default function App() {
           <section className="detail" key={selected.year}>
             <div className="detail-year">{selected.year}</div>
             <div className="detail-body">
-              <h2>{flag(selected.winner)} {selected.winner} — Champions</h2>
+              <h2><Flag team={selected.winner} /> {selected.winner} — Champions</h2>
               <p className="muted">Host: {selected.host} · Final: {selected.winner} {selected.finalScore} {selected.runnerUp}</p>
               <div className="facts">
-                <div className="fact"><span>⚽ Top Scorer</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
-                <div className="fact"><span>🌟 Player of the Tournament</span><strong>{selected.playerOfTournament || 'Award did not exist yet'}</strong><em>Golden Ball</em></div>
-                <div className="fact"><span>🧤 Best Goalkeeper</span><strong>{selected.bestGoalkeeper || 'Award did not exist yet'}</strong><em>Golden Glove</em></div>
-                <div className="fact"><span>🥈 Runner-up</span><strong>{flag(selected.runnerUp)} {selected.runnerUp}</strong><em>Final score {selected.finalScore}</em></div>
+                <div className="fact"><span>Top Scorer</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
+                <div className="fact"><span>Player of the Tournament</span><strong>{selected.playerOfTournament || 'Award did not exist yet'}</strong><em>Golden Ball</em></div>
+                <div className="fact"><span>Best Goalkeeper</span><strong>{selected.bestGoalkeeper || 'Award did not exist yet'}</strong><em>Golden Glove</em></div>
+                <div className="fact"><span>Runner-up</span><strong><Flag team={selected.runnerUp} /> {selected.runnerUp}</strong><em>Final score {selected.finalScore}</em></div>
               </div>
             </div>
           </section>
@@ -208,11 +206,11 @@ export default function App() {
                 <div className="card-img"><img src={IMG(imgForYear(w.year))} alt={`${w.year} FIFA World Cup official poster`} loading="lazy" />
                   <span className="card-badge">{w.year}</span></div>
                 <div className="card-year">{w.year} <span className="card-host">{w.host}</span></div>
-                <div className="card-winner">{flag(w.winner)} {w.winner}</div>
+                <div className="card-winner"><Flag team={w.winner} /> {w.winner}</div>
                 <div className="muted">beat {w.runnerUp} {w.finalScore}</div>
-                <div className="muted">⚽ {w.topScorer} · {w.topScorerGoals} goals</div>
-                {w.playerOfTournament && <div className="muted">🌟 {w.playerOfTournament}</div>}
-                {w.bestGoalkeeper && <div className="muted">🧤 {w.bestGoalkeeper}</div>}
+                <div className="muted">{w.topScorer} · {w.topScorerGoals} goals</div>
+                {w.playerOfTournament && <div className="muted">{w.playerOfTournament}</div>}
+                {w.bestGoalkeeper && <div className="muted">{w.bestGoalkeeper}</div>}
               </button>
             ))}
           </main>
@@ -220,12 +218,12 @@ export default function App() {
 
         {category === 'titles' && (
           <section className="panel">
-            <h2>⭐ Titles by Team</h2>
+            <h2>Titles by Team</h2>
             {titles.map((t, i) => (
               <div className="row" key={t.team}>
                 <span className="rank">{i + 1}</span>
-                <span className="row-main">{flag(t.team)} {t.team}</span>
-                <span className="stars">{'⭐'.repeat(t.count)}</span>
+                <span className="row-main"><Flag team={t.team} /> {t.team}</span>
+                <span className="stars">{''.repeat(t.count)}</span>
                 <strong>{t.count}</strong>
                 <div className="bar"><div style={{ width: `${t.count / titles[0].count * 100}%` }} /></div>
               </div>
@@ -235,12 +233,12 @@ export default function App() {
 
         {category === 'scorers' && (
           <section className="panel">
-            <h2>⚽ Top Scorers — most goals in a single tournament</h2>
+            <h2>Top Scorers — most goals in a single tournament</h2>
             {scorers.map((w, i) => (
               <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); }}>
                 <span className="rank">{i + 1}</span>
                 <span className="row-main">{w.topScorer}</span>
-                <span className="muted">{w.year} · {flag(w.winner)} {w.winner}</span>
+                <span className="muted">{w.year} · <Flag team={w.winner} /> {w.winner}</span>
                 <strong>{w.topScorerGoals} goals</strong>
               </button>
             ))}
@@ -249,13 +247,13 @@ export default function App() {
 
         {category === 'players' && (
           <section className="panel">
-            <h2>🌟 Player of the Tournament (Golden Ball)</h2>
+            <h2>Player of the Tournament (Golden Ball)</h2>
             <p className="muted">Ye award 1982 se shuru hua.</p>
             {players.map(w => (
               <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); }}>
                 <span className="rank">{w.year}</span>
-                <span className="row-main">🌟 {w.playerOfTournament}</span>
-                <span className="muted">Champions: {flag(w.winner)} {w.winner}</span>
+                <span className="row-main">{w.playerOfTournament}</span>
+                <span className="muted">Champions: <Flag team={w.winner} /> {w.winner}</span>
               </button>
             ))}
           </section>
@@ -263,13 +261,13 @@ export default function App() {
 
         {category === 'keepers' && (
           <section className="panel">
-            <h2>🧤 Best Goalkeepers (Golden Glove)</h2>
+            <h2>Best Goalkeepers (Golden Glove)</h2>
             <p className="muted">Ye award 1994 se shuru hua.</p>
             {keepers.map(w => (
               <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); }}>
                 <span className="rank">{w.year}</span>
-                <span className="row-main">🧤 {w.bestGoalkeeper}</span>
-                <span className="muted">Champions: {flag(w.winner)} {w.winner}</span>
+                <span className="row-main">{w.bestGoalkeeper}</span>
+                <span className="muted">Champions: <Flag team={w.winner} /> {w.winner}</span>
               </button>
             ))}
           </section>
@@ -277,11 +275,11 @@ export default function App() {
 
         {category === 'finals' && (
           <section className="panel">
-            <h2>🏟️ All Finals</h2>
+            <h2>All Finals</h2>
             {cups.map(w => (
               <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); }}>
                 <span className="rank">{w.year}</span>
-                <span className="row-main">{flag(w.winner)} {w.winner} <em>{w.finalScore}</em> {flag(w.runnerUp)} {w.runnerUp}</span>
+                <span className="row-main"><Flag team={w.winner} /> {w.winner} <em>{w.finalScore}</em> <Flag team={w.runnerUp} /> {w.runnerUp}</span>
                 <span className="muted">{w.host}</span>
               </button>
             ))}
@@ -295,55 +293,55 @@ export default function App() {
               <img className="dp-img" src={IMG(imgForYear(selected.year))} alt="" />
               <div className="detail-year">{selected.year}</div>
               <div>
-                <h2>{flag(selected.winner)} {selected.winner}</h2>
+                <h2><Flag team={selected.winner} /> {selected.winner}</h2>
                 <p className="muted">FIFA World Cup {selected.year} · Host: {selected.host}</p>
                 <p className="dp-final">Final: {selected.winner} {selected.finalScore} {selected.runnerUp}</p>
               </div>
             </div>
             <div className="tabs">
-              {[['overview','📋 Overview'],['matches','⚽ Matches'],['players','👥 Players & Awards'],['final','🏟️ Final']].map(([id,label]) => (
+              {[['overview','Overview'],['matches','Matches'],['players','Players & Awards'],['final','Final']].map(([id,label]) => (
                 <button key={id} className={tab === id ? 'tab active' : 'tab'} onClick={() => setTab(id)}>{label}</button>
               ))}
             </div>
             {tab === 'overview' && (
               <div className="facts">
-                <div className="fact"><span>🏆 Champions</span><strong>{flag(selected.winner)} {selected.winner}</strong><em>{selected.year}</em></div>
-                <div className="fact"><span>🥈 Runner-up</span><strong>{flag(selected.runnerUp)} {selected.runnerUp}</strong><em>Final {selected.finalScore}</em></div>
-                <div className="fact"><span>🌍 Host</span><strong>{selected.host}</strong><em>FIFA World Cup</em></div>
-                <div className="fact"><span>⚽ Top Scorer</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
+                <div className="fact"><span>Champions</span><strong><Flag team={selected.winner} /> {selected.winner}</strong><em>{selected.year}</em></div>
+                <div className="fact"><span>Runner-up</span><strong><Flag team={selected.runnerUp} /> {selected.runnerUp}</strong><em>Final {selected.finalScore}</em></div>
+                <div className="fact"><span>Host</span><strong>{selected.host}</strong><em>FIFA World Cup</em></div>
+                <div className="fact"><span>Top Scorer</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
               </div>
             )}
 
             {tab === 'matches' && (
               <div>
                 <div className="final-box">
-                  <div className="final-team">{flag(selected.winner)}<strong>{selected.winner}</strong>
+                  <div className="final-team"><Flag team={selected.winner} /><strong>{selected.winner}</strong>
                     <span className="scorers">{selected.winnerScorers || 'No goals'}</span></div>
                   <div className="final-score">{selected.finalScore}</div>
-                  <div className="final-team">{flag(selected.runnerUp)}<strong>{selected.runnerUp}</strong>
+                  <div className="final-team"><Flag team={selected.runnerUp} /><strong>{selected.runnerUp}</strong>
                     <span className="scorers">{selected.runnerUpScorers || 'No goals'}</span></div>
-                  <p className="muted">🏟️ Final · Host: {selected.host} · {selected.year}</p>
+                  <p className="muted">Final · Host: {selected.host} · {selected.year}</p>
                 </div>
                 <div className="facts" style={{marginTop:16}}>
-                  <div className="fact"><span>⚽ Goals — {selected.winner}</span><strong>{selected.winnerScorers || 'None'}</strong></div>
-                  <div className="fact"><span>⚽ Goals — {selected.runnerUp}</span><strong>{selected.runnerUpScorers || 'None'}</strong></div>
-                  <div className="fact"><span>🟥 Red Cards</span><strong>{selected.redCards || 'No red card in the final'}</strong></div>
-                  <div className="fact"><span>📖 Match Story</span><strong>{selected.summary}</strong></div>
+                  <div className="fact"><span>Goals — {selected.winner}</span><strong>{selected.winnerScorers || 'None'}</strong></div>
+                  <div className="fact"><span>Goals — {selected.runnerUp}</span><strong>{selected.runnerUpScorers || 'None'}</strong></div>
+                  <div className="fact"><span>Red Cards</span><strong>{selected.redCards || 'No red card in the final'}</strong></div>
+                  <div className="fact"><span>Match Story</span><strong>{selected.summary}</strong></div>
                 </div>
               </div>
             )}
             {tab === 'players' && (
               <div className="facts">
-                <div className="fact"><span>⚽ Golden Boot</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
-                <div className="fact"><span>🌟 Golden Ball</span><strong>{selected.playerOfTournament || 'Award did not exist yet'}</strong><em>Player of the Tournament</em></div>
-                <div className="fact"><span>🧤 Golden Glove</span><strong>{selected.bestGoalkeeper || 'Award did not exist yet'}</strong><em>Best Goalkeeper</em></div>
+                <div className="fact"><span>Golden Boot</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
+                <div className="fact"><span>Golden Ball</span><strong>{selected.playerOfTournament || 'Award did not exist yet'}</strong><em>Player of the Tournament</em></div>
+                <div className="fact"><span>Golden Glove</span><strong>{selected.bestGoalkeeper || 'Award did not exist yet'}</strong><em>Best Goalkeeper</em></div>
               </div>
             )}
             {tab === 'final' && (
               <div className="final-box">
-                <div className="final-team">{flag(selected.winner)}<strong>{selected.winner}</strong></div>
+                <div className="final-team"><Flag team={selected.winner} /><strong>{selected.winner}</strong></div>
                 <div className="final-score">{selected.finalScore}</div>
-                <div className="final-team">{flag(selected.runnerUp)}<strong>{selected.runnerUp}</strong></div>
+                <div className="final-team"><Flag team={selected.runnerUp} /><strong>{selected.runnerUp}</strong></div>
                 <p className="muted">Host: {selected.host} · {selected.year}</p>
               </div>
             )}
