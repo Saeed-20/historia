@@ -38,7 +38,7 @@ export default function App() {
   useEffect(() => {
     fetch('/api/world-cups')
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
-      .then(data => { setCups(data); setSelected(data[data.length - 1]); setSource('Live API se connected'); })
+      .then(data => { setCups(data); setSelected(data[data.length - 1]); setSource('Connected to live API'); })
       .catch(() => { setCups(fallbackData); setSelected(fallbackData[fallbackData.length - 1]); setSource('Live site data'); });
   }, []);
 
@@ -67,7 +67,7 @@ export default function App() {
           ))}
         </nav>
         <div className="themes">
-          <div className="themes-title">🎨 Theme select karo</div>
+          <div className="themes-title">🎨 Choose a theme</div>
           {THEMES.map(t => (
             <button key={t.id} className={theme === t.id ? 'nav active' : 'nav'}
               onClick={() => setTheme(t.id)}>{t.label}</button>
@@ -83,7 +83,7 @@ export default function App() {
       <div className="main">
         <header className="hero">
           <h1>🏆 Historia</h1>
-          <p>Har World Cup ki kahani — winner, top scorer, player of the tournament aur best goalkeeper, sab ek jagah.</p>
+          <p>Every World Cup story — winner, top scorer, player of the tournament and best goalkeeper, all in one place.</p>
           <input className="search" placeholder="Search year, team or player... e.g. Messi, 2022, Brazil"
             value={search} onChange={e => { setSearch(e.target.value); setCategory('all'); }} />
         </header>
@@ -138,7 +138,7 @@ export default function App() {
 
         {category === 'scorers' && (
           <section className="panel">
-            <h2>⚽ Top Scorers — sab se zyada goals ek tournament mein</h2>
+            <h2>⚽ Top Scorers — most goals in a single tournament</h2>
             {scorers.map((w, i) => (
               <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); }}>
                 <span className="rank">{i + 1}</span>
@@ -193,7 +193,7 @@ export default function App() {
 
         {page === 'detail' && selected && (
           <div className="detail-page">
-            <button className="back" onClick={() => setPage('home')}>← Wapas saare World Cups</button>
+            <button className="back" onClick={() => setPage('home')}>← Back to all World Cups</button>
             <div className="dp-hero">
               <div className="detail-year">{selected.year}</div>
               <div>
@@ -250,8 +250,8 @@ export default function App() {
               </div>
             )}
             <div className="dp-nav">
-              <button className="back" onClick={() => { const i = cups.findIndex(w => w.year === selected.year); if (i > 0) setSelected(cups[i-1]); }}>← Pichla World Cup</button>
-              <button className="back" onClick={() => { const i = cups.findIndex(w => w.year === selected.year); if (i < cups.length-1) setSelected(cups[i+1]); }}>Agla World Cup →</button>
+              <button className="back" onClick={() => { const i = cups.findIndex(w => w.year === selected.year); if (i > 0) setSelected(cups[i-1]); }}>← Previous World Cup</button>
+              <button className="back" onClick={() => { const i = cups.findIndex(w => w.year === selected.year); if (i < cups.length-1) setSelected(cups[i+1]); }}>Next World Cup →</button>
             </div>
           </div>
         )}
