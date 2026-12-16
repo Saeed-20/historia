@@ -8,6 +8,13 @@ const FLAGS = {
 };
 const flag = t => FLAGS[t] || '🏳️';
 
+const THEMES = [
+  { id: 'emerald', label: '🟢 Emerald Gold' },
+  { id: 'vice', label: '🌴 Vice City Neon' },
+  { id: 'royal', label: '🔵 Royal Blue' },
+  { id: 'sunset', label: '🌅 Sunset Orange' },
+];
+
 const CATEGORIES = [
   { id: 'all', label: '🏆 All World Cups' },
   { id: 'titles', label: '⭐ Titles by Team' },
@@ -22,6 +29,9 @@ export default function App() {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState(null);
   const [category, setCategory] = useState('all');
+  const [theme, setTheme] = useState('emerald');
+  const [page, setPage] = useState('home');
+  const [tab, setTab] = useState('overview');
   const [source, setSource] = useState('');
 
   useEffect(() => {
@@ -45,7 +55,7 @@ export default function App() {
   const keepers = cups.filter(w => w.bestGoalkeeper);
 
   return (
-    <div className="layout">
+    <div className="layout" data-theme={theme}>
       <aside className="sidebar">
         <div className="logo">🏆 Historia</div>
         <p className="side-sub">World Cup History<br />1930 — 2022</p>
@@ -55,6 +65,13 @@ export default function App() {
               onClick={() => setCategory(c.id)}>{c.label}</button>
           ))}
         </nav>
+        <div className="themes">
+          <div className="themes-title">🎨 Theme select karo</div>
+          {THEMES.map(t => (
+            <button key={t.id} className={theme === t.id ? 'nav active' : 'nav'}
+              onClick={() => setTheme(t.id)}>{t.label}</button>
+          ))}
+        </div>
         <div className="side-foot">
           <div>{cups.length} tournaments</div>
           <div>{titles.length} champion teams</div>
@@ -91,7 +108,7 @@ export default function App() {
             {filtered.map((w, i) => (
               <button key={w.year} style={{ animationDelay: `${i * 40}ms` }}
                 className={'card' + (selected?.year === w.year ? ' active' : '')}
-                onClick={() => { setSelected(w); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+                onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
                 <div className="card-year">{w.year} <span className="card-host">{w.host}</span></div>
                 <div className="card-winner">{flag(w.winner)} {w.winner}</div>
                 <div className="muted">beat {w.runnerUp} {w.finalScore}</div>
@@ -122,7 +139,7 @@ export default function App() {
           <section className="panel">
             <h2>⚽ Top Scorers — sab se zyada goals ek tournament mein</h2>
             {scorers.map((w, i) => (
-              <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setCategory('all'); }}>
+              <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); }}>
                 <span className="rank">{i + 1}</span>
                 <span className="row-main">{w.topScorer}</span>
                 <span className="muted">{w.year} · {flag(w.winner)} {w.winner}</span>
@@ -137,7 +154,7 @@ export default function App() {
             <h2>🌟 Player of the Tournament (Golden Ball)</h2>
             <p className="muted">Ye award 1982 se shuru hua.</p>
             {players.map(w => (
-              <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setCategory('all'); }}>
+              <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); }}>
                 <span className="rank">{w.year}</span>
                 <span className="row-main">🌟 {w.playerOfTournament}</span>
                 <span className="muted">Champions: {flag(w.winner)} {w.winner}</span>
@@ -151,7 +168,7 @@ export default function App() {
             <h2>🧤 Best Goalkeepers (Golden Glove)</h2>
             <p className="muted">Ye award 1994 se shuru hua.</p>
             {keepers.map(w => (
-              <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setCategory('all'); }}>
+              <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); }}>
                 <span className="rank">{w.year}</span>
                 <span className="row-main">🧤 {w.bestGoalkeeper}</span>
                 <span className="muted">Champions: {flag(w.winner)} {w.winner}</span>
@@ -164,13 +181,59 @@ export default function App() {
           <section className="panel">
             <h2>🏟️ All Finals</h2>
             {cups.map(w => (
-              <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setCategory('all'); }}>
+              <button className="row clickable" key={w.year} onClick={() => { setSelected(w); setPage('detail'); setTab('overview'); }}>
                 <span className="rank">{w.year}</span>
                 <span className="row-main">{flag(w.winner)} {w.winner} <em>{w.finalScore}</em> {flag(w.runnerUp)} {w.runnerUp}</span>
                 <span className="muted">{w.host}</span>
               </button>
             ))}
           </section>
+        )}
+
+        {page === 'detail' && selected && (
+          <div className="detail-page">
+            <button className="back" onClick={() => setPage('home')}>← Wapas saare World Cups</button>
+            <div className="dp-hero">
+              <div className="detail-year">{selected.year}</div>
+              <div>
+                <h2>{flag(selected.winner)} {selected.winner}</h2>
+                <p className="muted">FIFA World Cup {selected.year} · Host: {selected.host}</p>
+                <p className="dp-final">Final: {selected.winner} {selected.finalScore} {selected.runnerUp}</p>
+              </div>
+            </div>
+            <div className="tabs">
+              {[['overview','📋 Overview'],['players','👥 Players & Awards'],['final','🏟️ Final']].map(([id,label]) => (
+                <button key={id} className={tab === id ? 'tab active' : 'tab'} onClick={() => setTab(id)}>{label}</button>
+              ))}
+            </div>
+            {tab === 'overview' && (
+              <div className="facts">
+                <div className="fact"><span>🏆 Champions</span><strong>{flag(selected.winner)} {selected.winner}</strong><em>{selected.year}</em></div>
+                <div className="fact"><span>🥈 Runner-up</span><strong>{flag(selected.runnerUp)} {selected.runnerUp}</strong><em>Final {selected.finalScore}</em></div>
+                <div className="fact"><span>🌍 Host</span><strong>{selected.host}</strong><em>FIFA World Cup</em></div>
+                <div className="fact"><span>⚽ Top Scorer</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
+              </div>
+            )}
+            {tab === 'players' && (
+              <div className="facts">
+                <div className="fact"><span>⚽ Golden Boot</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
+                <div className="fact"><span>🌟 Golden Ball</span><strong>{selected.playerOfTournament || 'Award did not exist yet'}</strong><em>Player of the Tournament</em></div>
+                <div className="fact"><span>🧤 Golden Glove</span><strong>{selected.bestGoalkeeper || 'Award did not exist yet'}</strong><em>Best Goalkeeper</em></div>
+              </div>
+            )}
+            {tab === 'final' && (
+              <div className="final-box">
+                <div className="final-team">{flag(selected.winner)}<strong>{selected.winner}</strong></div>
+                <div className="final-score">{selected.finalScore}</div>
+                <div className="final-team">{flag(selected.runnerUp)}<strong>{selected.runnerUp}</strong></div>
+                <p className="muted">Host: {selected.host} · {selected.year}</p>
+              </div>
+            )}
+            <div className="dp-nav">
+              <button className="back" onClick={() => { const i = cups.findIndex(w => w.year === selected.year); if (i > 0) setSelected(cups[i-1]); }}>← Pichla World Cup</button>
+              <button className="back" onClick={() => { const i = cups.findIndex(w => w.year === selected.year); if (i < cups.length-1) setSelected(cups[i+1]); }}>Agla World Cup →</button>
+            </div>
+          </div>
         )}
 
         <footer>Historia · React frontend + Express backend API</footer>
