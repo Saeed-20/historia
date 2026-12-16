@@ -1,7 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const worldCups = require('./data');
-const players = require('./players');
+const players = require('./allPlayers.json'); // every World Cup squad player, 1930-2022
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 const app = express();
 app.use(cors());            // frontend (React) ko allow karo
@@ -34,14 +35,21 @@ app.get('/api/stats/titles', (req, res) => {
     .sort((a, b) => b.count - a.count));
 });
 
-// Players
-app.get('/api/players', (req, res) => res.json(players));
+// Players: /api/players?q=messi&limit=8 for autocomplete, no q returns the count
+app.get('/api/players', (req, res) => {
+  const q = norm(req.query.q || '');
+  if (!q) return res.json({ count: players.length });
+  const limit = Math.min(Number(req.query.limit) || 8, 50);
+  res.json(players.filter(p => norm(p.name).includes(q))
+    .sort((a, b) => (norm(a.name).startsWith(q) ? 0 : 1) - (norm(b.name).startsWith(q) ? 0 : 1) || b.goals - a.goals)
+    .slice(0, limit));
+});
 
 // Search players, teams and World Cups
 app.get('/api/search', (req, res) => {
   const q = (req.query.q || '').toLowerCase();
   if (!q) return res.json({ players: [], teams: [], worldCups: [] });
-  const foundPlayers = players.filter(p => p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q));
+  const foundPlayers = players.filter(p => norm(p.name).includes(norm(q))).slice(0, 8);
   const teamNames = [...new Set(worldCups.flatMap(w => [w.winner, w.runnerUp]))]
     .filter(t => t.toLowerCase().includes(q));
   const teams = teamNames.map(team => ({
@@ -56,7 +64,7 @@ app.get('/api/search', (req, res) => {
   res.json({ players: foundPlayers, teams, worldCups: foundCups });
 });
 
-app.get('/', (req, res) => res.json({ name: 'Historia API', endpoints: ['/api/world-cups', '/api/world-cups/:year', '/api/stats/titles'] }));
+app.get('/', (req, res) => res.json({ name: 'Historia API', endpoints: ['/api/world-cups', '/api/world-cups/:year', '/api/stats/titles', '/api/players?q=', '/api/search?q='] }));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Historia backend running on http://localhost:${PORT}`));
