@@ -196,3 +196,16 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.12}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* Project Brain components, hand-rolled dependency-free */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:.7rem 0;background:#fff;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee 55s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{white-space:nowrap;font-weight:700;color:var(--muted);font-size:.92rem;letter-spacing:.02em}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.giant-wordmark{display:flex;justify-content:center;overflow:hidden;width:100%;
+  font-size:clamp(3rem,13vw,10.5rem);font-weight:800;letter-spacing:-.03em;line-height:.95;
+  color:rgba(27,33,36,.07);user-select:none;margin-top:.5rem}
+.giant-wordmark span{display:inline-block;animation:rise .5s var(--ease) both}
