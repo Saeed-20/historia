@@ -278,3 +278,8 @@ body{color:var(--text);
   .dp-img{width:100%;height:190px}
   .card-img img{height:104px}
 }
+.card-img{background:linear-gradient(160deg,#fffaf0,#f3e3c8)}
+.card-img img{height:190px;object-fit:contain;padding:10px}
+.card:hover .card-img img{transform:scale(1.06)}
+.dp-img{object-fit:contain;background:#fffaf0;padding:8px}
+@media(max-width:640px){.card-img img{height:150px}}
