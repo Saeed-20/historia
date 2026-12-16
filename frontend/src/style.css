@@ -161,3 +161,9 @@ footer { text-align: center; color: #7fa58c; margin-top: 36px; }
 .suggestion:last-child { border-bottom: 0; }
 .suggestion:hover { background: #2563eb33; }
 @media (max-width: 640px) { .suggestion { flex-direction: column; gap: 2px; } }
+.site-footer { text-align:center; margin-top:44px; padding-top:26px; border-top:1px solid #2563eb44; display:grid; gap:14px; justify-items:center; }
+.made-by { font-size:18px; }
+.made-by strong { color:#93c5fd; }
+.socials { display:flex; gap:18px; }
+.socials a { color:#cfe8d8; display:grid; place-items:center; width:48px; height:48px; border-radius:50%; border:1px solid #2563eb66; background:#0a1e4a; transition:all .2s; }
+.socials a:hover { transform:translateY(-4px) scale(1.08); color:#fff; border-color:#93c5fd; box-shadow:0 10px 24px #000a; }
