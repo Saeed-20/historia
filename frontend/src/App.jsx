@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import fallbackData from './data.json';
+import fallbackPlayers from './players.json';
 
 const FLAGS = {
   Uruguay: '🇺🇾', Italy: '🇮🇹', Brazil: '🇧🇷', 'West Germany': '🇩🇪', Germany: '🇩🇪',
@@ -48,6 +49,19 @@ export default function App() {
     return Object.entries(t).map(([team, count]) => ({ team, count })).sort((a, b) => b.count - a.count);
   }, [cups]);
 
+  const q = search.trim().toLowerCase();
+  const foundPlayers = q ? fallbackPlayers.filter(p =>
+    p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q)) : [];
+  const foundTeams = q ? [...new Set(cups.flatMap(w => [w.winner, w.runnerUp]))]
+    .filter(t => t.toLowerCase().includes(q))
+    .map(team => ({
+      team,
+      titles: cups.filter(w => w.winner === team).length,
+      finals: cups.filter(w => w.winner === team || w.runnerUp === team).length,
+      runnerUps: cups.filter(w => w.runnerUp === team).length,
+      winningYears: cups.filter(w => w.winner === team).map(w => w.year),
+    })) : [];
+
   const filtered = cups.filter(w =>
     JSON.stringify(w).toLowerCase().includes(search.toLowerCase()));
 
@@ -66,13 +80,6 @@ export default function App() {
               onClick={() => setCategory(c.id)}>{c.label}</button>
           ))}
         </nav>
-        <div className="themes">
-          <div className="themes-title">🎨 Choose a theme</div>
-          {THEMES.map(t => (
-            <button key={t.id} className={theme === t.id ? 'nav active' : 'nav'}
-              onClick={() => setTheme(t.id)}>{t.label}</button>
-          ))}
-        </div>
         <div className="side-foot">
           <div>{cups.length} tournaments</div>
           <div>{titles.length} champion teams</div>
@@ -87,6 +94,39 @@ export default function App() {
           <input className="search" placeholder="Search year, team or player... e.g. Messi, 2022, Brazil"
             value={search} onChange={e => { setSearch(e.target.value); setCategory('all'); }} />
         </header>
+
+
+        {q && (
+          <section className="panel search-results">
+            <h2>🔍 Results for "{search}"</h2>
+            {foundPlayers.length === 0 && foundTeams.length === 0 && filtered.length === 0 &&
+              <p className="muted">No player, team or World Cup found. Try Messi, Ronaldo, Brazil, 2022...</p>}
+            {foundPlayers.map(p => (
+              <div className="player-card" key={p.name}>
+                <h3>👤 {p.name} <span className="muted">{flag(p.team)} {p.team}</span></h3>
+                <div className="facts">
+                  <div className="fact"><span>World Cups</span><strong>{p.worldCups}</strong><em>{p.years}</em></div>
+                  <div className="fact"><span>Matches</span><strong>{p.matches}</strong></div>
+                  <div className="fact"><span>Goals</span><strong>{p.goals}</strong></div>
+                  <div className="fact"><span>Assists</span><strong>{p.assists}</strong></div>
+                  <div className="fact"><span>Titles</span><strong>{'⭐'.repeat(p.titles) || '0'}</strong><em>{p.titles} World Cup{p.titles === 1 ? '' : 's'} won</em></div>
+                </div>
+                <p className="muted" style={{marginTop:10}}>{p.note}</p>
+              </div>
+            ))}
+            {foundTeams.map(t => (
+              <div className="player-card" key={t.team}>
+                <h3>{flag(t.team)} {t.team}</h3>
+                <div className="facts">
+                  <div className="fact"><span>Titles</span><strong>{t.titles}</strong><em>{t.winningYears.join(', ') || 'No titles yet'}</em></div>
+                  <div className="fact"><span>Finals played</span><strong>{t.finals}</strong></div>
+                  <div className="fact"><span>Runner-up</span><strong>{t.runnerUps}</strong></div>
+                </div>
+              </div>
+            ))}
+            {filtered.length > 0 && <p className="muted" style={{marginTop:12}}>{filtered.length} World Cup{filtered.length === 1 ? '' : 's'} match below 👇</p>}
+          </section>
+        )}
 
         {category === 'all' && selected && (
           <section className="detail" key={selected.year}>
