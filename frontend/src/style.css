@@ -550,3 +550,5 @@ h1,h2,h3,.logo,.detail-year,.card-year,.final-score,.giant-wordmark{font-family:
 .era-years{font-family:Anton,sans-serif;font-size:1.6rem;color:#f2620f;margin:0 0 8px}
 .era-peak{border-top:6px solid #f2620f}
 .era-down{border-top:6px solid #141310}
+
+.dp-summary{max-width:72ch;font-size:1.02rem;line-height:1.65;margin:0 0 1.1rem}
