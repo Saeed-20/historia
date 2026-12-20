@@ -533,3 +533,20 @@ h1,h2,h3,.logo,.detail-year,.card-year,.final-score,.giant-wordmark{font-family:
   .match-team .flag-img{width:1.05em;height:.72em;margin-right:.22em}
   .match-score{font-size:.84rem;padding:.22rem .38rem}
 }
+
+/* Teams page */
+.flag-fallback{display:inline-flex;align-items:center;justify-content:center;background:#141310;color:#f4f1ea;font-size:.55rem;font-weight:700;letter-spacing:.05em;border-radius:2px}
+.teams-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.teams-search{flex:1 1 220px;min-width:0}
+.teams-sort{display:flex;flex-wrap:wrap;gap:8px}
+.teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.team-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fffdf8;border:2px solid #141310;padding:14px;cursor:pointer;font:inherit;transition:transform .18s ease,box-shadow .18s ease}
+.team-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 #141310}
+.team-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.05rem}
+.team-card-head .flag-img{width:30px;height:auto}
+.team-card-meta{color:#6b675e;font-size:.9rem}
+.team-card-best{font-size:.92rem}
+.team-story p{line-height:1.75;margin:0 0 14px;font-size:1.02rem}
+.era-years{font-family:Anton,sans-serif;font-size:1.6rem;color:#f2620f;margin:0 0 8px}
+.era-peak{border-top:6px solid #f2620f}
+.era-down{border-top:6px solid #141310}
