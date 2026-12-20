@@ -161,6 +161,60 @@ const sortedGoals = m => [
 ].sort((a, b) => goalMinuteValue(a.minute) - goalMinuteValue(b.minute));
 const halfTimeScore = m => [1, 2].map(side =>
   (m[`goals${side}`] || []).filter(g => goalMinuteValue(g.minute) < 46).length);
+const finalMatchFor = (year, winner, runnerUp) => {
+  const ms = matchesData[year] || [];
+  return ms.find(m => /^Final$/i.test(m.round || ''))
+    || [...ms].reverse().find(m => [m.team1, m.team2].includes(winner) && [m.team1, m.team2].includes(runnerUp))
+    || null;
+};
+const scoreText = m => {
+  const sc = m.et || m.ft;
+  if (!sc) return 'vs';
+  return `${sc[0]}–${sc[1]}${m.p ? ` (${m.p[0]}–${m.p[1]} pens)` : ''}${m.et && !m.p ? ' (aet)' : ''}`;
+};
+const winnerSide = m => { const sc = m.et || m.ft; return sc ? (sc[0] > sc[1] ? 1 : sc[1] > sc[0] ? 2 : 0) : 0; };
+// Static two-sided orange goal timeline (shared by match page + Final tab).
+const GoalTimeline = ({ m }) => {
+  const goals = sortedGoals(m);
+  if (!goals.length) return <p className="muted">No goals in this match.</p>;
+  return (<>
+    <div className="goal-teams">
+      <span className="goal-teams-left"><TeamLink team={m.team1} /></span>
+      <span className="goal-teams-right"><TeamLink team={m.team2} /></span>
+    </div>
+    <ol className="goal-timeline">
+      {goals.map((g, i) => (
+        <li className={`goal-item goal-side-${g.side}`} key={i}>
+          <span className="goal-cell goal-cell-left">
+            {g.side === 1 && (<>
+              <span className="goal-name"><PlayerLink name={g.name} />{g.penalty ? ' (penalty)' : ''}{g.owngoal ? ' (own goal)' : ''}</span>
+              <span className="goal-minute">{g.minute}'</span>
+            </>)}
+          </span>
+          <span className="goal-dot" aria-hidden="true" />
+          <span className="goal-cell goal-cell-right">
+            {g.side === 2 && (<>
+              <span className="goal-minute">{g.minute}'</span>
+              <span className="goal-name"><PlayerLink name={g.name} />{g.penalty ? ' (penalty)' : ''}{g.owngoal ? ' (own goal)' : ''}</span>
+            </>)}
+          </span>
+        </li>
+      ))}
+    </ol>
+  </>);
+};
+// Clean aligned teams + score line used in match/final rows.
+const MatchLine = ({ m, teamA, teamB, score }) => {
+  const win = m ? winnerSide(m) : 1;
+  const a = teamA || m.team1, b = teamB || m.team2;
+  return (
+    <span className="match-line">
+      <span className={`match-team match-team-a${win === 1 ? ' winner-name' : ''}`}><TeamLink team={a} /></span>
+      <strong className="match-score">{score || scoreText(m)}</strong>
+      <span className={`match-team match-team-b${win === 2 ? ' winner-name' : ''}`}><TeamLink team={b} /></span>
+    </span>
+  );
+};
 const ageNow = birthDate => {
   if (!birthDate) return null;
   const b = new Date(birthDate), now = new Date();
@@ -533,13 +587,23 @@ export default function App() {
         {page === 'home' && !routePlayer && !routeTeam && category === 'finals' && (
           <section className="panel">
             <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>All Finals</GradientText></h2>
-            {cups.map(w => (
-              <button className="row clickable" key={w.year} onClick={() => { setTab('overview'); go(`/world-cup/${w.year}`); }}>
-                <span className="rank">{w.year}</span>
-                <span className="row-main"><TeamLink team={w.winner} /> <em>{w.finalScore}</em> <TeamLink team={w.runnerUp} /></span>
-                <span className="muted">{w.host}</span>
-              </button>
-            ))}
+            {cups.map(w => {
+              const fm = finalMatchFor(w.year, w.winner, w.runnerUp);
+              const openFinal = () => fm ? go(`/world-cup/${w.year}/match/${fm.id}`) : go(`/world-cup/${w.year}`);
+              return (
+              <div className="final-row clickable" key={w.year} role="link" tabIndex={0}
+                aria-label={`${w.year} final, ${w.winner} ${w.finalScore} ${w.runnerUp}`}
+                onClick={openFinal}
+                onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFinal(); } }}>
+                <span className="final-year">{w.year}</span>
+                <span className="final-main">
+                  <MatchLine m={fm} teamA={w.winner} teamB={w.runnerUp} score={w.finalScore} />
+                  <span className="row-meta">Host: {w.host}</span>
+                </span>
+                <span className="row-chevron" aria-hidden="true">›</span>
+              </div>
+              );
+            })}
           </section>
         )}
 
@@ -575,20 +639,25 @@ export default function App() {
                 <h2>All matches — {selected.year}</h2>
                 <p className="muted">{(matchesData[selected.year] || []).length} matches. Open any match for goal scorers with minutes, venue and date.</p>
                 {(matchesData[selected.year] || []).map((m, mi) => (
-                  <motion.button className="row clickable match-row" key={m.id}
+                  <motion.div className="match-row clickable" key={m.id} role="link" tabIndex={0}
+                    aria-label={`${m.team1} ${scoreText(m)} ${m.team2}`}
                     initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.45, delay: Math.min(mi % 8, 7) * 0.05, ease: 'easeOut' }}
-                    whileHover={{ x: 6 }} whileTap={{ scale: 0.99 }}
-                    onClick={() => go(`/world-cup/${selected.year}/match/${m.id}`)}>
-                    <span className="rank">{m.date ? m.date.slice(5) : ''}</span>
-                    <span className="row-main"><ScoreLine m={m} /></span>
-                    <span className="muted">{m.group || m.round}{m.ground ? ` · ${m.ground}` : ''}</span>
-                    {sortedGoals(m).length > 0 &&
-                      <span className="match-goals">
-                        {sortedGoals(m).map(g=>`${g.name} ${g.minute}'${g.penalty ? ' (pen)' : ''}${g.owngoal ? ' (OG)' : ''}`).join(' · ')}
-                      </span>}
-                  </motion.button>
+                    whileHover={{ x: 4 }} whileTap={{ scale: 0.995 }}
+                    onClick={() => go(`/world-cup/${selected.year}/match/${m.id}`)}
+                    onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(`/world-cup/${selected.year}/match/${m.id}`); } }}>
+                    <span className="match-date">{m.date ? m.date.slice(5) : ''}</span>
+                    <span className="match-main">
+                      <MatchLine m={m} />
+                      <span className="row-meta">{m.group || m.round}{m.ground ? ` · ${m.ground}` : ''}</span>
+                      {sortedGoals(m).length > 0 &&
+                        <span className="match-goals">
+                          {sortedGoals(m).map(g=>`${g.name} ${g.minute}'${g.penalty ? ' (pen)' : ''}${g.owngoal ? ' (OG)' : ''}`).join(' · ')}
+                        </span>}
+                    </span>
+                    <span className="row-chevron" aria-hidden="true">›</span>
+                  </motion.div>
                 ))}
               </section>
             )}
@@ -599,14 +668,24 @@ export default function App() {
                 <div className="fact"><span>Golden Glove</span><strong>{selected.bestGoalkeeper ? <AwardNames names={selected.bestGoalkeeper} award="Golden Glove" year={selected.year} /> : 'Award did not exist yet'}</strong><em>Best Goalkeeper</em></div>
               </div>
             )}
-            {tab === 'final' && (
-              <div className="final-box">
-                <div className="final-team"><strong><TeamLink team={selected.winner} /></strong></div>
-                <div className="final-score">{selected.finalScore}</div>
-                <div className="final-team"><strong><TeamLink team={selected.runnerUp} /></strong></div>
-                <p className="muted">Host: {selected.host} · {selected.year}</p>
-              </div>
-            )}
+            {tab === 'final' && (() => {
+              const fm = finalMatchFor(selected.year, selected.winner, selected.runnerUp);
+              return (<div className="final-tab">
+                <div className="final-box">
+                  <div className="final-team"><strong><TeamLink team={fm ? fm.team1 : selected.winner} /></strong></div>
+                  <div className="final-score">{fm ? scoreText(fm) : selected.finalScore}</div>
+                  <div className="final-team"><strong><TeamLink team={fm ? fm.team2 : selected.runnerUp} /></strong></div>
+                  <p className="muted">Host: {selected.host} · {selected.year}{fm?.date ? ` · ${fm.date}` : ''}{fm?.ground ? ` · ${fm.ground}` : ''}</p>
+                </div>
+                {fm && (
+                  <section className="panel final-timeline">
+                    <h2>Goal scorers</h2>
+                    <GoalTimeline m={fm} />
+                    <button className="back final-open" onClick={() => go(`/world-cup/${selected.year}/match/${fm.id}`)}>Open full match detail →</button>
+                  </section>
+                )}
+              </div>);
+            })()}
             </motion.div></AnimatePresence>
             <div className="dp-nav">
               <button className="back" onClick={() => { const i = cups.findIndex(w => w.year === selected.year); if (i > 0) go(`/world-cup/${cups[i-1].year}`); }}>← Previous World Cup</button>
