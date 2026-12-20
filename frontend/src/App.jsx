@@ -403,6 +403,11 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   const go = (path) => { location.hash = path; };
+  const [pendingSection, setPendingSection] = useState(null);
+  const scrollToSection = (id) => document.getElementById(`section-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const goHome = () => { if (route === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); else go('/'); };
+  const goSection = (id) => { if (route === '/') scrollToSection(id); else { setPendingSection(id); go('/'); } };
+  useEffect(() => { if (route === '/' && pendingSection) { const t = setTimeout(() => { scrollToSection(pendingSection); setPendingSection(null); }, 350); return () => clearTimeout(t); } }, [route, pendingSection]);
   const routeParts = route.split('/').filter(Boolean);
   const routeYear = routeParts[0] === 'world-cup' ? Number(routeParts[1]) : null;
   const routeMatchId = routeParts[2] === 'match' ? Number(routeParts[3]) : null;
@@ -411,6 +416,7 @@ export default function App() {
   const playerAward = new URLSearchParams(playerQuery || '');
   const routeTeam = routeParts[0] === 'team' ? decodeURIComponent(routeParts.slice(1).join('/')) : null;
   const page = routeYear ? 'detail' : routeTeam ? 'team' : 'home';
+  const isHome = route === '/';
   const [source, setSource] = useState('');
   const [selectedPlayer, setSelectedPlayer] = useState(null);
 
@@ -467,35 +473,20 @@ export default function App() {
   const keepers = cups.filter(w => w.bestGoalkeeper);
 
   return (
-    <div className="layout" data-theme={theme}>
-      <aside className="sidebar">
-        <div className="logo">Historia</div>
-        <p className="side-sub">World Cup History<br />1930 — 2026</p>
-        <nav>
-          {CATEGORIES.map(c => (
-            <button key={c.id} className={category === c.id ? 'nav active' : 'nav'}
-              onClick={() => go(c.id === 'all' ? '/' : `/category/${c.id}`)}>{c.label}</button>
-          ))}
-        </nav>
-        <div className="side-foot">
-          <div>{cups.length} tournaments</div>
-          <div>{titles.length} champion teams</div>
-          <div className="muted">{source}</div>
-        </div>
-      </aside>
+    <div className={`layout ${isHome ? 'home-layout' : 'inner-layout'}`} data-theme={theme}>
 
       <div className="main">
-        <div className="pill-header">
-          <button className="pill-logo" onClick={() => go('/')}>Historia</button>
-          <nav className="pill-nav">
-            {CATEGORIES.map(c => (
-              <button key={c.id} className={page === 'home' && category === c.id ? 'pill-link active' : 'pill-link'}
-                onClick={() => go(c.id === 'all' ? '/' : `/category/${c.id}`)}>{c.label}</button>
+        <div className={`home-topnav site-topnav${isHome ? '' : ' inner-topnav'}`}>
+          <button className="home-logo" onClick={goHome} aria-label="Historia home">HISTORIA</button>
+          <nav className="home-nav" aria-label="Main">
+            <button className={`home-nav-link home-button${isHome ? ' active' : ''}`} onClick={goHome}>Home</button>
+            {[['all','All World Cups'],['titles','Titles'],['scorers','Top Scorers'],['players','Awards'],['finals','Finals'],['teams','Teams']].map(([id,label]) => (
+              <button key={id} className="home-nav-link" onClick={() => goSection(id)}>{label}</button>
             ))}
+            <a className="home-nav-link home-github" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
           </nav>
-          <a className="pill-cta" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
         </div>
-        {page === 'home' && !routePlayer && !routeTeam && (<>
+        {isHome && (<>
         <header className="hero hero-animated hero-cine">
           <HeroChampions cups={cups} go={go} />
           <div className="hero-shade" aria-hidden="true" />
@@ -507,7 +498,7 @@ export default function App() {
             <p className="cine-sub">{fallbackData.length} editions. {TOTAL_MATCHES.toLocaleString()} matches. {allPlayers.length.toLocaleString()} player records.<br />Search any player, team or year.</p>
             <div className="hero-ctas">
               <MagneticButton className="magnetic-gold" onClick={() => go('/world-cup/1930')}>Start the journey</MagneticButton>
-              <MagneticButton className="magnetic-ghost" onClick={() => go('/category/finals')}>View finals</MagneticButton>
+              <MagneticButton className="magnetic-ghost" onClick={() => goSection('finals')}>View finals</MagneticButton>
             </div>
           </div>
           <div className="search-wrap">
@@ -608,10 +599,10 @@ export default function App() {
         )}
 
 
-        {page === 'home' && !routePlayer && !routeTeam && category === 'all' && (<>
-          <div className="section-head"><span>01</span><h2>All World Cups</h2>
-            <p className="muted">Open any edition for its matches, scorers and story.</p></div>
-          <main className="grid">
+        {page === 'home' && !routePlayer && !routeTeam && (isHome || category === 'all') && (<>
+          <div className="section-head exact-head single-section" id="section-all"><h2>ALL WORLD CUPS</h2>
+            <p className="muted">{fallbackData.length} editions · 1930 — 2026</p></div>
+          <main className="grid single-grid">
             {filtered.map((w, i) => (
               <button key={w.year} style={{ animationDelay: `${i * 40}ms` }}
                 className={'card' + (selected?.year === w.year ? ' active' : '')}
@@ -625,8 +616,8 @@ export default function App() {
           </main>
         </>)}
 
-        {page === 'home' && !routePlayer && !routeTeam && category === 'titles' && (
-          <section className="panel">
+        {page === 'home' && !routePlayer && !routeTeam && (isHome || category === 'titles') && (
+          <section className="panel single-section" id="section-titles">
             <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Titles by Team</GradientText></h2>
             {titles.map((t, i) => (
               <div className="row" key={t.team}>
@@ -640,8 +631,8 @@ export default function App() {
           </section>
         )}
 
-        {page === 'home' && !routePlayer && !routeTeam && category === 'scorers' && (
-          <section className="panel">
+        {page === 'home' && !routePlayer && !routeTeam && (isHome || category === 'scorers') && (
+          <section className="panel single-section" id="section-scorers">
             <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Top Scorers — most goals in a single tournament</GradientText></h2>
             {scorers.map((w, i) => (
               <div className="row" key={w.year}>
@@ -654,8 +645,8 @@ export default function App() {
           </section>
         )}
 
-        {page === 'home' && !routePlayer && !routeTeam && category === 'players' && (
-          <section className="panel">
+        {page === 'home' && !routePlayer && !routeTeam && (isHome || category === 'players') && (
+          <section className="panel single-section" id="section-players">
             <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Player of the Tournament (Golden Ball)</GradientText></h2>
             <p className="muted">This award began in 1982.</p>
             {players.map(w => (
@@ -668,8 +659,8 @@ export default function App() {
           </section>
         )}
 
-        {page === 'home' && !routePlayer && !routeTeam && category === 'keepers' && (
-          <section className="panel">
+        {page === 'home' && !routePlayer && !routeTeam && (isHome || category === 'keepers') && (
+          <section className="panel single-section" id="section-keepers">
             <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Best Goalkeepers (Golden Glove)</GradientText></h2>
             <p className="muted">This award began in 1994.</p>
             {keepers.map(w => (
@@ -682,8 +673,8 @@ export default function App() {
           </section>
         )}
 
-        {page === 'home' && !routePlayer && !routeTeam && category === 'finals' && (
-          <section className="panel">
+        {page === 'home' && !routePlayer && !routeTeam && (isHome || category === 'finals') && (
+          <section className="panel single-section" id="section-finals">
             <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>All Finals</GradientText></h2>
             <p className="muted">1950 had no final: Uruguay beat Brazil in the decisive final-round match.</p>
             {cups.map(w => {
@@ -706,14 +697,14 @@ export default function App() {
           </section>
         )}
 
-        {page === 'home' && !routePlayer && !routeTeam && category === 'teams' && (() => {
+        {page === 'home' && !routePlayer && !routeTeam && (isHome || category === 'teams') && (() => {
           const rows = ALL_TEAMS.map(t => ({ t, st: teamStats(t, cups.length ? cups : fallbackData) }))
             .filter(({t}) => norm(t).includes(norm(teamQuery.trim())))
             .sort((a,b) => teamSort==='name' ? a.t.localeCompare(b.t)
               : teamSort==='editions' ? b.st.editions.length-a.st.editions.length || b.st.titles.length-a.st.titles.length
               : b.st.titles.length-a.st.titles.length || b.st.finals.length-a.st.finals.length || b.st.editions.length-a.st.editions.length);
           return (
-          <section className="panel teams-panel">
+          <section className="panel teams-panel single-section" id="section-teams">
             <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Teams — every nation that has played at a World Cup</GradientText></h2>
             <p className="muted">{ALL_TEAMS.length} team entries including historical states — 84 nations under the successor convention (Russia including the Soviet Union, Czech Republic including Czechoslovakia, Serbia including Yugoslavia and Serbia and Montenegro, DR Congo including Zaire) — 1930 to 2026. Open any team for its full written and statistical history.</p>
             <div className="teams-controls">
@@ -971,7 +962,7 @@ export default function App() {
             <nav className="footer-col" aria-label="Explore">
               <h3>Explore</h3>
               {CATEGORIES.map(c => (
-                <button key={c.id} className="footer-link" onClick={() => go(c.id === 'all' ? '/' : `/category/${c.id}`)}>{c.label}</button>
+                <button key={c.id} className="footer-link" onClick={() => goSection(c.id)}>{c.label}</button>
               ))}
             </nav>
             <div className="footer-col">
