@@ -322,7 +322,7 @@ const HeroChampions = ({ cups, go }) => {
   const [order] = useState(() => {
     // Hero only: high-resolution landscape champions photos (>=1000px wide).
     // Low-res/portrait editions stay in cards/strip, never stretched full-screen.
-    const HERO_YEARS = [1930, 1986, 1998, 2006, 2010, 2014, 2022, 2026];
+    const HERO_YEARS = [1934, 1938, 1986, 1990, 1998, 2006, 2014, 2018, 2022, 2026];
     const years = [...HERO_YEARS];
     for (let i = years.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -483,8 +483,8 @@ export default function App() {
           <button className="home-logo" onClick={goHome} aria-label="Historia home">HISTORIA</button>
           <nav className="home-nav" aria-label="Main">
             <button className={`home-nav-link home-button${isHome ? ' active' : ''}`} onClick={goHome}>Home</button>
-            {[['all','All World Cups'],['titles','Titles'],['scorers','Top Scorers'],['awards','Awards'],['finals','Finals'],['teams','Teams']].map(([id,label]) => (
-              <button key={id} className={`home-nav-link${(!isHome && category===id) || (isHome && id==='all') ? ' active' : ''}`} onClick={() => goSection(id)}>{label}</button>
+            {[['titles','Titles'],['scorers','Top Scorers'],['awards','Awards'],['finals','Finals'],['teams','Teams']].map(([id,label]) => (
+              <button key={id} className={`home-nav-link${!isHome && category===id ? ' active' : ''}`} onClick={() => goSection(id)}>{label}</button>
             ))}
             <a className="home-nav-link home-github" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
           </nav>
