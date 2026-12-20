@@ -2,6 +2,32 @@ import { useEffect, useMemo, useState } from 'react';
 import fallbackData from './data.json';
 import allPlayers from './allPlayers.json';
 import matchesData from './matches.json';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import Galaxy from './components/Galaxy.jsx';
+import BlurText from './components/BlurText.jsx';
+import RotatingText from './components/RotatingText.jsx';
+import CountUp from './components/CountUp.jsx';
+import ScrollVelocity from './components/ScrollVelocity.jsx';
+import SpotlightCard from './components/SpotlightCard.jsx';
+import TrueFocus from './components/TrueFocus.jsx';
+import GradientText from './components/GradientText.jsx';
+import AnimatedContent from './components/AnimatedContent.jsx';
+
+// Scoreline: clean static score, winner shown in bold. No shuffle effects.
+const ScoreLine = ({ m }) => {
+  const score = m.et ? `${m.et[0]}–${m.et[1]}` : m.ft ? `${m.ft[0]}–${m.ft[1]}` : 'vs';
+  const final = m.et || m.ft;
+  const winner = final ? (final[0] > final[1] ? 1 : final[1] > final[0] ? 2 : 0) : 0;
+  const team = (name, side) => <span className={winner === side ? 'winner-name' : ''}>{name}</span>;
+  return (<>
+    <Flag team={m.team1} /> {team(m.team1, 1)}{' '}
+    <strong className="scoreline">{score}</strong>{' '}
+    <Flag team={m.team2} /> {team(m.team2, 2)}
+  </>);
+};
+const Reveal = ({ children, delay = 0, className = '' }) => (
+  <AnimatedContent distance={36} duration={0.7} delay={delay} threshold={0.05} className={className}>{children}</AnimatedContent>
+);
 
 const FLAG_CODES = { Uruguay:'uy', Italy:'it', Brazil:'br', 'West Germany':'de', Germany:'de',
   England:'gb-eng', Argentina:'ar', France:'fr', Spain:'es', Netherlands:'nl', Hungary:'hu',
@@ -22,8 +48,8 @@ const goalMinuteValue = minute => {
 // goals1/goals2 hold goals credited to each team (so an own goal sits on the
 // benefiting team's side); the scorer's own team is the other one.
 const sortedGoals = m => [
-  ...(m.goals1 || []).map(g => ({ ...g, team: g.owngoal ? m.team2 : m.team1 })),
-  ...(m.goals2 || []).map(g => ({ ...g, team: g.owngoal ? m.team1 : m.team2 })),
+  ...(m.goals1 || []).map(g => ({ ...g, side: 1, team: g.owngoal ? m.team2 : m.team1 })),
+  ...(m.goals2 || []).map(g => ({ ...g, side: 2, team: g.owngoal ? m.team1 : m.team2 })),
 ].sort((a, b) => goalMinuteValue(a.minute) - goalMinuteValue(b.minute));
 const halfTimeScore = m => [1, 2].map(side =>
   (m[`goals${side}`] || []).filter(g => goalMinuteValue(g.minute) < 46).length);
@@ -161,10 +187,10 @@ export default function App() {
           <a className="pill-cta" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
         </div>
         {page === 'home' && !routePlayer && (<>
-        <header className="hero">
+        <header className="hero hero-animated"><div className="hero-galaxy" aria-hidden="true"><Galaxy /></div>
           <p className="hero-kicker">Football History Archive · 1930 — 2022</p>
-          <h1 className="grunge-title">HISTORIA</h1>
-          <h2 className="grunge-sub"><span className="orange-line" /> Every World Cup</h2>
+          <BlurText text="HISTORIA" className="grunge-title" delay={80} animateBy="letters" />
+          <h2 className="grunge-sub"><span className="orange-line" /> Every World Cup. Every <RotatingText texts={['legend.','champion.','goal.','story.']} rotationInterval={2200} /></h2>
           <p>The definitive chronicle of the greatest tournament on earth. Every final, every legend,
             every goal and every match that changed football forever — 22 editions, 965 matches, {allPlayers.length.toLocaleString()} players.</p>
           <div className="hero-ctas">
@@ -190,16 +216,14 @@ export default function App() {
           <div className="hero-photo"><img src={IMG('trophy')} alt="World Cup champions lifting the trophy" />
             <span className="hero-caption">Germany, champions of Brazil 2014 — one of 22 World Cup stories inside</span></div>
           <div className="hero-stats">
-            <div><strong>22</strong><span>World Cups</span></div>
-            <div><strong>8</strong><span>Champion teams</span></div>
-            <div><strong>{allPlayers.length.toLocaleString()}</strong><span>Players</span></div>
-            <div><strong>1930–2022</strong><span>92 years of history</span></div>
+            <div><strong><CountUp to={22} duration={1.8} /></strong><span>World Cups</span></div>
+            <div><strong><CountUp to={965} duration={2.2} separator="," /></strong><span>Matches</span></div>
+            <div><strong><CountUp to={allPlayers.length} duration={2.6} separator="," /></strong><span>Players</span></div>
+            <div><strong><CountUp to={8} duration={1.4} /></strong><span>Champion teams</span></div>
           </div>
         </header>
 
-        <div className="marquee" aria-hidden="true"><div className="marquee-track">
-          {[0,1].map(k => <span key={k}>{cups.map(w => `${w.year} ${w.winner}`).join('  ·  ')}  ·  </span>)}
-        </div></div>
+        <ScrollVelocity texts={[cups.map(w => `${w.year} ${w.winner}`).join('  ✦  ') + '  ✦  ']} velocity={55} className="marquee" />
         </>)}
 
         {routePlayer && selectedPlayer && (
@@ -208,11 +232,11 @@ export default function App() {
         {routePlayer && selectedPlayer && (
           <section className="panel search-results">
             <div className="player-card">
-              <h3>{selectedPlayer.name} <span className="muted">{selectedPlayer.team}</span></h3>
+              <h3 className="player-name"><TrueFocus sentence={selectedPlayer.name} borderColor="#f2620f" glowColor="rgba(242,98,15,.35)" animationDuration={0.6} pauseBetweenAnimations={1.2} /> <span className="muted">{selectedPlayer.team}</span></h3>
               <p className="muted">{selectedPlayer.position}
                 {selectedPlayer.birthDate && <> · Born {selectedPlayer.birthDate} · Age {ageNow(selectedPlayer.birthDate)}</>}
               </p>
-              <div className="facts">
+              <Reveal><div className="facts">
                 <div className="fact"><span>World Cups</span><strong>{selectedPlayer.worldCups}</strong><em>{selectedPlayer.years.join(', ')}</em></div>
                 <div className="fact"><span>Matches</span><strong>{selectedPlayer.matches ?? '—'}</strong>
                   {selectedPlayer.starts != null && <em>{selectedPlayer.starts} starts · {selectedPlayer.subApps} as substitute</em>}
@@ -226,7 +250,7 @@ export default function App() {
                 <div className="fact"><span>Titles</span><strong>{'★'.repeat(selectedPlayer.titles) || '0'}</strong><em>{selectedPlayer.titles} World Cup{selectedPlayer.titles === 1 ? '' : 's'} won</em></div>
                 {selectedPlayer.birthDate &&
                   <div className="fact"><span>Age at World Cups</span><strong>{selectedPlayer.years[0] - Number(selectedPlayer.birthDate.slice(0, 4))}–{selectedPlayer.years[selectedPlayer.years.length - 1] - Number(selectedPlayer.birthDate.slice(0, 4))}</strong><em>First to last tournament</em></div>}
-              </div>
+              </div></Reveal>
               {selectedPlayer.note && <p className="muted" style={{marginTop:10}}>{selectedPlayer.note}</p>}
               <button className="nav" style={{marginTop:14}} onClick={() => history.back()}>← Back</button>
             </div>
@@ -292,14 +316,14 @@ export default function App() {
 
         {page === 'home' && !routePlayer && category === 'titles' && (
           <section className="panel">
-            <h2>Titles by Team</h2>
+            <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Titles by Team</GradientText></h2>
             {titles.map((t, i) => (
               <div className="row" key={t.team}>
                 <span className="rank">{i + 1}</span>
                 <span className="row-main"><Flag team={t.team} /> {t.team}</span>
                 <span className="stars">{'★'.repeat(t.count)}</span>
-                <strong>{t.count}</strong>
-                <div className="bar"><div style={{ width: `${t.count / titles[0].count * 100}%` }} /></div>
+                <strong><CountUp to={t.count} duration={1.2} /></strong>
+                <div className="bar"><motion.div initial={{ width: 0 }} whileInView={{ width: `${t.count / titles[0].count * 100}%` }} viewport={{ once: true }} transition={{ duration: 0.9, delay: i * 0.08, ease: 'easeOut' }} /></div>
               </div>
             ))}
           </section>
@@ -307,7 +331,7 @@ export default function App() {
 
         {page === 'home' && !routePlayer && category === 'scorers' && (
           <section className="panel">
-            <h2>Top Scorers — most goals in a single tournament</h2>
+            <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Top Scorers — most goals in a single tournament</GradientText></h2>
             {scorers.map((w, i) => (
               <button className="row clickable" key={w.year} onClick={() => { setTab('overview'); go(`/world-cup/${w.year}`); }}>
                 <span className="rank">{i + 1}</span>
@@ -321,7 +345,7 @@ export default function App() {
 
         {page === 'home' && !routePlayer && category === 'players' && (
           <section className="panel">
-            <h2>Player of the Tournament (Golden Ball)</h2>
+            <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Player of the Tournament (Golden Ball)</GradientText></h2>
             <p className="muted">This award began in 1982.</p>
             {players.map(w => (
               <button className="row clickable" key={w.year} onClick={() => { setTab('overview'); go(`/world-cup/${w.year}`); }}>
@@ -335,7 +359,7 @@ export default function App() {
 
         {page === 'home' && !routePlayer && category === 'keepers' && (
           <section className="panel">
-            <h2>Best Goalkeepers (Golden Glove)</h2>
+            <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Best Goalkeepers (Golden Glove)</GradientText></h2>
             <p className="muted">This award began in 1994.</p>
             {keepers.map(w => (
               <button className="row clickable" key={w.year} onClick={() => { setTab('overview'); go(`/world-cup/${w.year}`); }}>
@@ -349,7 +373,7 @@ export default function App() {
 
         {page === 'home' && !routePlayer && category === 'finals' && (
           <section className="panel">
-            <h2>All Finals</h2>
+            <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>All Finals</GradientText></h2>
             {cups.map(w => (
               <button className="row clickable" key={w.year} onClick={() => { setTab('overview'); go(`/world-cup/${w.year}`); }}>
                 <span className="rank">{w.year}</span>
@@ -377,6 +401,7 @@ export default function App() {
                 <button key={id} className={tab === id ? 'tab active' : 'tab'} onClick={() => setTab(id)}>{label}</button>
               ))}
             </div>
+            <AnimatePresence mode="wait"><motion.div key={tab} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.32, ease: 'easeOut' }}>
             {tab === 'overview' && (
               <div className="facts">
                 <div className="fact"><span>Champions</span><strong><Flag team={selected.winner} /> {selected.winner}</strong><em>{selected.year}</em></div>
@@ -390,17 +415,21 @@ export default function App() {
               <section className="panel">
                 <h2>All matches — {selected.year}</h2>
                 <p className="muted">{(matchesData[selected.year] || []).length} matches. Open any match for goal scorers with minutes, venue and date.</p>
-                {(matchesData[selected.year] || []).map(m => (
-                  <button className="row clickable match-row" key={m.id}
+                {(matchesData[selected.year] || []).map((m, mi) => (
+                  <motion.button className="row clickable match-row" key={m.id}
+                    initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{ duration: 0.45, delay: Math.min(mi % 8, 7) * 0.05, ease: 'easeOut' }}
+                    whileHover={{ x: 6 }} whileTap={{ scale: 0.99 }}
                     onClick={() => go(`/world-cup/${selected.year}/match/${m.id}`)}>
                     <span className="rank">{m.date ? m.date.slice(5) : ''}</span>
-                    <span className="row-main"><Flag team={m.team1} /> {m.team1} <strong>{m.et ? `${m.et[0]}–${m.et[1]}` : m.ft ? `${m.ft[0]}–${m.ft[1]}` : 'vs'}</strong> <Flag team={m.team2} /> {m.team2}</span>
+                    <span className="row-main"><ScoreLine m={m} /></span>
                     <span className="muted">{m.group || m.round}{m.ground ? ` · ${m.ground}` : ''}</span>
                     {sortedGoals(m).length > 0 &&
                       <span className="match-goals">
                         {sortedGoals(m).map(g=>`${g.name} ${g.minute}'${g.penalty ? ' (pen)' : ''}${g.owngoal ? ' (OG)' : ''}`).join(' · ')}
                       </span>}
-                  </button>
+                  </motion.button>
                 ))}
               </section>
             )}
@@ -419,6 +448,7 @@ export default function App() {
                 <p className="muted">Host: {selected.host} · {selected.year}</p>
               </div>
             )}
+            </motion.div></AnimatePresence>
             <div className="dp-nav">
               <button className="back" onClick={() => { const i = cups.findIndex(w => w.year === selected.year); if (i > 0) go(`/world-cup/${cups[i-1].year}`); }}>← Previous World Cup</button>
               <button className="back" onClick={() => { const i = cups.findIndex(w => w.year === selected.year); if (i < cups.length-1) go(`/world-cup/${cups[i+1].year}`); }}>Next World Cup →</button>
@@ -441,8 +471,8 @@ export default function App() {
                 <div>
                   <p className="muted">{m.group || m.round} · FIFA World Cup {selected.year}</p>
                   <h2><Flag team={m.team1} /> {m.team1} vs <Flag team={m.team2} /> {m.team2}</h2>
-                  <p className="dp-final">{m.et ? `${m.et[0]} – ${m.et[1]}` : m.ft ? `${m.ft[0]} – ${m.ft[1]}` : 'Score unavailable'}
-                    {m.p ? ` · Penalties ${m.p[0]}–${m.p[1]}` : ''}{m.et ? ` · After extra time ${m.et[0]}–${m.et[1]}` : ''}</p>
+                  <p className="dp-final match-score-big">{(m.et || m.ft) ? `${(m.et || m.ft)[0]} – ${(m.et || m.ft)[1]}` : 'Score unavailable'}
+                    {m.p ? ` · Penalties ${m.p[0]}–${m.p[1]}` : ''}{m.et ? ' · After extra time' : ''}</p>
                 </div>
               </div>
               <div className="facts">
@@ -454,21 +484,59 @@ export default function App() {
               <section className="panel">
                 <h2>Goal scorers</h2>
                 {goals.length === 0 && <p className="muted">No goals in this match.</p>}
-                {goals.map((g, i) => (
-                  <div className="row" key={i}>
-                    <span className="rank">{g.minute}'</span>
-                    <span className="row-main">{g.name}{g.penalty ? ' (penalty)' : ''}{g.owngoal ? ' (own goal)' : ''}</span>
-                    <span className="muted"><Flag team={g.team} /> {g.team}</span>
+                {goals.length > 0 && (<>
+                  <div className="goal-teams" aria-hidden="true">
+                    <span className="goal-teams-left"><Flag team={m.team1} /> {m.team1}</span>
+                    <span className="goal-teams-right">{m.team2} <Flag team={m.team2} /></span>
                   </div>
-                ))}
+                  <ol className="goal-timeline">
+                    {goals.map((g, i) => (
+                      <li className={`goal-item goal-side-${g.side}`} key={i}>
+                        <span className="goal-cell goal-cell-left">
+                          {g.side === 1 && (<>
+                            <span className="goal-name">{g.name}{g.penalty ? ' (penalty)' : ''}{g.owngoal ? ' (own goal)' : ''}</span>
+                            <span className="goal-minute">{g.minute}'</span>
+                          </>)}
+                        </span>
+                        <span className="goal-dot" aria-hidden="true" />
+                        <span className="goal-cell goal-cell-right">
+                          {g.side === 2 && (<>
+                            <span className="goal-minute">{g.minute}'</span>
+                            <span className="goal-name">{g.name}{g.penalty ? ' (penalty)' : ''}{g.owngoal ? ' (own goal)' : ''}</span>
+                          </>)}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </>)}
               </section>
             </div>
           );
         })()}
 
         <footer className="site-footer">
-          <div className="made-by">Made by <strong>Saeed</strong></div>
-          <div className="socials">
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <div className="footer-logo">Historia</div>
+              <p>Every World Cup. Every Legend. One History. The complete archive of the FIFA World Cup, from Uruguay 1930 to Qatar 2022.</p>
+              <div className="made-by">Made by <strong>Saeed</strong></div>
+            </div>
+            <nav className="footer-col" aria-label="Explore">
+              <h3>Explore</h3>
+              {CATEGORIES.map(c => (
+                <button key={c.id} className="footer-link" onClick={() => go(c.id === 'all' ? '/' : `/category/${c.id}`)}>{c.label}</button>
+              ))}
+            </nav>
+            <div className="footer-col">
+              <h3>The Archive</h3>
+              <div className="footer-stat"><strong>22</strong><span>World Cup editions</span></div>
+              <div className="footer-stat"><strong>965</strong><span>Matches recorded</span></div>
+              <div className="footer-stat"><strong>{allPlayers.length.toLocaleString()}</strong><span>Players profiled</span></div>
+              <div className="footer-stat"><strong>1930 — 2022</strong><span>Years covered</span></div>
+            </div>
+            <div className="footer-col">
+              <h3>Connect</h3>
+              <div className="socials">
             <a href="https://github.com/Saeed-20" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06 0 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
             </a>
@@ -482,7 +550,12 @@ export default function App() {
               <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.4-.12-.56.13-.17.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
             </a>
           </div>
-          <div className="muted">Historia — Every World Cup. Every Legend. One History.</div>
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>© {new Date().getFullYear()} Historia. All rights reserved.</span>
+            <span>Football History Archive · 1930 — 2022</span>
+          </div>
           <div className="giant-wordmark" aria-hidden="true">{"HISTORIA".split("").map((ch,i)=><span key={i} style={{animationDelay:`${i*60}ms`}}>{ch}</span>)}</div>
         </footer>
       </div>
