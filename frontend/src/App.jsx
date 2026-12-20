@@ -800,9 +800,16 @@ export default function App() {
                 <p className="dp-final">{selected.year === 1950 ? 'Decisive final-round match' : 'Final'}: <TeamLink team={selected.winner} /> {selected.finalScore} <TeamLink team={selected.runnerUp} /></p>
               </div>
             </div>
-            <div className="tabs">
+            <div className="tabs detail-tabs" role="tablist" aria-label="World Cup detail">
               {[['overview','Overview'],['matches','Matches'],['players','Players & Awards'],['final',selected.year === 1950 ? 'Decisive Match' : 'Final']].map(([id,label]) => (
-                <button key={id} className={tab === id ? 'tab active' : 'tab'} onClick={() => setTab(id)}>{label}</button>
+                <button key={id} type="button" role="tab" aria-selected={tab === id}
+                  className={tab === id ? 'tab detail-tab active' : 'tab detail-tab'} onClick={() => setTab(id)}>
+                  {tab === id && (
+                    <motion.span className="detail-tab-pill" layoutId="historia-detail-tab-pill" layout="position" aria-hidden="true"
+                      transition={reduceMotion ? { duration: 0 } : { type: 'tween', duration: 0.52, ease: [0.65, 0, 0.35, 1] }} />
+                  )}
+                  <span className="detail-tab-label">{label}</span>
+                </button>
               ))}
             </div>
             <AnimatePresence mode="wait"><motion.div key={tab} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.32, ease: 'easeOut' }}>
