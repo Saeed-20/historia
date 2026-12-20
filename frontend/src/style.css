@@ -917,9 +917,11 @@ img{max-width:100%}
 /* Tap pill glide: one gold pill (Motion layoutId) slides between tabs. */
 .site-topnav .home-nav-link{position:relative;isolation:isolate;font-size:.82rem;
   padding:.42rem .72rem;white-space:nowrap;border:0;border-bottom:0;border-radius:999px;
-  background:transparent;color:#fff;text-shadow:none;cursor:pointer}
+  background:transparent;color:#fff;text-shadow:none;cursor:pointer;
+  transition:color .5s cubic-bezier(.65,0,.35,1),border-color .5s cubic-bezier(.65,0,.35,1),background-color .5s cubic-bezier(.65,0,.35,1)}
 .site-topnav .home-nav-link .nav-pill{position:absolute;inset:0;z-index:-1;border-radius:999px;
-  background:linear-gradient(180deg,#ffd479,#e0aa3e);box-shadow:0 4px 18px rgba(224,170,62,.45)}
+  background:linear-gradient(180deg,#ffd479,#e0aa3e);box-shadow:0 4px 18px rgba(224,170,62,.45);
+  will-change:transform;backface-visibility:hidden}
 .site-topnav .home-nav-link .nav-label{position:relative;z-index:1}
 .site-topnav .home-nav-link.active{color:#171006;background:transparent}
 .site-topnav .home-nav-link:hover{color:#f6c453}
@@ -1061,7 +1063,7 @@ img{max-width:100%}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .site-topnav .home-nav-link .nav-pill,.detail-tabs .detail-tab-pill{transition:none!important}
+  .site-topnav .home-nav-link,.site-topnav .home-nav-link .nav-pill,.detail-tabs .detail-tab-pill{transition:none!important}
   .magnetic-btn{transition:none!important}
   .nav-search,.nav-search .search{transition:none!important}
 }
