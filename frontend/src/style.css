@@ -727,3 +727,57 @@ body{background:#0b0906;color:var(--text)}
 .giant-wordmark{color:rgba(224,170,62,.14)}
 .made-by strong{color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.hero-split .hero-carousel::after{animation:none}}
+
+/* ===== Scramble + Magnetic + Champions Strip cinematic hero ===== */
+.hero-cine{position:relative;overflow:hidden;border:1px solid var(--line);background:#0b0906;min-height:min(88dvh,52rem);display:flex;flex-direction:column;justify-content:flex-end}
+.hero-cine .hero-carousel{position:absolute;inset:0;margin:0;width:100%;height:100%}
+.hero-cine .hero-carousel>img,.hero-cine .hero-carousel img:not(.flag-img){position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;filter:saturate(1.05) contrast(1.08)}
+.hero-cine .hero-preload{display:none}
+.hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,4,2,.92) 0%,rgba(5,4,2,.78) 42%,rgba(5,4,2,.28) 72%,rgba(5,4,2,.45) 100%),linear-gradient(0deg,rgba(5,4,2,.92),transparent 55%),linear-gradient(180deg,rgba(5,4,2,.55),transparent 32%)}
+.hero-cine .hero-copy{position:relative;z-index:3;padding:clamp(1.4rem,4vw,3.2rem);max-width:46rem;color:#fff8ea}
+.hero-cine .hero-kicker{color:#ffd479;letter-spacing:.14em}
+.cine-every{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1;margin:.4rem 0 0;color:#fff8ea}
+.cine-scramble{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.2rem,10.5vw,8.5rem);line-height:.95;margin:0;color:#ffd479;text-shadow:0 4px 34px rgba(0,0,0,.65);letter-spacing:.01em}
+.scramble-word{display:inline-block;min-width:8ch}
+.cine-brand{font-weight:800;font-size:clamp(1.05rem,2.2vw,1.5rem);letter-spacing:.04em;margin:1rem 0 .4rem;color:#fff}
+.cine-sub{color:#f3e9d2;font-size:clamp(.98rem,1.6vw,1.12rem);line-height:1.55;margin:0 0 1.4rem;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.hero-cine .hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.magnetic-btn{border-radius:999px;padding:1rem 1.9rem;min-height:3.4rem;font:inherit;font-weight:800;cursor:pointer;transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s,background .25s;will-change:transform}
+.magnetic-gold{background:linear-gradient(180deg,#ffd479,#e0aa3e);color:#191104;border:2px solid #ffd479;box-shadow:0 0 0 4px rgba(255,212,121,.22),0 10px 34px rgba(224,170,62,.45)}
+.magnetic-gold:hover{box-shadow:0 0 0 6px rgba(255,212,121,.3),0 14px 44px rgba(224,170,62,.65)}
+.magnetic-ghost{background:rgba(10,8,4,.55);color:#fff8ea;border:2px solid rgba(255,212,121,.85);box-shadow:0 0 0 4px rgba(255,212,121,.14),inset 0 0 22px rgba(255,212,121,.12);backdrop-filter:blur(4px)}
+.magnetic-ghost:hover{background:rgba(255,212,121,.16);box-shadow:0 0 0 6px rgba(255,212,121,.22),0 12px 36px rgba(224,170,62,.35)}
+.magnetic-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-cine .hero-caption-btn{position:absolute;z-index:3;right:clamp(1rem,3vw,2.4rem);bottom:clamp(1rem,3vw,2.2rem);left:auto;width:auto;background:transparent;border:0;text-align:right;text-transform:none;letter-spacing:0;padding:.4rem}
+.hero-cine .hero-caption-btn:hover{background:transparent;color:#ffd479}
+.hero-caption-main{display:flex;align-items:center;gap:.55rem;justify-content:flex-end;font-family:'Anton',Impact,sans-serif;font-size:clamp(1.25rem,2.6vw,2rem);color:#fff;text-transform:uppercase;text-shadow:0 3px 18px rgba(0,0,0,.85)}
+.hero-caption-main .flag-img{width:2rem;height:auto;border:1px solid rgba(255,255,255,.6)}
+.hero-caption-sub{display:block;color:#e9dfc9;font-size:.92rem;margin-top:.15rem;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.hero-cine .hero-year{display:none}
+.hero-cine .search-wrap{position:relative;z-index:4;margin:0 clamp(1.4rem,4vw,3.2rem) 1.1rem;width:min(100% - 2.8rem,40rem)}
+.hero-cine .hero-stats{position:relative;z-index:3;margin:0;padding:0 clamp(1.4rem,4vw,3.2rem) clamp(1.2rem,3vw,2rem)}
+.hero-cine .hero-stats strong{color:#ffd479}
+.hero-cine .hero-stats span{color:#e9dfc9}
+/* Champions horizontal strip */
+.champions-strip{margin:1.2rem 0 .4rem}
+.strip-title{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:#ffd479;font-size:1rem;margin:0 0 .7rem}
+.strip-track{display:flex;gap:.9rem;overflow-x:auto;padding:.2rem .2rem 1rem;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#e0aa3e #171208}
+.strip-track::-webkit-scrollbar{height:8px}
+.strip-track::-webkit-scrollbar-thumb{background:#e0aa3e;border-radius:99px}
+.strip-track::-webkit-scrollbar-track{background:#171208}
+.strip-card{position:relative;flex:0 0 clamp(13rem,26vw,17rem);scroll-snap-align:start;border:2px solid rgba(224,170,62,.75);border-radius:.9rem;overflow:hidden;padding:0;background:#000;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.strip-card:hover{transform:translateY(-4px);border-color:#ffd479;box-shadow:0 14px 36px rgba(224,170,62,.35)}
+.strip-card:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.strip-card img{width:100%;aspect-ratio:16/9.5;object-fit:cover;display:block;filter:saturate(1.05)}
+.strip-label{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.45rem;padding:1.5rem .8rem .65rem;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent);color:#fff;font-weight:800;text-align:left;text-shadow:0 2px 10px #000}
+.strip-label .flag-img{width:1.35rem;height:auto}
+@media(max-width:56rem){
+  .hero-cine{min-height:min(92dvh,46rem)}
+  .hero-cine .hero-caption-btn{display:none}
+  .scramble-word{min-width:0}
+  .hero-cine .search-wrap{margin-inline:1.2rem;width:calc(100% - 2.4rem)}
+}
+@media(prefers-reduced-motion:reduce){
+  .magnetic-btn{transition:none}
+  .strip-card{transition:none}
+}
