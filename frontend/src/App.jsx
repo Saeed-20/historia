@@ -434,16 +434,18 @@ export default function App() {
           <a className="pill-cta" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
         </div>
         {page === 'home' && !routePlayer && !routeTeam && (<>
-        <header className="hero hero-animated">
-          <p className="hero-kicker">Football History Archive · 1930 — 2026</p>
-          <BlurText text="HISTORIA" className="grunge-title" delay={80} animateBy="letters" />
-          <h2 className="grunge-sub"><span className="orange-line" /> Every World Cup. Every <RotatingText texts={['legend.','champion.','goal.','story.']} rotationInterval={2200} /></h2>
-          <p>The definitive chronicle of the greatest tournament on earth. Every final, every legend,
-            every goal and every match that changed football forever — {fallbackData.length} editions, {TOTAL_MATCHES.toLocaleString()} matches, {allPlayers.length.toLocaleString()} player records.</p>
-          <div className="hero-ctas">
-            <button className="cta-black" onClick={() => go('/world-cup/1930')}>Start the journey →</button>
-            <button className="cta-link" onClick={() => go('/category/finals')}>View timeline ↗</button>
+        <header className="hero hero-animated hero-split">
+          <div className="hero-copy">
+            <p className="hero-kicker">Football History Archive · 1930 — 2026</p>
+            <BlurText text="HISTORIA" className="grunge-title" delay={80} animateBy="letters" />
+            <h2 className="grunge-sub">Every World Cup. Every <RotatingText texts={['legend.','champion.','goal.','story.']} rotationInterval={2200} /></h2>
+            <p>{fallbackData.length} editions. {TOTAL_MATCHES.toLocaleString()} matches. Every champion, every legend, one archive.</p>
+            <div className="hero-ctas">
+              <button className="cta-black" onClick={() => go('/world-cup/1930')}>Start the journey</button>
+              <button className="cta-link" onClick={() => go('/category/finals')}>View timeline ↗</button>
+            </div>
           </div>
+          <HeroChampions cups={cups} go={go} />
           <div className="search-wrap">
             <input className="search" placeholder="Search any player, team or year... e.g. Mbappe, 2026, Spain"
               value={search} onChange={e => { setSearch(e.target.value); setSelectedPlayer(null); setCategory('all'); }} />
@@ -459,7 +461,6 @@ export default function App() {
               </div>
             )}
           </div>
-          <HeroChampions cups={cups} go={go} />
           <div className="hero-stats">
             <div><strong><CountUp to={fallbackData.length} duration={1.8} /></strong><span>World Cups</span></div>
             <div><strong><CountUp to={TOTAL_MATCHES} duration={2.2} separator="," /></strong><span>Matches</span></div>
