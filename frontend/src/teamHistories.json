@@ -1,0 +1,627 @@
+{
+ "Brazil": {
+  "story": [
+   "Brazil are the only team to have played at every World Cup, beginning in Uruguay in 1930. Early heartbreak defined them: the 1950 Maracanazo, when Uruguay beat them in the decisive match at home, and a quarter-final exit in 1954. Then Pelé arrived. The 17-year-old inspired the 1958 triumph in Sweden, and Brazil retained the title in Chile in 1962 even after Pelé was injured, with Garrincha taking over.",
+   "The 1970 team in Mexico — Pelé, Jairzinho, Rivelino, Gérson and Carlos Alberto — is still the benchmark for beautiful football, winning every match and beating Italy 4–1 in the final. After a 24-year wait, Romário's goals and Dunga's steel delivered a fourth title in 1994, and Ronaldo's redemption, with both goals in the 2002 final against Germany, made Brazil five-time champions. Since then the talent has never dried up, but the trophy has: the 7–1 semi-final loss to Germany at home in 2014 remains a national scar, and quarter-final exits followed in 2018 and 2022."
+  ],
+  "peak": "1958–1970: three titles in four tournaments, capped by the perfect 1970 campaign.",
+  "downfall": "Since 2002 Brazil have reached only one semi-final — the 1–7 defeat by Germany in Belo Horizonte in 2014 — despite never failing to qualify."
+ },
+ "Argentina": {
+  "story": [
+   "Argentina lost the first final in 1930 and then spent decades as the great underachievers of South American football, absent from several tournaments and humiliated 6–1 by Czechoslovakia in 1958. Hosting in 1978 changed everything: Mario Kempes, the Golden Boot and Golden Ball winner, led them past the Netherlands in the final at the Monumental.",
+   "Eight years later Diego Maradona produced the most famous individual tournament ever played, scoring the 'Hand of God' and the 'Goal of the Century' against England and carrying Argentina to the 1986 title in Mexico. They lost the 1990 final and then waited 36 years, through Maradona's expulsion in 1994 and Lionel Messi's lost final in 2014, before Messi completed his story in Qatar in 2022, beating France on penalties in a final widely called the greatest ever."
+  ],
+  "peak": "1978–1986 brought two titles in three tournaments; 2022 stands alone as the Messi coronation.",
+  "downfall": "1990–2010: one final lost, then five tournaments without passing the quarter-finals, including a group-stage exit in 2002."
+ },
+ "Germany": {
+  "story": [
+   "Germany's World Cup story includes the West German era. After early appearances in the 1930s, a rebuilt West Germany shocked the world in 1954, beating the mighty Hungary 3–2 in the 'Miracle of Bern'. They lost the 1966 final to England, then built a machine: Gerd Müller's goals won the 1974 title at home, and the 1980s brought two lost finals before Lothar Matthäus lifted the trophy in 1990, beating Argentina 1–0.",
+   "Reunified Germany lost the 2002 final, reinvented its youth system, and peaked in 2014 with the 7–1 demolition of Brazil and Mario Götze's extra-time winner against Argentina — their fourth title. The fall was sudden: group-stage exits in 2018, as defending champions, and again in 2022, the worst run in their history."
+  ],
+  "peak": "1974–1990: three straight finals from 1982 to 1990 and titles in 1974 and 1990; 2014 was the modern summit.",
+  "downfall": "2018 and 2022 brought consecutive group-stage eliminations, unprecedented for Germany."
+ },
+ "Italy": {
+  "story": [
+   "Italy won the second World Cup in 1934 at home and retained it in France in 1938, built around Giuseppe Meazza. War and the 1949 Superga air disaster, which killed the great Torino side, hollowed out a generation, and Italy did not pass the first round again until 1970, when they lost the final to Brazil after the famous 4–3 semi-final against West Germany.",
+   "Paolo Rossi's six goals, including a hat-trick against Brazil, won the 1982 title in Spain. Italy lost the 1994 final on penalties to Brazil, then won a fourth title in 2006, beating France on penalties after Zinedine Zidane's headbutt. Since then has come the downfall: group exits in 2010 and 2014, then failure to qualify at all in 2018 and 2022."
+  ],
+  "peak": "1934–1938 back-to-back titles, and 1982–2006 with two titles and a lost final.",
+  "downfall": "Italy have not won a World Cup knockout match since the 2006 final and missed the 2018 and 2022 tournaments entirely."
+ },
+ "France": {
+  "story": [
+   "France hosted and reached the semi-finals in 1938, then produced a golden generation around Just Fontaine, whose 13 goals in 1958 remain a single-tournament record, and Raymond Kopa, finishing third in Sweden. Michel Platini's elegant side reached semi-finals in 1982 and 1986, losing the 1982 classic to West Germany on penalties after leading 3–1 in extra time.",
+   "Hosting in 1998, Zinedine Zidane's two headers beat Brazil 3–0 in the final. Zidane almost repeated it in 2006, scoring in the final before his headbutt and a penalty shoot-out loss to Italy. A new generation — Kylian Mbappé, Antoine Griezmann, Paul Pogba — won in Russia in 2018 and came within a shoot-out of defending the title in 2022, Mbappé scoring a final hat-trick in defeat."
+  ],
+  "peak": "1998–2022: four finals in seven tournaments and two titles, the strongest modern record in Europe.",
+  "downfall": "The 2010 tournament collapsed in player revolt and a group exit; France also failed to qualify in 1994."
+ },
+ "Uruguay": {
+  "story": [
+   "Uruguay, Olympic champions, hosted and won the first World Cup in 1930, beating Argentina 4–2. They boycotted 1934 and 1938, then produced the most famous upset in tournament history in 1950, beating Brazil 2–1 at the Maracanã in the decisive match — the Maracanazo. A fourth place followed in 1954.",
+   "The decades since have been leaner, but Uruguay remain overachievers for a country of three million: semi-finals in 1970 and again in 2010, when Diego Forlán won the Golden Ball and Luis Suárez's handball against Ghana became infamous. They exited in the group stage in 2022, their first early exit in a generation."
+  ],
+  "peak": "1930–1950: two titles in their first three appearances.",
+  "downfall": "Between 1974 and 2006 Uruguay qualified only three times and never passed the round of 16."
+ },
+ "England": {
+  "story": [
+   "England, who considered themselves masters of the game, entered in 1950 and were beaten 1–0 by the United States. Their summit came at home in 1966: Geoff Hurst's hat-trick, including the disputed 'Wembley goal', beat West Germany 4–2 after extra time, and Bobby Moore lifted the trophy.",
+   "Since then England have been the nearly team: quarter-final heartbreak, Maradona's hand in 1986, penalty shoot-out losses in 1990, 1998 and 2006, and a golden generation that never clicked. Gareth Southgate's side reached the 2018 semi-final and the Euro finals, but at World Cups the wait since 1966 continues, ending in quarter-final defeat by France in 2022."
+  ],
+  "peak": "1966 remains the peak; 1990 and 2018 semi-finals are the closest since.",
+  "downfall": "England failed to qualify in 1974, 1978 and 1994, and exited in the group stage in 2014."
+ },
+ "Spain": {
+  "story": [
+   "Spain were perennial underachievers for decades: fourth in 1950, then a long list of talented squads falling early, including quarter-final penalty losses in 1986 and 2002. Their tiki-taka generation changed everything between 2008 and 2012, winning two European titles around the 2010 World Cup in South Africa, where Andrés Iniesta's extra-time goal beat the Netherlands in the final.",
+   "The decline was abrupt: the defending champions lost 5–1 to the Netherlands and went out in the group stage in 2014. Since then Spain have rebuilt around possession football, reaching the round of 16 in 2018 and 2022, still searching for the cutting edge of the golden era."
+  ],
+  "peak": "2010: world champions at the heart of three straight major titles.",
+  "downfall": "2014 group exit as holders began a decade without a World Cup quarter-final."
+ },
+ "Netherlands": {
+  "story": [
+   "The Netherlands invented Total Football in the 1970s and reached consecutive finals in 1974 and 1978, losing to West Germany and Argentina. Johan Cruyff's 1974 side, with its pressing and positional rotation, is remembered as one of the greatest teams never to win the World Cup.",
+   "A third final followed in 2010, lost to Spain in extra time, and third place in 2014 after the 5–1 revenge against Spain. The Dutch failed to qualify in 2018, then returned to reach the 2022 quarter-finals, losing a classic to Argentina on penalties."
+  ],
+  "peak": "1974–1978: two finals with the Total Football generation.",
+  "downfall": "Missed tournaments in 1982, 1986 and 2018 punctuate the near-misses."
+ },
+ "Croatia": {
+  "story": [
+   "Croatia's first World Cup as an independent nation, in 1998, ended in third place, Davor Šuker winning the Golden Boot with six goals. After quieter tournaments, the Luka Modrić generation went further: the 2018 final in Russia, beating England in extra time in the semi-final before losing 4–2 to France.",
+   "Four years later Croatia finished third again in Qatar, knocking out Brazil on penalties in the quarter-finals. For a country of four million, two podium finishes in a row is a remarkable modern record."
+  ],
+  "peak": "2018–2022: runners-up then third, built around Modrić's midfield control.",
+  "downfall": "Group exits in 2002, 2006 and 2014 separate the two golden runs."
+ },
+ "Belgium": {
+  "story": [
+   "Belgium played in the first World Cup in 1930 and reached fourth place in 1986, when Jean-Marie Pfaff and Enzo Scifo led them past the Soviet Union and Spain before losing the semi-final to Maradona's Argentina.",
+   "Their golden generation — Kevin De Bruyne, Eden Hazard, Romelu Lukaku, Thibaut Courtois — peaked with third place in 2018, beating Brazil in the quarter-finals. The window closed without a final, and Belgium went out in the group stage in 2022."
+  ],
+  "peak": "2018 third place is Belgium's best finish.",
+  "downfall": "The golden generation's group exit in 2022 marked the end of an era."
+ },
+ "Portugal": {
+  "story": [
+   "Portugal's debut in 1966 was unforgettable: Eusébio scored nine goals, including four in the comeback from 3–0 down against North Korea, and Portugal finished third. They then vanished from the tournament for 16 years.",
+   "The Cristiano Ronaldo era brought regular qualification: fourth in 2006, then a series of round-of-16 and quarter-final exits. Ronaldo became the first player to score at five World Cups in 2022, where Portugal lost the quarter-final to Morocco."
+  ],
+  "peak": "1966 third place with Eusébio remains the benchmark; 2006 fourth is the modern peak.",
+  "downfall": "Portugal failed to qualify for seven of the nine tournaments between 1970 and 1998."
+ },
+ "Mexico": {
+  "story": [
+   "Mexico played the first ever World Cup match in 1930 and have hosted twice, in 1970 and 1986, reaching the quarter-finals both times — still their best finishes. The 1986 side, led by Hugo Sánchez, lost to West Germany on penalties.",
+   "Mexico became the model of consistency and frustration: seven straight round-of-16 exits from 1994 to 2018, the famous 'quinto partido' curse, before a group-stage exit in 2022 ended the streak in the wrong direction."
+  ],
+  "peak": "Quarter-finals as hosts in 1970 and 1986.",
+  "downfall": "Seven consecutive round-of-16 defeats, then a 2022 group exit."
+ },
+ "United States": {
+  "story": [
+   "The United States finished third at the first World Cup in 1930 and produced the great upset of 1950, beating England 1–0 in Belo Horizonte with a team of part-timers. They then disappeared from the tournament for 40 years.",
+   "Hosting in 1994 launched the modern era: a round of 16 at home, a quarter-final in 2002 after beating Portugal and Mexico, and Landon Donovan's stoppage-time winner against Algeria in 2010. Failure to qualify in 2018 was a shock; a young side reached the round of 16 in 2022."
+  ],
+  "peak": "1930 semi-finals and the 2002 quarter-final are the high points.",
+  "downfall": "The 40-year absence from 1954 to 1986, and missing 2018, are the low points."
+ },
+ "Hungary": {
+  "story": [
+   "Hungary's Mighty Magyars of the 1950s — Ferenc Puskás, Sándor Kocsis, Nándor Hidegkuti — were the best team in the world and reached the 1954 final, leading West Germany 2–0 before losing 3–2 in the rain at Bern. They had also been runners-up in 1938.",
+   "The 1956 uprising scattered the golden team, and Hungary never recovered that level: quarter-finals in 1966, then group exits, and no qualification since 1986."
+  ],
+  "peak": "1938 and 1954 finals with two of history's great attacking sides.",
+  "downfall": "No World Cup appearance since 1986."
+ },
+ "Czechoslovakia": {
+  "story": [
+   "Czechoslovakia reached the finals of 1934 and 1962, losing to Italy and Brazil. The 1962 side, with goalkeeper Viliam Schrojf and Josef Masopust, led Brazil in the final before falling 3–1.",
+   "After 1962 they qualified only twice more, in 1970 and 1990, reaching the quarter-finals in 1990 before the country split. Czech and Slovak football continued separately."
+  ],
+  "peak": "Two finals, 1934 and 1962.",
+  "downfall": "Only two qualifications in the last three decades of the state's existence."
+ },
+ "Sweden": {
+  "story": [
+   "Sweden were runners-up at home in 1958, losing the final to Pelé's Brazil, having finished third in 1950 and 1994. The 1994 side, with Tomas Brolin and Henrik Larsson, lost a semi-final to Brazil and beat Bulgaria 4–0 for third.",
+   "Sweden reached the quarter-finals in 2018 without Zlatan Ibrahimović, but have also missed several recent tournaments, including 2022."
+  ],
+  "peak": "1958 final at home; third places in 1950 and 1994.",
+  "downfall": "Failed to qualify in 2010, 2014 and 2022."
+ },
+ "Poland": {
+  "story": [
+   "Poland's golden era came in the 1970s and 80s: third place in 1974, when Grzegorz Lato won the Golden Boot and they beat Brazil in the third-place match, and third again in 1982 with Zbigniew Boniek.",
+   "After 1986 Poland vanished for 16 years. The Robert Lewandowski era brought qualification but not knockout wins until the round of 16 in 2022, their first since 1986."
+  ],
+  "peak": "Third places in 1974 and 1982.",
+  "downfall": "One knockout win in the four decades after 1982."
+ },
+ "Soviet Union": {
+  "story": [
+   "The Soviet Union debuted in 1958 with Lev Yashin, the only goalkeeper to win the Ballon d'Or, and reached the semi-finals in 1966, losing to West Germany. They were consistent qualifiers through the 1970s and 80s.",
+   "Their last tournament was 1990. After the USSR dissolved, Russia and the other republics went their separate ways, and none has matched the Soviet record of seven qualifications."
+  ],
+  "peak": "1966 semi-final and quarter-finals in 1958, 1962 and 1970.",
+  "downfall": "Group exits in 1982 and 1990 closed the Soviet story."
+ },
+ "Yugoslavia": {
+  "story": [
+   "Yugoslavia reached the semi-finals of the first World Cup in 1930 and produced gifted sides for decades, including the 1962 team that finished fourth and the 1990 team of Dragan Stojković and Robert Prosinečki, which lost a quarter-final to Argentina on penalties.",
+   "War broke the country apart in the 1990s. A team still called Yugoslavia reached the round of 16 in 1998 before the name disappeared; Serbia, Croatia and the other successor states carried the football tradition on."
+  ],
+  "peak": "1930 semi-final and 1962 fourth place.",
+  "downfall": "The federation's collapse ended a 68-year World Cup story."
+ },
+ "Austria": {
+  "story": [
+   "Austria's Wunderteam of the 1930s, coached by Hugo Meisl and led by Matthias Sindelar, finished fourth in 1934. After the war they were third in 1954, winning the highest-scoring match in World Cup history, 7–5 against Switzerland.",
+   "Austria reached the second round in 1978 and 1982 — including the infamous 'Disgrace of Gijón' match with West Germany — but have not qualified since 1998."
+  ],
+  "peak": "Third place in 1954.",
+  "downfall": "No qualification since 1998."
+ },
+ "Switzerland": {
+  "story": [
+   "Switzerland reached the quarter-finals as hosts in 1954 and were regulars in the early decades, with a famous win over West Germany in 1938. They then missed six straight tournaments.",
+   "Since 1994 the Swiss have been models of consistency, reaching the round of 16 in 2006, 2014, 2018 and 2022, including a 2022 group win over Serbia, but a quarter-final has eluded them since 1954."
+  ],
+  "peak": "Quarter-finals in 1934, 1938 and 1954.",
+  "downfall": "Absent from 1970 to 1990; no quarter-final in the modern era."
+ },
+ "Chile": {
+  "story": [
+   "Chile finished third as hosts in 1962, beating Yugoslavia in the third-place match in a tournament remembered for the violent 'Battle of Santiago' against Italy. They were also present in 1930 and reached the second round in 1982.",
+   "The Alexis Sánchez and Arturo Vidal generation reached the round of 16 in 2010 and 2014, losing to Brazil on penalties in 2014 after hitting the post in the last minute. Chile then missed the 2018 and 2022 tournaments."
+  ],
+  "peak": "1962 third place at home.",
+  "downfall": "Failed to qualify in 2018 and 2022 after the golden generation aged."
+ },
+ "Colombia": {
+  "story": [
+   "Colombia's flair side of 1990, with Carlos Valderrama and René Higuita, reached the round of 16, where Higuita's error against Cameroon became famous. The 1994 tournament ended in tragedy with the murder of defender Andrés Escobar after his own goal.",
+   "James Rodríguez lit up 2014 with six goals and the Golden Boot as Colombia reached the quarter-finals, their best finish. They reached the round of 16 in 2018 but missed 2022."
+  ],
+  "peak": "2014 quarter-final, James Rodríguez top scorer.",
+  "downfall": "Group exit in 1994 and failure to qualify in 2022."
+ },
+ "Denmark": {
+  "story": [
+   "Denmark's 1986 debut was electric: the 'Danish Dynamite' beat West Germany and Uruguay 6–1 before losing to Spain in the round of 16. Michael Laudrup was the star.",
+   "They reached the quarter-finals in 1998, losing a classic 3–2 to Brazil, and the round of 16 in 2002 and 2018. A flat group exit in 2022 was a disappointment after their Euro 2020 semi-final."
+  ],
+  "peak": "1998 quarter-final.",
+  "downfall": "Group-stage exits in 2010 and 2022."
+ },
+ "Romania": {
+  "story": [
+   "Romania played in the first World Cup in 1930 and peaked in 1994, when Gheorghe Hagi's side beat Argentina 3–2 in the round of 16 before losing to Sweden on penalties in the quarter-finals.",
+   "They reached the round of 16 in 1998 but have not qualified since, a long decline for a country that once produced Hagi."
+  ],
+  "peak": "1994 quarter-final.",
+  "downfall": "No qualification since 1998."
+ },
+ "Bulgaria": {
+  "story": [
+   "Bulgaria qualified five times without winning a match before 1994, when Hristo Stoichkov's side stunned Germany in the quarter-finals and finished fourth, Stoichkov sharing the Golden Boot.",
+   "They have not qualified since 1998, and the 1994 generation remains unmatched."
+  ],
+  "peak": "1994 fourth place.",
+  "downfall": "No appearance since 1998."
+ },
+ "Turkey": {
+  "story": [
+   "Turkey reached the quarter-finals in their debut era in 1954, then waited 48 years. In 2002, Şenol Güneş's side finished third, beating South Korea in the third-place match, with Hakan Şükür scoring the fastest goal in World Cup history, after 11 seconds.",
+   "Turkey have not qualified since that bronze medal run."
+  ],
+  "peak": "2002 third place.",
+  "downfall": "No qualification since 2002."
+ },
+ "South Korea": {
+  "story": [
+   "South Korea were thrashed in 1954 and waited decades to win a match, but as co-hosts in 2002 they rode a wave of support to the semi-finals, beating Italy and Spain in controversial knockout wins before losing to Germany.",
+   "They reached the round of 16 in 2010 and 2022, beating Portugal in stoppage time in Qatar to advance, and remain Asia's most consistent qualifiers."
+  ],
+  "peak": "2002 semi-final at home.",
+  "downfall": "Group exits in 2014 and 2018, despite beating Germany in 2018."
+ },
+ "Japan": {
+  "story": [
+   "Japan debuted in 1998 and reached the round of 16 as co-hosts in 2002. They have qualified for every tournament since, reaching the last 16 in 2010, 2018 and 2022.",
+   "In Qatar they beat Germany and Spain in the group stage before losing to Croatia on penalties. A quarter-final is still the barrier for Asia's most technically polished side."
+  ],
+  "peak": "Four round-of-16 finishes; 2022 group wins over Germany and Spain.",
+  "downfall": "Never past the round of 16 in seven attempts."
+ },
+ "Cameroon": {
+  "story": [
+   "Cameroon announced African football to the world in 1990: Roger Milla, aged 38, danced by the corner flag as they beat Argentina in the opener and reached the quarter-finals, losing to England in extra time.",
+   "They have qualified eight times, more than any other African team, but never passed the group again. In 2022 they beat Brazil in the group stage yet still went out."
+  ],
+  "peak": "1990 quarter-final, Africa's first.",
+  "downfall": "Seven group exits since 1990."
+ },
+ "Nigeria": {
+  "story": [
+   "Nigeria's Super Eagles debuted in 1994 and reached the round of 16, losing to Italy in extra time. The 1998 side beat Spain 3–2 in a classic before a heavy loss to Denmark.",
+   "They reached the round of 16 again in 2014 but missed the 2022 tournament, losing the qualifying play-off to Ghana."
+  ],
+  "peak": "Round of 16 in 1994, 1998 and 2014.",
+  "downfall": "Failed to qualify in 2006 and 2022."
+ },
+ "Ghana": {
+  "story": [
+   "Ghana's Black Stars reached the round of 16 on debut in 2006 and the quarter-finals in 2010, where Asamoah Gyan's missed penalty against Uruguay, after Luis Suárez's handball, denied Africa a first semi-final.",
+   "They exited in the group in 2014 and 2022, losing a heated rematch with Uruguay in Qatar despite winning the game."
+  ],
+  "peak": "2010 quarter-final, a penalty from the semi-finals.",
+  "downfall": "Group exits in 2014 and 2022."
+ },
+ "Senegal": {
+  "story": [
+   "Senegal stunned holders France 1–0 in the opening match of 2002 and rode that momentum to the quarter-finals on their debut.",
+   "They returned in 2018, going out on the fair-play tiebreaker, and reached the round of 16 in 2022 without the injured Sadio Mané."
+  ],
+  "peak": "2002 quarter-final on debut.",
+  "downfall": "Eliminated on yellow cards in 2018."
+ },
+ "Morocco": {
+  "story": [
+   "Morocco were the first African team to reach the round of 16, in 1986, topping a group with England, Poland and Portugal. They then had a long wait, with group exits in 1994, 1998 and 2018.",
+   "In Qatar in 2022 Morocco made history, beating Belgium, Spain and Portugal to become the first African and Arab semi-finalists, finishing fourth."
+  ],
+  "peak": "2022 semi-final, Africa's best ever finish.",
+  "downfall": "Three group exits between the 1986 and 2022 breakthroughs."
+ },
+ "Algeria": {
+  "story": [
+   "Algeria beat West Germany 2–1 on their debut in 1982, one of the great upsets, but were eliminated by the infamous Austria–West Germany arrangement in Gijón, which led FIFA to make final group games simultaneous.",
+   "They reached the round of 16 in 2014, taking Germany to extra time, but have not qualified since."
+  ],
+  "peak": "1982 win over West Germany; 2014 round of 16.",
+  "downfall": "No qualification since 2014."
+ },
+ "Tunisia": {
+  "story": [
+   "Tunisia were the first African team to win a World Cup match, beating Mexico 3–1 in 1978. They have qualified six times without passing the group stage.",
+   "In 2022 they beat holders France 1–0 in the group but still went out, the story of their World Cup life: competitive, but never through."
+  ],
+  "peak": "First African win, 1978; beat France in 2022.",
+  "downfall": "Six group-stage exits."
+ },
+ "Egypt": {
+  "story": [
+   "Egypt were Africa's first World Cup team, in 1934, and returned in 1990, drawing with the Netherlands and Ireland. Mohamed Salah's side qualified in 2018 but lost all three matches, Salah scoring twice."
+  ],
+  "peak": "Two draws in 1990 remain their best campaign.",
+  "downfall": "No win in seven World Cup matches."
+ },
+ "South Africa": {
+  "story": [
+   "South Africa debuted in 1998 and hosted in 2010, when Siphiwe Tshabalala's opening goal against Mexico lit up the tournament. They beat France in the group but became the first hosts eliminated in the first round."
+  ],
+  "peak": "Hosting 2010 and beating France.",
+  "downfall": "Group exits in all three appearances; no qualification since 2010."
+ },
+ "Australia": {
+  "story": [
+   "Australia's Socceroos debuted in 1974 without scoring. The golden generation reached the round of 16 in 2006, losing to Italy's stoppage-time penalty, and the 2022 side matched that, beating Denmark to advance before losing to Argentina."
+  ],
+  "peak": "Round of 16 in 2006 and 2022.",
+  "downfall": "Group exits in 2010, 2014 and 2018."
+ },
+ "Iran": {
+  "story": [
+   "Iran beat the United States in a politically charged match in 1998, their first World Cup win. They have qualified six times, drawing with Portugal in 2018 and beating Wales in 2022, but never passed the group."
+  ],
+  "peak": "Wins over the USA (1998) and Wales (2022).",
+  "downfall": "Six group-stage exits."
+ },
+ "Saudi Arabia": {
+  "story": [
+   "Saudi Arabia reached the round of 16 on debut in 1994, Saeed Al-Owairan's solo goal against Belgium becoming a classic. In 2022 they produced one of the great upsets, beating eventual champions Argentina 2–1 in the group stage."
+  ],
+  "peak": "1994 round of 16; 2022 win over Argentina.",
+  "downfall": "Heavy defeats in 2002, including 8–0 to Germany."
+ },
+ "Paraguay": {
+  "story": [
+   "Paraguay played in the first World Cup and peaked in 2010, reaching the quarter-finals and losing narrowly to Spain after missing a penalty. They also reached the round of 16 in 1998 and 2002."
+  ],
+  "peak": "2010 quarter-final.",
+  "downfall": "No qualification since 2010."
+ },
+ "Peru": {
+  "story": [
+   "Peru reached the quarter-finals in 1970 and the second round in 1978, with Teófilo Cubillas scoring ten World Cup goals. They returned in 2018 after 36 years, beating Australia in the group."
+  ],
+  "peak": "1970 quarter-final with Cubillas.",
+  "downfall": "Absent from 1986 to 2014."
+ },
+ "Ecuador": {
+  "story": [
+   "Ecuador reached the round of 16 in 2006, losing to England, and have qualified four times since 2002, drawing with the Netherlands in 2022 before a final group defeat by Senegal."
+  ],
+  "peak": "2006 round of 16.",
+  "downfall": "Group exits in 2002, 2014 and 2022."
+ },
+ "Costa Rica": {
+  "story": [
+   "Costa Rica reached the round of 16 on debut in 1990 and stunned the world in 2014, topping a group with Uruguay, Italy and England, then beating Greece on penalties to reach the quarter-finals, where the Netherlands beat them in a shoot-out."
+  ],
+  "peak": "2014 quarter-final.",
+  "downfall": "Group exits in 2002, 2006, 2018 and 2022."
+ },
+ "Ireland": {
+  "story": [
+   "Ireland's first World Cup, in 1990, ended in the quarter-finals without winning a match in normal time, Packie Bonner's saves beating Romania on penalties. In 2002, without the sent-off Roy Keane, they reached the round of 16 and lost to Spain on penalties."
+  ],
+  "peak": "1990 quarter-final on debut.",
+  "downfall": "No qualification since 2002."
+ },
+ "Scotland": {
+  "story": [
+   "Scotland have qualified eight times and never passed the group stage, a record of glorious failure: unbeaten in 1974 yet out, Archie Gemmill's solo goal against the Netherlands in 1978, and no appearance since 1998."
+  ],
+  "peak": "Unbeaten group campaign in 1974.",
+  "downfall": "Eight group exits; absent since 1998."
+ },
+ "Wales": {
+  "story": [
+   "Wales reached the quarter-finals in 1958, losing 1–0 to Pelé's Brazil, then waited 64 years to return. In 2022 Gareth Bale's penalty earned a draw with the USA, but they finished bottom of the group."
+  ],
+  "peak": "1958 quarter-final.",
+  "downfall": "64-year absence between appearances."
+ },
+ "Northern Ireland": {
+  "story": [
+   "Northern Ireland reached the quarter-finals on debut in 1958, beating Czechoslovakia in a play-off, and the second round in 1982 after famously beating hosts Spain 1–0 in Valencia."
+  ],
+  "peak": "1958 quarter-final; 1982 win over Spain.",
+  "downfall": "No qualification since 1986."
+ },
+ "Norway": {
+  "story": [
+   "Norway beat Italy in 1938 but lost in extra time, and reached the round of 16 in 1998, beating Brazil 2–1 in the group. They have not qualified since, despite producing Erling Haaland."
+  ],
+  "peak": "1998 round of 16 and win over Brazil.",
+  "downfall": "No appearance since 1998."
+ },
+ "Greece": {
+  "story": [
+   "Greece debuted in 1994 without scoring, then reached the round of 16 in 2014, beating Ivory Coast in stoppage time before losing to Costa Rica on penalties."
+  ],
+  "peak": "2014 round of 16.",
+  "downfall": "No qualification since 2014."
+ },
+ "Ukraine": {
+  "story": [
+   "Ukraine's only World Cup, in 2006, was a fine one: Andriy Shevchenko's side reached the quarter-finals before losing to eventual champions Italy."
+  ],
+  "peak": "2006 quarter-final on debut.",
+  "downfall": "No qualification since."
+ },
+ "Russia": {
+  "story": [
+   "Russia, as successors to the Soviet Union in the record books but a separate team on the pitch, exited in the group in 1994, 2002 and 2014. As hosts in 2018 they reached the quarter-finals, beating Spain on penalties."
+  ],
+  "peak": "2018 quarter-final at home.",
+  "downfall": "Group exits in their other three appearances."
+ },
+ "Serbia": {
+  "story": [
+   "Serbia's independent World Cup story began in 2010 with a win over Germany but a group exit. They beat Costa Rica in 2018 and drew with Cameroon in 2022, going out in the group both times, carrying the heavy legacy of Yugoslav football."
+  ],
+  "peak": "2010 win over Germany.",
+  "downfall": "Three group exits as Serbia."
+ },
+ "Slovakia": {
+  "story": [
+   "Slovakia's only World Cup as an independent nation came in 2010, when they beat holders Italy 3–2 to reach the round of 16, losing to the Netherlands."
+  ],
+  "peak": "2010 round of 16, beating Italy.",
+  "downfall": "No other qualification."
+ },
+ "Slovenia": {
+  "story": [
+   "Slovenia debuted in 2002 and returned in 2010, beating Algeria and drawing with the USA before a late group exit."
+  ],
+  "peak": "2010 win and draw in the group.",
+  "downfall": "Two group exits."
+ },
+ "Czech Republic": {
+  "story": [
+   "The Czech Republic's only World Cup since the split from Slovakia came in 2006: a 3–0 win over the USA, then defeats by Ghana and Italy and a group exit for a talented side around Pavel Nedvěd."
+  ],
+  "peak": "2006 win over the USA.",
+  "downfall": "No qualification since 2006."
+ },
+ "Bosnia-Herzegovina": {
+  "story": [
+   "Bosnia-Herzegovina's only World Cup came in 2014, when Edin Džeko's side were denied a goal against Nigeria by a wrong offside call and went out in the group, beating Iran in their final match."
+  ],
+  "peak": "2014 debut and win over Iran.",
+  "downfall": "No other qualification."
+ },
+ "Iceland": {
+  "story": [
+   "Iceland, the smallest nation ever to qualify, debuted in 2018 and drew 1–1 with Argentina, Gylfi Sigurðsson missing a penalty that might have won it. The thunderclap fans became one of the tournament's images."
+  ],
+  "peak": "2018 draw with Argentina on debut.",
+  "downfall": "Group exit in their only appearance."
+ },
+ "Panama": {
+  "story": [
+   "Panama's only World Cup came in 2018. They lost heavily to Belgium and England but scored their first goal against England, celebrated like a title by their fans."
+  ],
+  "peak": "First World Cup goal, 2018.",
+  "downfall": "Three defeats in their only appearance."
+ },
+ "Canada": {
+  "story": [
+   "Canada debuted in 1986 without scoring and returned in 2022, Alphonso Davies scoring their first World Cup goal against Croatia. They lost all three matches but showed a young team on the rise ahead of co-hosting in 2026."
+  ],
+  "peak": "First goal in 2022.",
+  "downfall": "No win in six matches."
+ },
+ "Qatar": {
+  "story": [
+   "Qatar hosted the 2022 World Cup and became the first hosts to lose every match, scoring once, through Mohammed Muntari against Senegal. Their tournament was a footballing disappointment inside a lavishly staged event."
+  ],
+  "peak": "Hosting the 2022 tournament.",
+  "downfall": "Three defeats, the worst record by a host."
+ },
+ "China": {
+  "story": [
+   "China's only World Cup came in 2002 under Bora Milutinović. They lost all three matches without scoring, but qualification itself was celebrated by hundreds of millions."
+  ],
+  "peak": "Qualifying for 2002.",
+  "downfall": "No goal and no point in their only appearance."
+ },
+ "New Zealand": {
+  "story": [
+   "New Zealand debuted in 1982 and returned in 2010, drawing all three matches — including with holders Italy — and going home unbeaten."
+  ],
+  "peak": "Unbeaten in 2010.",
+  "downfall": "No win in six matches."
+ },
+ "North Korea": {
+  "story": [
+   "North Korea produced one of the great shocks in 1966, beating Italy 1–0 to reach the quarter-finals, where they led Portugal 3–0 before Eusébio scored four. Their only return, in 2010, ended with three heavy defeats."
+  ],
+  "peak": "1966 quarter-final and win over Italy.",
+  "downfall": "7–0 loss to Portugal in 2010."
+ },
+ "Cuba": {
+  "story": [
+   "Cuba's only World Cup came in 1938, when they beat Romania in a replay to reach the quarter-finals before losing 8–0 to Sweden."
+  ],
+  "peak": "1938 quarter-final.",
+  "downfall": "No appearance since."
+ },
+ "Dutch East Indies": {
+  "story": [
+   "The Dutch East Indies, now Indonesia, played one World Cup match in 1938, losing 6–0 to Hungary. They remain the only team to have played a single match, and the first Asian side at a World Cup."
+  ],
+  "peak": "First Asian team at a World Cup, 1938.",
+  "downfall": "One match, no goal."
+ },
+ "East Germany": {
+  "story": [
+   "East Germany's only World Cup came in 1974, where they famously beat West Germany 1–0 in Hamburg through Jürgen Sparwasser, then reached the second group stage. Reunification ended the team in 1990."
+  ],
+  "peak": "1974 win over West Germany.",
+  "downfall": "The state and team ceased to exist in 1990."
+ },
+ "Zaire": {
+  "story": [
+   "Zaire, now DR Congo, were the first sub-Saharan African team at a World Cup in 1974. Amid unpaid bonuses and political pressure they lost heavily, including 9–0 to Yugoslavia, but their appearance broke ground for African football."
+  ],
+  "peak": "First sub-Saharan African qualifiers.",
+  "downfall": "No goal, 14 conceded in 1974."
+ },
+ "Haiti": {
+  "story": [
+   "Haiti's only World Cup came in 1974, where Emmanuel Sanon scored against Italy, ending Dino Zoff's long run without conceding, before heavy defeats followed."
+  ],
+  "peak": "Sanon's goal against Italy, 1974.",
+  "downfall": "Three defeats in their only appearance."
+ },
+ "Kuwait": {
+  "story": [
+   "Kuwait's only World Cup came in 1982, remembered for the match against France when a Kuwaiti official came onto the pitch and persuaded the referee to disallow a French goal. They drew with Czechoslovakia."
+  ],
+  "peak": "1982 draw with Czechoslovakia.",
+  "downfall": "No other qualification."
+ },
+ "Iraq": {
+  "story": [
+   "Iraq's only World Cup came in 1986, where Ahmed Radhi scored their only goal in a 2–1 loss to Belgium."
+  ],
+  "peak": "Radhi's goal in 1986.",
+  "downfall": "Three defeats in their only appearance."
+ },
+ "Israel": {
+  "story": [
+   "Israel's only World Cup came in 1970, where they drew with Sweden and Italy and lost narrowly to Uruguay — a respectable debut never repeated."
+  ],
+  "peak": "Draws with Sweden and Italy in 1970.",
+  "downfall": "No qualification since."
+ },
+ "United Arab Emirates": {
+  "story": [
+   "The UAE's only World Cup came in 1990, where they lost all three matches but scored twice, including against West Germany."
+  ],
+  "peak": "Goals against Colombia and West Germany in 1990.",
+  "downfall": "Three defeats in their only appearance."
+ },
+ "Angola": {
+  "story": [
+   "Angola's only World Cup came in 2006, where they drew with Mexico and Iran and lost narrowly to Portugal, a proud debut for a country emerging from civil war."
+  ],
+  "peak": "Two draws on debut in 2006.",
+  "downfall": "No other qualification."
+ },
+ "Togo": {
+  "story": [
+   "Togo's only World Cup, in 2006, was overshadowed by a pay dispute and threatened boycott. They lost all three matches but led South Korea in their opener."
+  ],
+  "peak": "Leading South Korea on debut in 2006.",
+  "downfall": "Three defeats amid off-field chaos."
+ },
+ "Trinidad and Tobago": {
+  "story": [
+   "Trinidad and Tobago, the smallest nation to qualify at the time, debuted in 2006 and drew 0–0 with Sweden with ten men, one of the great defensive performances by a minnow."
+  ],
+  "peak": "2006 draw with Sweden.",
+  "downfall": "No goal in their only appearance."
+ },
+ "Jamaica": {
+  "story": [
+   "Jamaica's Reggae Boyz reached the 1998 World Cup, beating Japan 2–1 in their final group match to finish third in the group."
+  ],
+  "peak": "1998 win over Japan.",
+  "downfall": "No other qualification."
+ },
+ "Honduras": {
+  "story": [
+   "Honduras debuted in 1982, drawing with hosts Spain and Northern Ireland. They returned in 2010 and 2014 without winning a match."
+  ],
+  "peak": "1982 draws with Spain and Northern Ireland.",
+  "downfall": "No win in nine matches."
+ },
+ "El Salvador": {
+  "story": [
+   "El Salvador debuted in 1970 and returned in 1982, where Hungary beat them 10–1, still the biggest win in World Cup history, though Luis Ramírez Zapata scored their only goal."
+  ],
+  "peak": "Zapata's goal in 1982.",
+  "downfall": "The 10–1 defeat by Hungary."
+ },
+ "Bolivia": {
+  "story": [
+   "Bolivia played in 1930 and 1950 and returned in 1994, drawing with South Korea. They have never won a World Cup match, their altitude-based home strength rarely travelling."
+  ],
+  "peak": "Draw with South Korea in 1994.",
+  "downfall": "No win in six matches."
+ },
+ "Côte d'Ivoire": {
+  "story": [
+   "Ivory Coast's golden generation — Didier Drogba, Yaya Touré — qualified three times from 2006 and went out in tough groups each time, Drogba scoring their first goal in 2006 and a late winner against Greece in 2014 not being enough."
+  ],
+  "peak": "Wins over Serbia, North Korea and Greece.",
+  "downfall": "Three group exits for a gifted generation."
+ },
+ "Serbia and Montenegro": {
+  "story": [
+   "Serbia and Montenegro played one World Cup under that name, in 2006, losing all three matches including 6–0 to Argentina, weeks after the union had voted to split. Serbia and Montenegro then went their separate ways."
+  ],
+  "peak": "Qualifying for 2006.",
+  "downfall": "Three defeats in their only appearance."
+ }
+}
