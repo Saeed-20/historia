@@ -875,3 +875,248 @@ body{background:#0b0906;color:var(--text)}
 .hero-cine .hero-carousel>img{object-position:center 35%}
 .hero-shade{background:linear-gradient(90deg,rgba(5,4,2,.93) 0%,rgba(5,4,2,.82) 40%,rgba(5,4,2,.38) 70%,rgba(5,4,2,.30) 100%),linear-gradient(0deg,rgba(5,4,2,.94) 0%,rgba(5,4,2,.55) 28%,transparent 55%),linear-gradient(180deg,rgba(5,4,2,.55),transparent 32%)}
 .home-nav-link.active{background:#f6c453;color:#141310}
+
+/* Nav + horizontal footer fix 2026-12-20 (local preview) */
+.site-footer{padding-inline:clamp(1rem,4vw,3.5rem)}
+.footer-grid{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:1.5rem clamp(1.5rem,4vw,3.5rem)}
+.footer-brand{flex:1 1 18rem;max-width:26rem}
+.footer-col{flex:1 1 11rem;min-width:min(100%,11rem)}
+.footer-col:last-child{flex:0 1 auto}
+.footer-col nav,.footer-col[aria-label="Explore"]{display:block}
+.footer-link{display:inline-block;margin-right:1rem}
+.footer-stat{display:inline-flex;margin-right:1.1rem;vertical-align:top}
+.footer-col .socials{display:flex;flex-direction:row;flex-wrap:nowrap;gap:.7rem}
+.footer-bottom{flex-direction:row;justify-content:space-between}
+.giant-wordmark{width:100%;text-align:center;white-space:nowrap;overflow:hidden}
+@media(max-width:56rem){
+  .footer-grid{gap:1.4rem 1.6rem}
+  .footer-brand{flex-basis:100%;max-width:none}
+  .footer-col{flex:1 1 42%}
+  .footer-bottom{gap:.4rem 1rem}
+}
+
+/* ===== Responsive adaptiveness 2026-12-20 (local only, override layer) =====
+   Patterns: fluid clamp() type/spacing, auto-fit/auto-fill grids with
+   minmax(min(100%, …), 1fr), container queries for panels/footer,
+   breakpoints ≈1280 / 1024 / 768 / 480 / 360px (80/64/48/30/22.5rem).
+   Keeps: trophy hero, top nav (Home, no All World Cups), horizontal
+   footer, separate tab pages, cinematic dark, static scores/timeline. */
+
+/* No horizontal overflow; media and long words always fit their box */
+html,body{overflow-x:clip;max-width:100%}
+img,svg,video{max-width:100%;height:auto}
+.hero-cine .hero-carousel>img{height:100%} /* full-bleed hero keeps cover crop */
+h1,h2,h3,h4,p,li,button,a,span,strong,em,td,th{
+  overflow-wrap:break-word}
+.card-winner,.card-host,.team-card-head,.team-card-meta,.player-name,
+.dp-final,.final-team,.scorers,.suggestion-name,.footer-brand p,
+.footer-stat span,.goal-name,.match-team,.row-main{overflow-wrap:anywhere}
+table{max-width:100%;border-collapse:collapse}
+th,td{overflow-wrap:anywhere}
+
+/* Fluid type scale (re-affirms clamp sizing at every width) */
+body{font-size:clamp(.9375rem,.35vw + .86rem,1.0625rem)}
+.section-head h2,.inner-layout .section-head.exact-head h2{
+  font-size:clamp(1.9rem,4.5vw,3.6rem)}
+.panel h2{font-size:clamp(1.2rem,2.4vw,1.5rem)}
+.dp-hero h2{font-size:clamp(1.55rem,4.5vw,2.6rem)}
+.detail-year{font-size:clamp(2.6rem,8vw,5.5rem)}
+.final-score,.match-score-big{font-size:clamp(2rem,6.5vw,3.6rem)}
+.hero-kicker{font-size:clamp(.68rem,1.6vw,.78rem)}
+.cine-sub{font-size:clamp(.95rem,1.6vw,1.12rem)}
+
+/* Container queries: panels/footer adapt to their own width, not viewport */
+.panel,.detail-page{container-type:inline-size}
+.site-footer{container-type:inline-size}
+@container (max-width:38rem){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr))}
+  .teams-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr))}
+  .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr))}
+  .team-cols{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:24rem){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.25rem),1fr))}
+  .teams-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr))}
+  .facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr))}
+}
+
+/* Touch targets ≥44px for standalone controls (inline sentence links exempt) */
+.home-nav-link,.home-logo,.footer-link,.pill-link,.pill-logo,.back,.tab,
+.suggestion,.award-chip,.year-link,.search,.magnetic-btn,.cta-black,
+.cta-link,.nav{min-height:2.75rem}
+.home-nav-link{display:inline-flex;align-items:center;padding:.5rem .65rem}
+.home-button{padding:.5rem 1rem}
+.home-logo{display:inline-flex;align-items:center;padding:.35rem .2rem}
+.footer-link{display:inline-flex;align-items:center;padding:.55rem .35rem .55rem 0;
+  margin-right:.65rem}
+.year-link{display:inline-flex;align-items:center;padding-block:.35rem}
+.final-row.clickable,.match-row.clickable,.panel .row.clickable{min-height:2.75rem}
+.footer-col .socials a{width:3rem;height:3rem;flex:0 0 auto}
+.home-nav-link:focus-visible,.footer-link:focus-visible,.home-logo:focus-visible{
+  outline:3px solid #f6c453;outline-offset:2px}
+
+/* Top nav: logo fixed, links scroll sideways, never clipped by the page */
+.site-topnav{max-width:100%}
+.site-topnav .home-logo{flex:0 0 auto}
+.site-topnav .home-nav{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  scroll-padding-inline:.5rem;padding-block:.15rem;
+  -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.site-topnav .home-nav-link{flex:0 0 auto;white-space:nowrap}
+
+/* Hero: fluid headline, caption/search/buttons always inside the frame */
+.home-layout .cine-every{font-size:clamp(1.7rem,4vw,3.4rem)}
+.home-layout .cine-scramble{font-size:clamp(2.85rem,9.5vw,8.2rem)}
+.scramble-word{min-width:0}
+.hero-cine .hero-copy{max-width:min(52rem,100%)}
+.hero-cine .hero-ctas{gap:clamp(.6rem,2vw,1rem)}
+.hero-cine .magnetic-btn{flex:1 1 min(100%,11rem);max-width:16rem;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.hero-cine .search-wrap,.home-layout .hero-cine .search-wrap{
+  margin-inline:clamp(1rem,4.4vw,3.5rem);width:auto;max-width:38rem}
+.search{font-size:1rem} /* ≥16px stops iOS focus zoom */
+.suggestions{max-width:100%;max-height:min(22rem,60dvh)}
+.suggestion{min-height:2.75rem}
+.hero-cine .hero-caption-btn{max-width:calc(100% - 2.2rem);min-height:2.75rem}
+.hero-caption-main{flex-wrap:wrap;font-size:clamp(1.05rem,2.6vw,2rem)}
+.hero-caption-sub{overflow-wrap:anywhere}
+.strip-card{flex-basis:clamp(11.5rem,21vw,16.5rem)}
+.strip-label{overflow-wrap:anywhere}
+
+/* Cards / lists / match rows: auto-fit grids, rows shrink without overlap */
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.teams-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,13.5rem),1fr))}
+.facts{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.champ-strip{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}
+.team-cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.teams-controls{gap:.75rem}
+.teams-search{flex:1 1 min(100%,13.75rem)}
+.teams-sort{flex:1 1 auto}
+.panel .row>strong{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.goal-teams,.goal-item{column-gap:clamp(.9rem,4vw,2.6rem)}
+.dp-hero>*{min-width:0}
+.dp-img{flex:1 1 min(100%,13rem);width:min(100%,19rem)}
+.tabs{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;white-space:nowrap}
+
+/* Footer: horizontal row that wraps; wordmark scales to footer width */
+.footer-grid{flex-wrap:wrap}
+.footer-brand{flex:1 1 min(100%,18rem)}
+.footer-col{flex:1 1 min(100%,11rem)}
+.footer-col .socials{flex-wrap:wrap}
+.footer-bottom{flex-wrap:wrap}
+.giant-wordmark{font-size:clamp(2.4rem,16cqi,10.5rem);line-height:.95}
+
+/* ≈1280px and up: cap line lengths, roomier grids */
+@media(min-width:80rem){
+  .inner-layout .main{max-width:96rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr))}
+  .hero-cine .hero-copy{max-width:54rem}
+}
+/* ≈1024px */
+@media(max-width:64rem){
+  .hero-cine .hero-copy{max-width:min(46rem,100%)}
+  .strip-card{flex-basis:clamp(11.5rem,30vw,16.5rem)}
+  .footer-brand{flex-basis:min(100%,16rem)}
+}
+/* ≈768px */
+@media(max-width:48rem){
+  .site-topnav{gap:.6rem}
+  .home-layout .hero-cine .hero-copy{padding-top:6.4rem}
+  .hero-cine .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dp-hero{flex-direction:column;align-items:flex-start}
+  .dp-img{width:min(100%,17rem)}
+  .footer-brand{flex-basis:100%;max-width:none}
+  .footer-col{flex:1 1 42%}
+  .strip-card{flex-basis:clamp(11rem,46vw,15rem)}
+}
+/* ≈480px: nav wraps to its own scroll row under the logo */
+@media(max-width:30rem){
+  .site-topnav{flex-wrap:wrap;padding:.8rem 1rem}
+  .site-topnav .home-nav{flex:1 1 100%;max-width:100%}
+  .home-layout .hero-cine .hero-copy{padding:8.8rem 1.1rem .6rem}
+  .home-layout .hero-cine .hero-caption-btn{bottom:6.2rem;right:1rem}
+  .inner-topnav{margin-inline:-1rem;padding-inline:1rem}
+  .panel{padding-inline:.9rem}
+  .hero-cine .magnetic-btn{max-width:none}
+  .footer-col:last-child{flex-basis:100%}
+  .strip-card{flex-basis:min(72vw,15rem)}
+}
+/* ≈360px: compact spacing/type, everything still ≥44px and unclipped */
+@media(max-width:22.5rem){
+  .home-layout .cine-scramble{font-size:clamp(2.6rem,13vw,3.2rem)}
+  .home-layout .cine-every{font-size:1.6rem}
+  .hero-cine .hero-copy{padding-inline:1rem}
+  .hero-cine .search-wrap,.home-layout .hero-cine .search-wrap{
+    margin-inline:1rem}
+  .hero-caption-main{font-size:1rem}
+  .hero-caption-sub{font-size:.75rem}
+  .suggestion{gap:.5rem;padding:.55rem .6rem}
+  .suggestion .muted{font-size:.75rem}
+  .match-line{column-gap:.4rem}
+  .match-team{font-size:.86rem}
+  .match-score{padding:.24rem .42rem;font-size:.85rem}
+  .goal-cell{font-size:.9rem;gap:.4rem}
+  .footer-col{flex-basis:42%}
+  .footer-bottom{font-size:.85rem}
+  .giant-wordmark{font-size:clamp(2.2rem,17cqi,3.4rem)}
+}
+
+/* Responsive row fix: at phone widths the year/date stacks above the
+   match line so team names + flags get the full row width (no mid-word wrap) */
+@media(max-width:30rem){
+  .final-row,.match-row{grid-template-columns:minmax(0,1fr) .9rem;
+    row-gap:.3rem}
+  .final-year,.match-date{grid-column:1;grid-row:1}
+  .final-main,.match-main{grid-column:1;grid-row:2}
+  .final-row .row-chevron,.match-row .row-chevron{
+    grid-column:2;grid-row:1/span 2;align-self:center}
+  .match-team{font-size:.92rem}
+}
+
+/* ===== Phone zoom-out 2026-12-20 (local only) =====
+   Saeed phone feedback: nav clipped/congested. <=480px: smaller fluid
+   type, tighter padding, ALL nav tabs visible wrapped (no scroll/clip). */
+@media(max-width:30rem){
+  body{font-size:.875rem;line-height:1.45}
+  .site-topnav{flex-wrap:wrap;gap:.35rem;padding:.65rem .8rem .55rem}
+  .site-topnav .home-logo{font-size:1.25rem;min-height:0;padding:.1rem 0}
+  .site-topnav .home-nav{flex:1 1 100%;max-width:100%;flex-wrap:wrap;
+    overflow:visible;gap:.3rem .35rem;padding:0;
+    -webkit-mask-image:none;mask-image:none}
+  .site-topnav .home-nav-link{flex:0 1 auto;font-size:.72rem;font-weight:700;
+    min-height:1.9rem;padding:.32rem .5rem;border-radius:999px;
+    background:rgba(5,4,2,.45)}
+  .site-topnav .home-button{padding:.32rem .65rem}
+  .home-layout .hero-cine{min-height:min(82dvh,38rem)}
+  .home-layout .hero-cine .hero-copy{padding:7.6rem .9rem .45rem}
+  .hero-cine .hero-kicker{font-size:.58rem;letter-spacing:.12em;margin-bottom:.35rem}
+  .home-layout .cine-every{font-size:1.15rem}
+  .home-layout .cine-scramble{font-size:clamp(2rem,11.5vw,2.6rem);line-height:1}
+  .cine-sub{font-size:.82rem;line-height:1.45;margin-bottom:.8rem}
+  .hero-cine .hero-ctas{gap:.5rem;flex-wrap:nowrap}
+  .hero-cine .magnetic-btn{flex:1 1 0;max-width:none;min-height:2.45rem;
+    padding:.55rem .6rem;font-size:.8rem}
+  .hero-cine .search-wrap,.home-layout .hero-cine .search-wrap{
+    margin:0 .9rem .9rem}
+  .search{min-height:2.6rem;padding:.6rem .85rem;font-size:1rem}
+  .home-layout .hero-cine .hero-caption-btn{bottom:4.3rem;right:.9rem;
+    padding:.25rem .45rem;background:rgba(5,4,2,.55);border-radius:.5rem}
+  .hero-caption-main{font-size:.95rem}
+  .hero-caption-sub{font-size:.68rem}
+  .home-layout .single-section,.home-layout .single-grid{margin-inline:.8rem}
+  .section-head h2,.inner-layout .section-head.exact-head h2{font-size:1.45rem}
+  .panel{padding:.8rem}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .teams-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .inner-layout .main{padding-inline:.8rem}
+  .inner-topnav{margin-inline:-.8rem;padding-inline:.8rem}
+  .footer-grid{gap:1rem}
+}
+@media(max-width:22.5rem){
+  .site-topnav .home-nav-link{font-size:.68rem;padding:.3rem .42rem}
+  .home-layout .cine-scramble{font-size:clamp(1.9rem,11vw,2.3rem)}
+  .hero-cine .magnetic-btn{font-size:.76rem}
+}
