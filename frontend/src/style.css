@@ -870,3 +870,8 @@ body{background:#0b0906;color:var(--text)}
  .single-section{scroll-margin-top:5.5rem}
  .home-layout .single-section,.home-layout .single-grid{margin-inline:1rem}
 }
+
+/* Tab-pages fix 2026-12-20: hero contrast + no extreme crop */
+.hero-cine .hero-carousel>img{object-position:center 35%}
+.hero-shade{background:linear-gradient(90deg,rgba(5,4,2,.93) 0%,rgba(5,4,2,.82) 40%,rgba(5,4,2,.38) 70%,rgba(5,4,2,.30) 100%),linear-gradient(0deg,rgba(5,4,2,.94) 0%,rgba(5,4,2,.55) 28%,transparent 55%),linear-gradient(180deg,rgba(5,4,2,.55),transparent 32%)}
+.home-nav-link.active{background:#f6c453;color:#141310}
