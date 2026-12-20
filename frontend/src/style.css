@@ -540,7 +540,7 @@ h1,h2,h3,.logo,.detail-year,.card-year,.final-score,.giant-wordmark{font-family:
 .teams-search{flex:1 1 220px;min-width:0}
 .teams-sort{display:flex;flex-wrap:wrap;gap:8px}
 .teams-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
-.team-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fffdf8;border:2px solid #141310;padding:14px;cursor:pointer;font:inherit;transition:transform .18s ease,box-shadow .18s ease}
+.team-card{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fffdf8;border:2px solid #141310;padding:14px;cursor:pointer;font:inherit;transition:transform .18s ease,box-shadow .18s ease;content-visibility:auto;contain-intrinsic-size:auto 110px}
 .team-card:hover{transform:translateY(-3px);box-shadow:5px 5px 0 #141310}
 .team-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:1.05rem}
 .team-card-head .flag-img{width:30px;height:auto}
