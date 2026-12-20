@@ -388,3 +388,31 @@ h1,h2,h3,.logo,.detail-year,.card-year,.final-score,.giant-wordmark{font-family:
   .goal-cell{gap:.4rem;font-size:.92rem}
   .goal-dot{width:.95rem;height:.95rem}
 }
+
+/* QA fix 2026-12-20: mobile header/search, no stars overlay */
+.hero-galaxy{display:none!important}
+.pill-header{flex-wrap:nowrap;max-width:100%;overflow:hidden}
+.pill-nav{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.pill-link{flex:0 0 auto;white-space:nowrap}
+.pill-logo,.pill-cta{flex:0 0 auto;white-space:nowrap}
+.search-wrap{max-width:100%}
+.search{box-sizing:border-box;max-width:100%}
+.suggestions{max-width:100%}
+@media(max-width:56rem){
+  .pill-header{top:.5rem;padding:.3rem .35rem .3rem .5rem;gap:.35rem}
+  .pill-link{padding:.5rem .6rem;font-size:.72rem;letter-spacing:.04em}
+  .pill-cta{padding:.5rem .65rem;font-size:.72rem}
+  .search{font-size:16px;padding:.85rem 1rem}
+  .hero{overflow:visible}
+}
+
+/* Hero champions carousel 2026-12-20 */
+.hero-carousel{aspect-ratio:16/7;background:#141310}
+.hero-carousel>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-carousel .hero-preload{display:none}
+.hero-caption-btn{border:0;cursor:pointer;font:inherit;text-align:center;width:calc(100% - 1.5rem);z-index:2}
+.hero-caption-btn:hover{background:#f2620f;color:#111}
+.hero-year{position:absolute;z-index:2;top:.75rem;right:.75rem;background:#111;color:#fff;font-family:'Anton',Impact,sans-serif;
+  padding:.2rem .7rem;letter-spacing:.08em}
+@media(max-width:56rem){.hero-carousel{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.hero-carousel>img{transition:none}}
