@@ -3,7 +3,6 @@ import fallbackData from './data.json';
 import allPlayers from './allPlayers.json';
 import matchesData from './matches.json';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import Galaxy from './components/Galaxy.jsx';
 import BlurText from './components/BlurText.jsx';
 import RotatingText from './components/RotatingText.jsx';
 import CountUp from './components/CountUp.jsx';
@@ -63,6 +62,56 @@ const ageNow = birthDate => {
 
 
 const IMG = (n) => `${import.meta.env.BASE_URL}images/${n}.jpg`;
+
+// Hero champions carousel: every edition's champion photo, shuffled order.
+const HeroChampions = ({ cups, go }) => {
+  const reduce = useReducedMotion();
+  const [order] = useState(() => {
+    const years = fallbackData.map(w => w.year);
+    for (let i = years.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [years[i], years[j]] = [years[j], years[i]];
+    }
+    return years;
+  });
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (reduce || paused) return;
+    const t = setInterval(() => setIdx(i => (i + 1) % order.length), 5000);
+    return () => clearInterval(t);
+  }, [reduce, paused, order.length]);
+  const year = order[idx];
+  const nextYear = order[(idx + 1) % order.length];
+  const cup = cups.find(w => w.year === year) || fallbackData.find(w => w.year === year);
+  if (!cup) return null;
+  return (
+    <div className="hero-photo hero-carousel"
+      onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
+      onTouchStart={() => setPaused(true)} onTouchEnd={() => setPaused(false)}>
+      <AnimatePresence mode="sync">
+        <motion.img key={year} src={IMG(`champions/${year}`)}
+          alt={`${cup.winner}, champions of ${cup.host} ${year}`}
+          initial={reduce ? false : { opacity: 0, scale: 1.07 }}
+          animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.01 }}
+          transition={reduce ? { duration: 0 } : {
+            opacity: { duration: 0.9, ease: [0.4, 0, 0.2, 1] },
+            scale: { duration: 5.9, ease: 'linear' },
+          }} />
+      </AnimatePresence>
+      <img src={IMG(`champions/${nextYear}`)} alt="" aria-hidden="true" className="hero-preload" loading="lazy" />
+      <motion.button key={`cap-${year}`} type="button" className="hero-caption hero-caption-btn"
+        initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 0.25, ease: 'easeOut' }}
+        onClick={() => go(`/world-cup/${year}`)}>
+        {cup.winner}, champions of {cup.host} {year} — one of 22 World Cup stories inside
+      </motion.button>
+      <motion.span key={`yr-${year}`} className="hero-year" aria-hidden="true"
+        initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }}
+        transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 0.25 }}>{year}</motion.span>
+    </div>
+  );
+};
 const CARD_IMGS = ['trophy','maracana','fans','wembley','azteca','ball','lusail','stadium'];
 const imgForYear = (y) => `years/${y}`;
 const CATEGORIES = [
@@ -187,7 +236,7 @@ export default function App() {
           <a className="pill-cta" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
         </div>
         {page === 'home' && !routePlayer && (<>
-        <header className="hero hero-animated"><div className="hero-galaxy" aria-hidden="true"><Galaxy /></div>
+        <header className="hero hero-animated">
           <p className="hero-kicker">Football History Archive · 1930 — 2022</p>
           <BlurText text="HISTORIA" className="grunge-title" delay={80} animateBy="letters" />
           <h2 className="grunge-sub"><span className="orange-line" /> Every World Cup. Every <RotatingText texts={['legend.','champion.','goal.','story.']} rotationInterval={2200} /></h2>
@@ -213,8 +262,7 @@ export default function App() {
             )}
           </div>
           <p className="muted" style={{marginTop:10}}>{allPlayers.length.toLocaleString()} players in the database — every World Cup squad from 1930 to 2022. Type a name and pick from the list.</p>
-          <div className="hero-photo"><img src={IMG('trophy')} alt="World Cup champions lifting the trophy" />
-            <span className="hero-caption">Germany, champions of Brazil 2014 — one of 22 World Cup stories inside</span></div>
+          <HeroChampions cups={cups} go={go} />
           <div className="hero-stats">
             <div><strong><CountUp to={22} duration={1.8} /></strong><span>World Cups</span></div>
             <div><strong><CountUp to={965} duration={2.2} separator="," /></strong><span>Matches</span></div>
@@ -277,21 +325,6 @@ export default function App() {
           </section>
         )}
 
-        {page === 'home' && !routePlayer && category === 'all' && selected && (
-          <section className="detail" key={selected.year}>
-            <div className="detail-year">{selected.year}</div>
-            <div className="detail-body">
-              <h2><Flag team={selected.winner} /> {selected.winner} — Champions</h2>
-              <p className="muted">Host: {selected.host} · Final: {selected.winner} {selected.finalScore} {selected.runnerUp}</p>
-              <div className="facts">
-                <div className="fact"><span>Top Scorer</span><strong>{selected.topScorer}</strong><em>{selected.topScorerGoals} goals</em></div>
-                <div className="fact"><span>Player of the Tournament</span><strong>{selected.playerOfTournament || 'Award did not exist yet'}</strong><em>Golden Ball</em></div>
-                <div className="fact"><span>Best Goalkeeper</span><strong>{selected.bestGoalkeeper || 'Award did not exist yet'}</strong><em>Golden Glove</em></div>
-                <div className="fact"><span>Runner-up</span><strong><Flag team={selected.runnerUp} /> {selected.runnerUp}</strong><em>Final score {selected.finalScore}</em></div>
-              </div>
-            </div>
-          </section>
-        )}
 
         {page === 'home' && !routePlayer && category === 'all' && (<>
           <div className="section-head"><span>01</span><h2>All World Cups</h2>
@@ -305,10 +338,6 @@ export default function App() {
                   <span className="card-badge">{w.year}</span></div>
                 <div className="card-year">{w.year} <span className="card-host">{w.host}</span></div>
                 <div className="card-winner"><Flag team={w.winner} /> {w.winner}</div>
-                <div className="muted">beat {w.runnerUp} {w.finalScore}</div>
-                <div className="muted">{w.topScorer} · {w.topScorerGoals} goals</div>
-                {w.playerOfTournament && <div className="muted">{w.playerOfTournament}</div>}
-                {w.bestGoalkeeper && <div className="muted">{w.bestGoalkeeper}</div>}
               </button>
             ))}
           </main>
