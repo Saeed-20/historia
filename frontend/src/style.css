@@ -1120,3 +1120,188 @@ body{font-size:clamp(.9375rem,.35vw + .86rem,1.0625rem)}
   .home-layout .cine-scramble{font-size:clamp(1.9rem,11vw,2.3rem)}
   .hero-cine .magnetic-btn{font-size:.76rem}
 }
+
+/* ===== Responsive library patterns 2026-12-20 (LOCAL ONLY, override layer) =====
+   Equivalent plain-CSS patterns only — Tailwind/Bootstrap/shadcn are NOT
+   installed and no library is mentioned in the UI. Design unchanged:
+   trophy hero, nav Home/Titles/Top Scorers/Awards/Finals/Teams/GitHub
+   (no All World Cups tab), horizontal footer, phone zoom-out <=480px
+   with all 7 tabs wrapped and visible.
+
+   Breakpoint mapping (Tailwind scale, mobile-first min-width):
+     base  <640px   phone (incl. 360 audit width, <=480 zoom-out kept)
+     sm    >=640px  40rem
+     md    >=768px  48rem  (tablet audit width)
+     lg    >=1024px 64rem
+     xl    >=1280px 80rem  (laptop audit width)
+   (CSS variables cannot be used inside @media, so widths are literals.)
+   Bootstrap mapping: container max-width caps 540/720/960/1140 adapted
+   as caps only (never shrinking the fluid layout below its current
+   width), container padding steps, 24px row gutters via `gap`.
+   shadcn mapping: card padding scale p-4(1rem) -> p-6(1.5rem) at md,
+   radius token scale, nav that wraps on phone / scrolls at sm-md /
+   fully visible at lg. Flexbox: justify/align/wrap on nav, footer,
+   hero CTAs, controls. Layoutit: named grid-template-areas for the
+   footer and the hero panel. */
+:root{
+  --container-sm:33.75rem;  /* 540px  Bootstrap sm cap (reference) */
+  --container-md:45rem;     /* 720px  Bootstrap md cap */
+  --container-lg:60rem;     /* 960px  Bootstrap lg cap */
+  --container-xl:71.25rem;  /* 1140px Bootstrap xl cap */
+  --gutter:1.5rem;          /* Bootstrap 24px row gutter */
+  --gutter-half:.75rem;     /* Bootstrap 12px container padding */
+  --card-pad:1rem;          /* shadcn p-4 */
+  --card-pad-md:1.5rem;     /* shadcn p-6 */
+  --radius-card:.5rem;      /* shadcn radius scale, kept subtle */
+  --radius-chip:999px;
+}
+
+/* --- Bootstrap container: padding steps + max-width caps (fluid below) --- */
+.inner-layout .main{padding-inline:1rem}
+.home-layout .single-section,.home-layout .single-grid{margin-inline:1rem}
+.site-footer{padding-inline:1rem}
+.detail-page{max-width:min(100%,var(--container-lg))}
+/* sticky inner nav bleeds exactly to the container padding edge */
+.inner-topnav{margin-inline:-1rem;padding-inline:1rem}
+@media(min-width:40rem){ /* sm 640 */
+  .inner-layout .main{padding-inline:1.5rem}
+  .home-layout .single-section,.home-layout .single-grid{margin-inline:1.5rem}
+  .site-footer{padding-inline:1.5rem}
+  .inner-topnav{margin-inline:-1.5rem;padding-inline:1.5rem}
+}
+@media(min-width:48rem){ /* md 768 */
+  .inner-layout .main{padding-inline:2rem;max-width:calc(var(--container-md) + 4rem)}
+  .home-layout .single-section,.home-layout .single-grid{margin-inline:2rem}
+  .site-footer{padding-inline:2rem}
+  .inner-topnav{margin-inline:-2rem;padding-inline:2rem}
+}
+@media(min-width:64rem){ /* lg 1024 */
+  .inner-layout .main{padding-inline:2.75rem;max-width:calc(var(--container-lg) + 5.5rem)}
+  .home-layout .single-section,.home-layout .single-grid{margin-inline:2.75rem}
+  .site-footer{padding-inline:2.75rem}
+  .inner-topnav{margin-inline:-2.75rem;padding-inline:2.75rem}
+}
+@media(min-width:80rem){ /* xl 1280 */
+  .inner-layout .main{padding-inline:3.5rem;max-width:calc(var(--container-xl) + 7rem)}
+  .home-layout .single-section,.home-layout .single-grid{margin-inline:3.5rem}
+  .site-footer{padding-inline:3.5rem}
+  .inner-topnav{margin-inline:-3.5rem;padding-inline:3.5rem}
+}
+
+/* --- Bootstrap row gutters via gap (1rem phone -> 24px from md) --- */
+.grid,.teams-grid,.facts,.champ-strip,.team-cols{gap:1rem}
+@media(min-width:48rem){
+  .grid,.teams-grid,.facts,.champ-strip,.team-cols{gap:var(--gutter)}
+}
+
+/* --- shadcn cards: padding/radius scale, content never overflows --- */
+.panel{padding:var(--card-pad);border-radius:var(--radius-card)}
+.card,.fact,.team-card,.player-card,.champ-card{border-radius:var(--radius-card)}
+.card>*:not(.card-img){padding-inline:1rem}
+.fact,.team-card{padding:1rem}
+@media(min-width:48rem){ /* md: p-6 panels */
+  .panel{padding:var(--card-pad-md)}
+  .fact{padding:1.25rem}
+}
+@media(min-width:64rem){
+  .card>*:not(.card-img){padding-inline:1.25rem}
+}
+
+/* --- Flexbox alignment: nav / footer / hero CTAs / controls --- */
+.site-topnav{display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:.5rem 1rem;max-width:100%}
+.site-topnav .home-nav{display:flex;align-items:center;flex-wrap:wrap;
+  justify-content:flex-start;gap:.3rem .35rem;min-width:0}
+.hero-cine .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:flex-start}
+.footer-bottom{display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between}
+.teams-controls{display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between}
+.dp-nav{display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:space-between}
+.suggestion{display:flex;align-items:center;justify-content:space-between}
+.player-head,.award-highlight{display:flex;flex-wrap:wrap;align-items:center}
+.footer-col .socials{display:flex;flex-wrap:wrap;align-items:center;
+  justify-content:flex-start}
+/* 481px-1023px: single scroll row (fade hint), nothing clipped by page.
+   Phone <=480 keeps the zoom-out wrap below; lg shows every tab. */
+@media(min-width:30.0625rem){
+  .site-topnav{flex-wrap:nowrap}
+  .site-topnav .home-nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);
+    mask-image:linear-gradient(90deg,#000 92%,transparent)}
+}
+@media(min-width:64rem){ /* lg: all 7 tabs fit, no scroll, no mask */
+  .site-topnav .home-nav{overflow:visible;
+    -webkit-mask-image:none;mask-image:none;justify-content:flex-end}
+}
+
+/* --- Layoutit named areas: hero panel (copy / search / stats) --- */
+.hero-cine{display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"copy" "search" "stats";align-content:end}
+.hero-cine .hero-copy{grid-area:copy;min-width:0}
+.hero-cine .search-wrap{grid-area:search;min-width:0}
+.hero-cine .hero-stats{grid-area:stats;min-width:0}
+
+/* --- Layoutit named areas: footer (brand / explore / archive / connect).
+   DOM order: brand, Explore nav, Archive col, Connect col. --- */
+.footer-grid{display:grid;align-items:start;gap:1.25rem 1rem;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"brand brand" "explore archive" "connect connect"}
+.footer-grid>*:nth-child(1){grid-area:brand;min-width:0}
+.footer-grid>*:nth-child(2){grid-area:explore;min-width:0}
+.footer-grid>*:nth-child(3){grid-area:archive;min-width:0}
+.footer-grid>*:nth-child(4){grid-area:connect;min-width:0}
+.footer-brand{max-width:none}
+@media(min-width:40rem){ /* sm */
+  .footer-grid{gap:1.5rem var(--gutter);
+    grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"brand explore archive" "brand connect connect"}
+}
+@media(min-width:48rem){ /* md: one horizontal row of four areas */
+  .footer-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) auto;
+    grid-template-areas:"brand explore archive connect"}
+  .footer-brand{max-width:26rem}
+}
+@media(min-width:80rem){
+  .footer-grid{gap:1.5rem 3.5rem}
+}
+
+/* --- Images: object-fit per role, never stretched or overflowing --- */
+.hero-cine .hero-carousel>img,.strip-card img,.champ-card img{
+  object-fit:cover;object-position:center 32%}
+.card-img img,.dp-img{object-fit:contain;object-position:center}
+.player-photo{object-fit:cover;object-position:center 20%}
+.flag-img{object-fit:cover}
+img{max-width:100%}
+
+/* --- Lists/tables: stack or scroll inside their box, never the page --- */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+table{width:100%}
+th,td{padding:.6rem .75rem;text-align:left;vertical-align:top}
+.panel .row,.final-row,.match-row{min-width:0}
+.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;max-width:100%}
+@media(min-width:48rem){.tabs{flex-wrap:wrap;overflow:visible}}
+
+/* --- Touch targets: >=44px standalone controls; phone nav raised from
+   ~30px to 40px while keeping all 7 tabs wrapped/visible (zoom-out) --- */
+.back,.tab,.suggestion,.footer-link,.award-chip{min-height:2.75rem}
+.footer-col .socials a{width:3rem;height:3rem}
+@media(max-width:30rem){ /* <=480 phone zoom-out preserved + targets */
+  .inner-layout .main{padding-inline:.8rem}
+  .home-layout .single-section,.home-layout .single-grid{margin-inline:.8rem}
+  .site-footer{padding-inline:.8rem}
+  .inner-topnav{margin-inline:-.8rem;padding-inline:.8rem}
+  .site-topnav .home-nav{flex-wrap:wrap;overflow:visible;
+    -webkit-mask-image:none;mask-image:none}
+  .site-topnav .home-nav-link{min-height:2.5rem;padding:.45rem .6rem}
+  .home-layout .hero-cine .hero-copy{padding-top:8.4rem}
+  .hero-cine .magnetic-btn{min-height:2.75rem}
+  .search{min-height:2.75rem}
+  .grid,.teams-grid{gap:.6rem}
+  .panel{padding:.8rem}
+  .footer-grid{gap:1rem}
+}
