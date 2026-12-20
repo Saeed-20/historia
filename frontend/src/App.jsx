@@ -3,6 +3,7 @@ import fallbackData from './data.json';
 import allPlayers from './allPlayers.json';
 import matchesData from './matches.json';
 import playerPhotos from './playerPhotos.json';
+import teamHistories from './teamHistories.json';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import BlurText from './components/BlurText.jsx';
 import RotatingText from './components/RotatingText.jsx';
@@ -39,10 +40,10 @@ const FLAG_CODES = { Uruguay:'uy', Italy:'it', Brazil:'br', 'West Germany':'de',
   Iran:'ir', 'Saudi Arabia':'sa', Qatar:'qa', Egypt:'eg', Tunisia:'tn', Algeria:'dz', 'South Africa':'za',
   Bolivia:'bo', "Côte d'Ivoire":'ci', 'Ivory Coast':'ci', 'Czech Republic':'cz', USA:'us',
   'Bosnia-Herzegovina':'ba', 'Bosnia and Herzegovina':'ba', 'North Korea':'kp', 'Northern Ireland':'gb-nir',
-  'Republic of Ireland':'ie', 'New Zealand':'nz', 'Trinidad and Tobago':'tt' };
+  'Republic of Ireland':'ie', 'New Zealand':'nz', 'Trinidad and Tobago':'tt', Angola:'ao', Bulgaria:'bg', China:'cn', 'Costa Rica':'cr', Cuba:'cu', 'Dutch East Indies':'id', 'East Germany':'de', 'El Salvador':'sv', Haiti:'ht', Honduras:'hn', Iceland:'is', Iraq:'iq', Israel:'il', Jamaica:'jm', Kuwait:'kw', Norway:'no', Panama:'pa', Romania:'ro', Slovakia:'sk', Slovenia:'si', Togo:'tg', 'United Arab Emirates':'ae', Zaire:'cd' };
 const Flag = ({ team }) => FLAG_CODES[team]
   ? <img className="flag-img" src={`${import.meta.env.BASE_URL}images/flags/${FLAG_CODES[team]}.png`} alt={`${team} flag`} loading="lazy" />
-  : null;
+  : <span className="flag-img flag-fallback" aria-hidden="true">{team.split(' ').map(x=>x[0]).slice(0,2).join('')}</span>;
 
 const goTeam = team => { location.hash = `/team/${encodeURIComponent(team)}`; };
 // Clickable team name/flag anywhere. Span (not button) so it can sit inside
@@ -146,6 +147,28 @@ const teamStats = (team, cups) => {
     topScorers: Object.entries(scorers).map(([name,goals])=>({name,goals})).sort((a,b)=>b.goals-a.goals).slice(0,8),
     rivals: Object.values(h2h).sort((a,b)=>b.P-a.P).slice(0,6),
     firstYear: editions[0]?.year, lastYear: editions[editions.length-1]?.year };
+};
+
+// Every team that has ever played at a World Cup. Germany includes West
+// Germany and United States includes USA; other historical states
+// (Soviet Union, Yugoslavia, Czechoslovakia, East Germany, Zaire,
+// Dutch East Indies, Serbia and Montenegro) are listed as themselves.
+const ALL_TEAMS = [...new Set(Object.values(matchesData).flat().flatMap(m=>[m.team1,m.team2]))]
+  .filter(t=>!['West Germany','USA'].includes(t)).sort();
+const eraStats = st => {
+  const eds = st.editions; if (!eds.length) return {};
+  const score = e => (e.finish==='Champions'?10:e.finish==='Runners-up'?7:e.rank) + e.W*0.4;
+  let peak = null;
+  for (let i=0;i<eds.length;i++){ const win = eds.slice(i,i+3); const sc = win.reduce((a,e)=>a+score(e),0);
+    if (!peak || sc>peak.sc) peak = { sc, from: win[0].year, to: win[win.length-1].year,
+      label: win.map(e=>`${e.year} ${e.finish}`).join(' · ') }; }
+  let gap = { years: 0, from: null, to: null };
+  const allYears = fallbackData.map(c=>c.year);
+  const played = new Set(eds.map(e=>e.year));
+  let run = [];
+  allYears.forEach(y=>{ if (!played.has(y)) run.push(y); else { if (run.length>gap.years) gap={years:run.length,from:run[0],to:run[run.length-1]}; run=[]; } });
+  if (run.length>gap.years) gap={years:run.length,from:run[0],to:run[run.length-1]};
+  return { peak, gap };
 };
 
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -284,6 +307,7 @@ const CATEGORIES = [
   { id: 'players', label: 'Player of the Tournament' },
   { id: 'keepers', label: 'Best Goalkeepers' },
   { id: 'finals', label: 'Finals' },
+  { id: 'teams', label: 'Teams' },
 ];
 
 export default function App() {
@@ -296,6 +320,8 @@ export default function App() {
   const ROTATING = ['legends', 'champions', 'goals', 'stories'];
   useEffect(() => { const t = setInterval(() => setWordIdx(i => (i + 1) % ROTATING.length), 2200); return () => clearInterval(t); }, []);
   const [tab, setTab] = useState('overview');
+  const [teamSort, setTeamSort] = useState('titles');
+  const [teamQuery, setTeamQuery] = useState('');
   const [route, setRoute] = useState(() => location.hash.replace(/^#/, '') || '/');
   useEffect(() => {
     const scrolls = {};
@@ -607,6 +633,36 @@ export default function App() {
           </section>
         )}
 
+        {page === 'home' && !routePlayer && !routeTeam && category === 'teams' && (() => {
+          const rows = ALL_TEAMS.map(t => ({ t, st: teamStats(t, cups.length ? cups : fallbackData) }))
+            .filter(({t}) => norm(t).includes(norm(teamQuery.trim())))
+            .sort((a,b) => teamSort==='name' ? a.t.localeCompare(b.t)
+              : teamSort==='editions' ? b.st.editions.length-a.st.editions.length || b.st.titles.length-a.st.titles.length
+              : b.st.titles.length-a.st.titles.length || b.st.finals.length-a.st.finals.length || b.st.editions.length-a.st.editions.length);
+          return (
+          <section className="panel teams-panel">
+            <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Teams — every nation that has played at a World Cup</GradientText></h2>
+            <p className="muted">{ALL_TEAMS.length} teams, 1930 to 2022. Open any team for its full written and statistical history.</p>
+            <div className="teams-controls">
+              <input className="search teams-search" placeholder="Search teams... e.g. Brazil, Iceland, Yugoslavia"
+                value={teamQuery} onChange={e=>setTeamQuery(e.target.value)} />
+              <div className="teams-sort" role="group" aria-label="Sort teams">
+                {[['titles','Most titles'],['editions','Most editions'],['name','A to Z']].map(([id,label])=>(
+                  <button key={id} className={teamSort===id?'tab active':'tab'} onClick={()=>setTeamSort(id)}>{label}</button>))}
+              </div>
+            </div>
+            <div className="teams-grid">
+              {rows.map(({t,st})=>(
+                <button key={t} className="team-card" onClick={()=>goTeam(t)}>
+                  <span className="team-card-head"><Flag team={t} /><strong>{t}</strong>
+                    {st.titles.length>0 && <span className="stars">{'★'.repeat(st.titles.length)}</span>}</span>
+                  <span className="team-card-meta">{st.editions.length} edition{st.editions.length===1?'':'s'} · {st.firstYear}–{st.lastYear}</span>
+                  <span className="team-card-best">Best: {st.best}</span>
+                </button>))}
+            </div>
+            {rows.length===0 && <p className="muted">No team found. Try another name.</p>}
+          </section>); })()}
+
         {page === 'detail' && routeMatchId == null && selected && (
           <div className="detail-page">
             <button className="back" onClick={() => history.back()}>← Back</button>
@@ -776,6 +832,21 @@ export default function App() {
               <div className="fact"><span>Win rate</span><strong>{st.P?Math.round(st.W/st.P*100):0}%</strong><em>{st.editions.length} editions played</em></div>
               <div className="fact"><span>Best finish</span><strong>{st.best}</strong></div>
             </div>
+            {(() => { const h = teamHistories[routeTeam] || teamHistories[routeTeam==='West Germany'?'Germany':routeTeam];
+              const era = eraStats(st); if (!h) return null; return (<>
+              <section className="panel team-story"><h2>The story of {routeTeam}</h2>
+                {h.story.map((p,i)=><p key={i}>{p}</p>)}
+              </section>
+              <div className="team-cols">
+                <section className="panel era-peak"><h2>Peak era</h2>
+                  <p className="era-years">{era.peak.from}{era.peak.to!==era.peak.from?` — ${era.peak.to}`:''}</p>
+                  <p>{h.peak}</p><p className="muted">{era.peak.label}</p>
+                </section>
+                <section className="panel era-down"><h2>Downfall and hard years</h2>
+                  {h.downfall ? <p>{h.downfall}</p> : <p>No long decline in the record.</p>}
+                  {era.gap.years>0 && <p className="muted">Longest absence: {era.gap.years} tournament{era.gap.years===1?'':'s'} missed ({era.gap.from}–{era.gap.to}).</p>}
+                </section>
+              </div></>); })()}
             {champYears.length>1 && <section className="panel"><h2>Championship years</h2>
               <div className="champ-strip">{champYears.map(y=>(
                 <button key={y} className="champ-card" onClick={()=>go(`/world-cup/${y}`)}>
