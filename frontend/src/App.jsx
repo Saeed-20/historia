@@ -498,7 +498,7 @@ export default function App() {
                 {suggestions.map(p => (
                   <button key={p.name + p.years.join()} className="suggestion"
                     onClick={() => go(`/player/${encodeURIComponent(p.name)}`)}>
-                    <span className="suggestion-name"><PlayerPhoto name={p.name} />{p.name}</span>
+                    <span className="suggestion-name"><PlayerPhoto name={p.name} /><span className="suggestion-label">{p.name}</span></span>
                     <span className="muted">{p.team} · {p.years[0]}–{p.years[p.years.length - 1]} · {p.goals} goals</span>
                   </button>
                 ))}
