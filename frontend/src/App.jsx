@@ -159,6 +159,42 @@ const teamStats = (team, cups) => {
 // Dutch East Indies, Serbia and Montenegro) are listed as themselves.
 const ALL_TEAMS = [...new Set(Object.values(matchesData).flat().flatMap(m=>[m.team1,m.team2]))]
   .filter(t=>!['West Germany','USA'].includes(t)).sort();
+// Lightweight card summaries for the Teams grid, computed ONCE in a single
+// pass over the matches. The grid must never call teamStats() per team:
+// that rescans every match + goal (and filters all 9,393 players for
+// single-name scorers) for each of the ~89 teams on every render, which
+// froze the Teams page on phones. Full teamStats() is only for one team's
+// own history page.
+const TEAM_SUMMARIES = (() => {
+  const canon = t => t === 'West Germany' ? 'Germany' : t === 'USA' ? 'United States' : t;
+  const byTeam = new Map(ALL_TEAMS.map(t => [t, { t, years: new Map(), titles: [], finals: [] }]));
+  Object.entries(matchesData).forEach(([year, ms]) => ms.forEach(m => {
+    if (!(m.et || m.ft)) return;
+    [m.team1, m.team2].forEach(raw => {
+      const s = byTeam.get(canon(raw)); if (!s) return;
+      const rank = ROUND_RANK(m.round);
+      s.years.set(+year, Math.max(s.years.get(+year) || 0, rank));
+    });
+  }));
+  fallbackData.forEach(c => {
+    byTeam.get(canon(c.winner))?.titles.push(c.year);
+    byTeam.get(canon(c.winner))?.finals.push(c.year);
+    byTeam.get(canon(c.runnerUp))?.finals.push(c.year);
+  });
+  return [...byTeam.values()].map(s => {
+    const years = [...s.years.keys()].sort((a, b) => a - b);
+    const runnerUpYears = s.finals.filter(y => !s.titles.includes(y));
+    let best = '—';
+    if (s.titles.length) best = `Champions (${s.titles.join(', ')})`;
+    else if (runnerUpYears.length) best = `Runners-up (${runnerUpYears.join(', ')})`;
+    else if (years.length) {
+      const topYear = years.reduce((a, y) => (s.years.get(y) > s.years.get(a) ? y : a), years[0]);
+      best = topYear === 1950 && s.years.get(topYear) === 6 ? 'Final round' : FINISH_LABEL[s.years.get(topYear)];
+    }
+    return { t: s.t, editions: years.length, titles: s.titles.length, finals: s.finals.length,
+      firstYear: years[0], lastYear: years[years.length - 1], best };
+  });
+})();
 const TOTAL_MATCHES = Object.values(matchesData).flat().filter(m => m.ft || m.et).length;
 const eraStats = st => {
   const eds = st.editions; if (!eds.length) return {};
@@ -386,12 +422,17 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [category, setCategory] = useState('all');
   const [theme, setTheme] = useState('royal');
-  const [wordIdx, setWordIdx] = useState(0);
-  const ROTATING = ['legends', 'champions', 'goals', 'stories'];
-  useEffect(() => { const t = setInterval(() => setWordIdx(i => (i + 1) % ROTATING.length), 2200); return () => clearInterval(t); }, []);
+  // (Removed an unused 2.2s rotating-word timer: it re-rendered the whole
+  // app forever and made heavy pages like Teams repeatedly recompute.)
   const [tab, setTab] = useState('overview');
   const [teamSort, setTeamSort] = useState('titles');
   const [teamQuery, setTeamQuery] = useState('');
+  const teamRows = useMemo(() => TEAM_SUMMARIES
+    .filter(s => norm(s.t).includes(norm(teamQuery.trim())))
+    .sort((a, b) => teamSort === 'name' ? a.t.localeCompare(b.t)
+      : teamSort === 'editions' ? b.editions - a.editions || b.titles - a.titles
+      : b.titles - a.titles || b.finals - a.finals || b.editions - a.editions),
+  [teamQuery, teamSort]);
   const [route, setRoute] = useState(() => location.hash.replace(/^#/, '') || '/');
   useEffect(() => {
     const scrolls = {};
@@ -700,13 +741,7 @@ export default function App() {
           </section>
         )}
 
-        {page === 'home' && !routePlayer && !routeTeam && (!isHome && category === 'teams') && (() => {
-          const rows = ALL_TEAMS.map(t => ({ t, st: teamStats(t, cups.length ? cups : fallbackData) }))
-            .filter(({t}) => norm(t).includes(norm(teamQuery.trim())))
-            .sort((a,b) => teamSort==='name' ? a.t.localeCompare(b.t)
-              : teamSort==='editions' ? b.st.editions.length-a.st.editions.length || b.st.titles.length-a.st.titles.length
-              : b.st.titles.length-a.st.titles.length || b.st.finals.length-a.st.finals.length || b.st.editions.length-a.st.editions.length);
-          return (
+        {page === 'home' && !routePlayer && !routeTeam && (!isHome && category === 'teams') && (
           <section className="panel teams-panel single-section" id="section-teams">
             <h2><GradientText colors={['#ffd479','#f2620f','#ffd479']} animationSpeed={6}>Teams — every nation that has played at a World Cup</GradientText></h2>
             <p className="muted">{ALL_TEAMS.length} team entries including historical states — 84 nations under the successor convention (Russia including the Soviet Union, Czech Republic including Czechoslovakia, Serbia including Yugoslavia and Serbia and Montenegro, DR Congo including Zaire) — 1930 to 2026. Open any team for its full written and statistical history.</p>
@@ -719,16 +754,17 @@ export default function App() {
               </div>
             </div>
             <div className="teams-grid">
-              {rows.map(({t,st})=>(
-                <button key={t} className="team-card" onClick={()=>goTeam(t)}>
-                  <span className="team-card-head"><Flag team={t} /><strong>{t}</strong>
-                    {st.titles.length>0 && <span className="stars">{'★'.repeat(st.titles.length)}</span>}</span>
-                  <span className="team-card-meta">{st.editions.length} edition{st.editions.length===1?'':'s'} · {st.firstYear}–{st.lastYear}</span>
+              {teamRows.map(st=>(
+                <button key={st.t} className="team-card" onClick={()=>goTeam(st.t)}>
+                  <span className="team-card-head"><Flag team={st.t} /><strong>{st.t}</strong>
+                    {st.titles>0 && <span className="stars">{'★'.repeat(st.titles)}</span>}</span>
+                  <span className="team-card-meta">{st.editions} edition{st.editions===1?'':'s'} · {st.firstYear}–{st.lastYear}</span>
                   <span className="team-card-best">Best: {st.best}</span>
                 </button>))}
             </div>
-            {rows.length===0 && <p className="muted">No team found. Try another name.</p>}
-          </section>); })()}
+            {teamRows.length===0 && <p className="muted">No team found. Try another name.</p>}
+          </section>
+        )}
 
         {page === 'detail' && routeMatchId == null && selected && (
           <div className="detail-page">
