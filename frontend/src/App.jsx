@@ -486,7 +486,6 @@ export default function App() {
             {[['titles','Titles'],['scorers','Top Scorers'],['awards','Awards'],['finals','Finals'],['teams','Teams']].map(([id,label]) => (
               <button key={id} className={`home-nav-link${!isHome && category===id ? ' active' : ''}`} onClick={() => goSection(id)}>{label}</button>
             ))}
-            <a className="home-nav-link home-github" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
           </nav>
           {isHome && (
           <div className="search-wrap nav-search">
@@ -605,9 +604,9 @@ export default function App() {
 
         {page === 'home' && !routePlayer && !routeTeam && isHome && (<>
           <div className="section-head exact-head single-section" id="section-all"><h2>ALL WORLD CUPS</h2>
-            <p className="muted">{fallbackData.length} editions · 1930 — 2026</p></div>
+            <p className="muted">{fallbackData.length} editions · 2026 — 1930</p></div>
           <main className="grid single-grid">
-            {filtered.map((w, i) => (
+            {[...filtered].sort((a, b) => b.year - a.year).map((w, i) => (
               <button key={w.year} style={{ animationDelay: `${i * 40}ms` }}
                 className={'card' + (selected?.year === w.year ? ' active' : '')}
                 onClick={() => { setTab('overview'); go(`/world-cup/${w.year}`); }}>
