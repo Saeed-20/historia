@@ -1305,3 +1305,58 @@ th,td{padding:.6rem .75rem;text-align:left;vertical-align:top}
   .panel{padding:.8rem}
   .footer-grid{gap:1rem}
 }
+
+/* ===== Search dropdown / button / nav clipping fix 2026-12-20 =====
+   Saeed laptop screenshot: "ro" suggestions clipped to a sliver under the
+   hero, Start-the-journey text clipped, nav scrolled/crop­ped away.
+   Causes: .hero-cine{overflow:hidden} cut the absolutely-positioned
+   dropdown at the hero bottom edge (z-index cannot escape overflow),
+   .home-topnav was position:absolute so it scrolled off, and the
+   search-wrap (z4) could overlap the magnetic CTA row (copy z3). */
+
+/* Nav: sticky on every page (home + inner), always fully visible,
+   above hero/search/results; solid backdrop so text stays readable. */
+.site-topnav,.home-topnav{position:sticky;top:0;left:auto;right:auto;
+  z-index:300;background:rgba(5,4,2,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(246,196,83,.28)}
+.inner-topnav{position:sticky;top:0;z-index:300}
+/* Nav is in flow now, so hero copy no longer needs nav-clearance padding */
+.home-layout .hero-cine .hero-copy{padding-top:clamp(2rem,5vw,3.4rem)}
+.home-layout .hero-cine{min-height:calc(100dvh - 10rem)}
+
+/* Hero must not clip the search dropdown. The photo layer clips itself
+   (.hero-photo{overflow:hidden} + absolute inset:0 img/shade), so
+   overflow:visible here is safe and lets suggestions overlay the
+   section below. */
+.hero-cine,.home-layout .hero-cine{overflow:visible}
+.hero-cine .hero-carousel{overflow:hidden}
+.hero-cine .hero-shade{overflow:hidden}
+
+/* Search + suggestions: above hero, caption, results and strip */
+.hero-cine .search-wrap,.home-layout .hero-cine .search-wrap{
+  position:relative;z-index:200}
+.suggestions{position:absolute;inset-inline:0;top:calc(100% + .5rem);
+  z-index:210;max-height:min(24rem,70dvh);overflow-y:auto;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:#171208;opacity:1;border:1.5px solid var(--gold);
+  border-radius:.6rem;box-shadow:0 1.25rem 3rem rgba(0,0,0,.75)}
+.suggestion{min-height:3rem;padding:.6rem .9rem;line-height:1.3}
+.suggestion-name .player-photo{width:2.5rem;height:2.5rem;flex:0 0 auto}
+.search-results,.champions-strip,.single-section,.single-grid{
+  position:relative;z-index:1}
+
+/* CTA buttons: text fully visible, never overlapped by search row */
+.hero-cine .hero-copy{position:relative;z-index:5}
+.hero-cine .hero-ctas{position:relative;z-index:6;align-items:center;
+  padding-block:.4rem;margin-bottom:.9rem}
+.hero-cine .magnetic-btn{line-height:1.3;overflow:visible;
+  white-space:nowrap;padding:.95rem 1.9rem;min-height:3.5rem;
+  flex:0 1 auto;max-width:none}
+@media(max-width:30rem){ /* phone: nav wraps sticky, buttons side-by-side */
+  .home-layout .hero-cine .hero-copy{padding-top:1.4rem}
+  .home-layout .hero-cine{min-height:0}
+  .hero-cine .magnetic-btn{flex:1 1 0;white-space:normal;
+    padding:.7rem .6rem;min-height:2.9rem;line-height:1.25}
+  .suggestions{max-height:min(20rem,62dvh)}
+  .suggestion{padding:.55rem .65rem}
+}
