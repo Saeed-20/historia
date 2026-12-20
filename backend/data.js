@@ -3,7 +3,7 @@ const worldCups = [
   { year:1930, host:"Uruguay", winner:"Uruguay", runnerUp:"Argentina", finalScore:"4-2", topScorer:"Guillermo Stabile", topScorerGoals:8, playerOfTournament:null, bestGoalkeeper:null },
   { year:1934, host:"Italy", winner:"Italy", runnerUp:"Czechoslovakia", finalScore:"2-1 (aet)", topScorer:"Oldrich Nejedly", topScorerGoals:5, playerOfTournament:null, bestGoalkeeper:null },
   { year:1938, host:"France", winner:"Italy", runnerUp:"Hungary", finalScore:"4-2", topScorer:"Leonidas", topScorerGoals:7, playerOfTournament:null, bestGoalkeeper:null },
-  { year:1950, host:"Brazil", winner:"Uruguay", runnerUp:"Brazil", finalScore:"2-1", topScorer:"Ademir", topScorerGoals:8, playerOfTournament:null, bestGoalkeeper:null },
+  { year:1950, host:"Brazil", winner:"Uruguay", runnerUp:"Brazil", finalScore:"2-1", topScorer:"Ademir", topScorerGoals:9, playerOfTournament:null, bestGoalkeeper:null },
   { year:1954, host:"Switzerland", winner:"West Germany", runnerUp:"Hungary", finalScore:"3-2", topScorer:"Sandor Kocsis", topScorerGoals:11, playerOfTournament:null, bestGoalkeeper:null },
   { year:1958, host:"Sweden", winner:"Brazil", runnerUp:"Sweden", finalScore:"5-2", topScorer:"Just Fontaine", topScorerGoals:13, playerOfTournament:null, bestGoalkeeper:null },
   { year:1962, host:"Chile", winner:"Brazil", runnerUp:"Czechoslovakia", finalScore:"3-1", topScorer:"Garrincha, Vava, Leonel Sanchez, Florian Albert, Valentin Ivanov, Drazan Jerkovic", topScorerGoals:4, playerOfTournament:null, bestGoalkeeper:null },
@@ -18,10 +18,11 @@ const worldCups = [
   { year:1998, host:"France", winner:"France", runnerUp:"Brazil", finalScore:"3-0", topScorer:"Davor Suker", topScorerGoals:6, playerOfTournament:"Ronaldo", bestGoalkeeper:"Fabien Barthez" },
   { year:2002, host:"Korea / Japan", winner:"Brazil", runnerUp:"Germany", finalScore:"2-0", topScorer:"Ronaldo", topScorerGoals:8, playerOfTournament:"Oliver Kahn", bestGoalkeeper:"Oliver Kahn" },
   { year:2006, host:"Germany", winner:"Italy", runnerUp:"France", finalScore:"1-1 (5-3 pens)", topScorer:"Miroslav Klose", topScorerGoals:5, playerOfTournament:"Zinedine Zidane", bestGoalkeeper:"Gianluigi Buffon" },
-  { year:2010, host:"South Africa", winner:"Spain", runnerUp:"Netherlands", finalScore:"1-0 (aet)", topScorer:"Thomas Muller", topScorerGoals:5, playerOfTournament:"Diego Forlan", bestGoalkeeper:"Iker Casillas" },
+  { year:2010, host:"South Africa", winner:"Spain", runnerUp:"Netherlands", finalScore:"1-0 (aet)", topScorer:"Thomas Muller, David Villa, Wesley Sneijder, Diego Forlan", topScorerGoals:5, topScorerNote:"5 goals each · Golden Boot: Thomas Muller (more assists)", playerOfTournament:"Diego Forlan", bestGoalkeeper:"Iker Casillas" },
   { year:2014, host:"Brazil", winner:"Germany", runnerUp:"Argentina", finalScore:"1-0 (aet)", topScorer:"James Rodriguez", topScorerGoals:6, playerOfTournament:"Lionel Messi", bestGoalkeeper:"Manuel Neuer" },
   { year:2018, host:"Russia", winner:"France", runnerUp:"Croatia", finalScore:"4-2", topScorer:"Harry Kane", topScorerGoals:6, playerOfTournament:"Luka Modric", bestGoalkeeper:"Thibaut Courtois" },
   { year:2022, host:"Qatar", winner:"Argentina", runnerUp:"France", finalScore:"3-3 (4-2 pens)", topScorer:"Kylian Mbappe", topScorerGoals:8, playerOfTournament:"Lionel Messi", bestGoalkeeper:"Emiliano Martinez" },
+  { year:2026, host:"USA / Canada / Mexico", winner:"Spain", runnerUp:"Argentina", finalScore:"1-0 (aet)", topScorer:"Kylian Mbappe", topScorerGoals:10, playerOfTournament:"Rodri", bestGoalkeeper:"Unai Simon", youngPlayer:"Pau Cubarsi", thirdPlace:"England", thirdPlaceScore:"6-4 vs France" },
 ];
 const finalDetails = {
   "1930": {
@@ -155,6 +156,12 @@ const finalDetails = {
     "runnerUpScorers": "Mbappe (3)",
     "redCards": null,
     "summary": "An all-time classic: Argentina led 2-0, Mbappe dragged France back, Messi won it on penalties."
+  },
+  "2026": {
+    "winnerScorers": "Ferran Torres (106)",
+    "runnerUpScorers": "",
+    "redCards": null,
+    "summary": "Spain won their second World Cup, beating holders Argentina 1-0 after extra time at MetLife Stadium, Ferran Torres scoring in the 106th minute. The first 48-team World Cup, hosted by the United States, Canada and Mexico, saw England beat France 6-4 for third place, Kylian Mbappe win the Golden Boot with 10 goals to become the all-time World Cup top scorer on 22, Rodri take the Golden Ball and Unai Simon the Golden Glove. Spain conceded only one goal in the whole tournament."
   }
 };
 worldCups.forEach(w => Object.assign(w, finalDetails[w.year] || {}));
