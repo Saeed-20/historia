@@ -416,3 +416,64 @@ h1,h2,h3,.logo,.detail-year,.card-year,.final-score,.giant-wordmark{font-family:
   padding:.2rem .7rem;letter-spacing:.08em}
 @media(max-width:56rem){.hero-carousel{aspect-ratio:16/10}}
 @media(prefers-reduced-motion:reduce){.hero-carousel>img{transition:none}}
+
+/* Team & player history pages */
+.team-link,.player-link{cursor:pointer;border-bottom:2px solid transparent;transition:color .18s,border-color .18s}
+.team-link:hover,.player-link:hover{color:#f2620f;border-bottom-color:#f2620f}
+.team-link:focus-visible,.player-link:focus-visible{outline:2px solid #f2620f;outline-offset:2px}
+.year-link{background:none;border:0;padding:0;font:inherit;font-weight:800;color:inherit;cursor:pointer;border-bottom:2px solid #f2620f}
+.year-link:hover{color:#f2620f}
+.player-team{font-size:1.05rem;font-weight:700;margin:.2rem 0 .6rem}
+.award-highlight{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;background:#141310;color:#fff;
+  border-radius:.6rem;padding:.9rem 1.1rem;margin:.8rem 0}
+.award-highlight span{color:#f2620f;font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:.8rem}
+.award-highlight .year-link{color:#fff;margin-left:auto}
+.player-awards{margin-top:1.1rem}
+.player-awards h4{margin-bottom:.55rem}
+.award-chip{display:inline-flex;flex-direction:column;gap:.1rem;text-align:left;background:var(--soft);
+  border:1px solid var(--line);border-radius:.6rem;padding:.65rem .95rem;margin:0 .5rem .5rem 0;min-height:2.75rem;
+  transition:transform .2s,border-color .2s,box-shadow .2s}
+.award-chip:hover{transform:translateY(-.15rem);border-color:#f2620f;box-shadow:var(--shadow)}
+.award-chip span{color:var(--muted);font-size:.85rem}
+.team-hero .stars{font-size:1.4rem;margin-top:.4rem}
+.team-champ-img{object-fit:contain;filter:grayscale(1)}
+.champ-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.85rem}
+.champ-card{border:1px solid var(--line);border-radius:.6rem;overflow:hidden;background:#fff;padding:0;text-align:left;
+  transition:transform .22s,border-color .22s,box-shadow .22s}
+.champ-card:hover{transform:translateY(-.2rem);border-color:#f2620f;box-shadow:var(--shadow)}
+.champ-card img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.champ-card:hover img{filter:none}
+.champ-card span{display:block;padding:.55rem .8rem;font-weight:800;color:#f2620f}
+.team-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:clamp(.9rem,2.4vw,1.4rem)}
+
+/* Player pictures + search dropdown fix 2026-12-20 */
+.player-photo{width:2.6rem;height:2.6rem;border-radius:50%;object-fit:cover;object-position:center 20%;
+  border:2px solid #141310;flex:0 0 auto;background:#e9e2d2;vertical-align:middle}
+.player-initials{display:inline-flex;align-items:center;justify-content:center;background:#141310;color:#f2620f;
+  font-family:'Anton',Impact,sans-serif;font-size:.95rem;letter-spacing:.04em}
+.player-photo-lg{width:clamp(5.5rem,16vw,8rem);height:clamp(5.5rem,16vw,8rem);border-radius:2px;border-width:2px;
+  box-shadow:6px 6px 0 #f2620f;font-size:2.2rem}
+.player-head{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap;margin-bottom:.6rem}
+.award-name{display:inline-flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.suggestion-name{display:inline-flex;align-items:center;gap:.65rem;font-weight:700}
+.search-wrap{position:relative;z-index:60}
+.hero-animated .search-wrap{z-index:60}
+.suggestions{position:absolute;z-index:70;background:#fffdf7;opacity:1;max-height:min(22rem,60vh);overflow-y:auto;
+  inset-inline:0;width:100%;box-sizing:border-box}
+.suggestion{background:#fffdf7;opacity:1}
+.suggestion:hover{background:#fdeadd}
+@media(max-width:56rem){.suggestions{left:0;right:0;width:100%}.player-photo{width:2.3rem;height:2.3rem}}
+
+/* Player pictures v2 2026-12-20: face-centered photos, clean round crop, search avatars */
+.player-photo{border-radius:50%;object-fit:cover;object-position:center;border:2px solid #141310;
+  box-shadow:none;aspect-ratio:1/1}
+.player-photo-lg{border-radius:50%;box-shadow:5px 5px 0 #f2620f}
+.suggestion{flex-wrap:nowrap;text-align:left}
+.suggestion-name{flex:1 1 auto;min-width:0}
+.suggestion-name .player-photo{width:3rem;height:3rem}
+.suggestion .muted{flex:0 1 auto;text-align:right}
+@media(max-width:56rem){
+  .suggestion{gap:.6rem;padding:.55rem .7rem}
+  .suggestion-name .player-photo{width:2.75rem;height:2.75rem}
+  .suggestion .muted{font-size:.78rem}
+}
