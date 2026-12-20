@@ -543,7 +543,7 @@ export default function App() {
                   onClick={() => id === 'home' ? goHome() : goSection(id)}>
                   {active && (
                     <motion.span className="nav-pill" layoutId="historia-nav-pill" aria-hidden="true"
-                      transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34, mass: 0.7 }} />
+                      transition={reduceMotion ? { duration: 0 } : { type: 'tween', duration: 0.52, ease: [0.65, 0, 0.35, 1] }} />
                   )}
                   <span className="nav-label">{label}</span>
                 </button>
