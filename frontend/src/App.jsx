@@ -40,7 +40,7 @@ const FLAG_CODES = { Uruguay:'uy', Italy:'it', Brazil:'br', 'West Germany':'de',
   Iran:'ir', 'Saudi Arabia':'sa', Qatar:'qa', Egypt:'eg', Tunisia:'tn', Algeria:'dz', 'South Africa':'za',
   Bolivia:'bo', "Côte d'Ivoire":'ci', 'Ivory Coast':'ci', 'Czech Republic':'cz', USA:'us',
   'Bosnia-Herzegovina':'ba', 'Bosnia and Herzegovina':'ba', 'North Korea':'kp', 'Northern Ireland':'gb-nir',
-  'Republic of Ireland':'ie', 'New Zealand':'nz', 'Trinidad and Tobago':'tt', Angola:'ao', Bulgaria:'bg', China:'cn', 'Costa Rica':'cr', Cuba:'cu', 'Dutch East Indies':'id', 'East Germany':'de', 'El Salvador':'sv', Haiti:'ht', Honduras:'hn', Iceland:'is', Iraq:'iq', Israel:'il', Jamaica:'jm', Kuwait:'kw', Norway:'no', Panama:'pa', Romania:'ro', Slovakia:'sk', Slovenia:'si', Togo:'tg', 'United Arab Emirates':'ae', Zaire:'cd' };
+  'Republic of Ireland':'ie', 'New Zealand':'nz', 'Trinidad and Tobago':'tt', Angola:'ao', Bulgaria:'bg', China:'cn', 'Costa Rica':'cr', Cuba:'cu', 'Dutch East Indies':'id', 'East Germany':'de', 'El Salvador':'sv', Haiti:'ht', Honduras:'hn', Iceland:'is', Iraq:'iq', Israel:'il', Jamaica:'jm', Kuwait:'kw', Norway:'no', Panama:'pa', Romania:'ro', Slovakia:'sk', Slovenia:'si', Togo:'tg', 'United Arab Emirates':'ae', Zaire:'cd', 'Cape Verde':'cv', 'Curaçao':'cw', Jordan:'jo', Uzbekistan:'uz', 'DR Congo':'cd' };
 const Flag = ({ team }) => FLAG_CODES[team]
   ? <img className="flag-img" src={`${import.meta.env.BASE_URL}images/flags/${FLAG_CODES[team]}.png`} alt={`${team} flag`} loading="lazy" />
   : <span className="flag-img flag-fallback" aria-hidden="true">{team.split(' ').map(x=>x[0]).slice(0,2).join('')}</span>;
@@ -97,10 +97,11 @@ const ROUND_RANK = r => {
   if (/semi/i.test(r)) return 5;
   if (/quarter/i.test(r)) return 4;
   if (/round of 16/i.test(r)) return 3;
+  if (/round of 32/i.test(r)) return 2;
   if (/final round/i.test(r)) return 6;
-  return 2;
+  return 1;
 };
-const FINISH_LABEL = { 7: 'Final', 6: 'Third-place match', 5: 'Semi-finals', 4: 'Quarter-finals', 3: 'Round of 16', 2: 'Group stage', 1: 'Group stage' };
+const FINISH_LABEL = { 7: 'Final', 6: 'Third-place match', 5: 'Semi-finals', 4: 'Quarter-finals', 3: 'Round of 16', 2: 'Round of 32', 1: 'Group stage' };
 // Full World Cup record for a team, computed from every recorded match.
 const TEAM_ALIASES = { Germany:['Germany','West Germany'], 'West Germany':['Germany','West Germany'],
   'United States':['United States','USA'], USA:['United States','USA'] };
@@ -126,7 +127,7 @@ const teamStats = (team, cups) => {
   const cupOf = y => cups.find(c=>c.year===y) || fallbackData.find(c=>c.year===y);
   const editions = Object.values(years).sort((a,b)=>a.year-b.year).map(y=>{
     const c = cupOf(y.year);
-    const finish = names.includes(c?.winner) ? 'Champions' : names.includes(c?.runnerUp) ? 'Runners-up' : FINISH_LABEL[y.rank];
+    const finish = names.includes(c?.winner) ? 'Champions' : names.includes(c?.runnerUp) ? 'Runners-up' : (y.year === 1950 && y.rank === 6 ? 'Final round' : FINISH_LABEL[y.rank]);
     return { ...y, host:c?.host, finish };
   });
   const titles = editions.filter(e=>e.finish==='Champions');
@@ -139,7 +140,10 @@ const teamStats = (team, cups) => {
   Object.values(matchesData).flat().forEach(m=>{
     [[m.goals1,m.team1],[m.goals2,m.team2]].forEach(([gs,credited])=>{
       (gs||[]).forEach(g=>{ const own = g.owngoal ? (credited===m.team1?m.team2:m.team1) : credited;
-        if (names.includes(own) && !g.owngoal) scorers[g.name]=(scorers[g.name]||0)+1; });
+        if (names.includes(own) && !g.owngoal) { let nm = g.name;
+          if (!nm.includes(' ')) { const c = allPlayers.filter(x => x.name.split(' ').pop() === nm && names.includes(x.team.split(' / ')[0]));
+            if (c.length === 1) nm = c[0].name; }
+          scorers[nm]=(scorers[nm]||0)+1; } });
     });
   });
   return { team, P,W,D,L,GF,GA, editions, titles, finals, best,
@@ -155,6 +159,7 @@ const teamStats = (team, cups) => {
 // Dutch East Indies, Serbia and Montenegro) are listed as themselves.
 const ALL_TEAMS = [...new Set(Object.values(matchesData).flat().flatMap(m=>[m.team1,m.team2]))]
   .filter(t=>!['West Germany','USA'].includes(t)).sort();
+const TOTAL_MATCHES = Object.values(matchesData).flat().filter(m => m.ft || m.et).length;
 const eraStats = st => {
   const eds = st.editions; if (!eds.length) return {};
   const score = e => (e.finish==='Champions'?10:e.finish==='Runners-up'?7:e.rank) + e.W*0.4;
@@ -356,7 +361,7 @@ export default function App() {
 
   const titles = useMemo(() => {
     const t = {};
-    cups.forEach(w => { t[w.winner] = (t[w.winner] || 0) + 1; });
+    cups.forEach(w => { const k = w.winner === 'West Germany' ? 'Germany' : w.winner; t[k] = (t[k] || 0) + 1; });
     return Object.entries(t).map(([team, count]) => ({ team, count })).sort((a, b) => b.count - a.count);
   }, [cups]);
 
@@ -368,14 +373,15 @@ export default function App() {
           || b.goals - a.goals)
         .slice(0, 8)
     : [];
-  const foundTeams = q ? [...new Set([...cups.flatMap(w => [w.winner, w.runnerUp]), ...Object.values(matchesData).flat().flatMap(m=>[m.team1,m.team2])])]
+  const canonTeam = t => t === 'West Germany' ? 'Germany' : t === 'USA' ? 'United States' : t;
+  const foundTeams = q ? [...new Set([...cups.flatMap(w => [w.winner, w.runnerUp]), ...Object.values(matchesData).flat().flatMap(m=>[m.team1,m.team2])].map(canonTeam))]
     .filter(t => t.toLowerCase().includes(q))
     .map(team => ({
       team,
-      titles: cups.filter(w => w.winner === team).length,
-      finals: cups.filter(w => w.winner === team || w.runnerUp === team).length,
-      runnerUps: cups.filter(w => w.runnerUp === team).length,
-      winningYears: cups.filter(w => w.winner === team).map(w => w.year),
+      titles: cups.filter(w => canonTeam(w.winner) === team).length,
+      finals: cups.filter(w => canonTeam(w.winner) === team || canonTeam(w.runnerUp) === team).length,
+      runnerUps: cups.filter(w => canonTeam(w.runnerUp) === team).length,
+      winningYears: cups.filter(w => canonTeam(w.winner) === team).map(w => w.year),
     })) : [];
 
   const filtered = cups.filter(w =>
@@ -402,7 +408,7 @@ export default function App() {
     <div className="layout" data-theme={theme}>
       <aside className="sidebar">
         <div className="logo">Historia</div>
-        <p className="side-sub">World Cup History<br />1930 — 2022</p>
+        <p className="side-sub">World Cup History<br />1930 — 2026</p>
         <nav>
           {CATEGORIES.map(c => (
             <button key={c.id} className={category === c.id ? 'nav active' : 'nav'}
@@ -429,17 +435,17 @@ export default function App() {
         </div>
         {page === 'home' && !routePlayer && !routeTeam && (<>
         <header className="hero hero-animated">
-          <p className="hero-kicker">Football History Archive · 1930 — 2022</p>
+          <p className="hero-kicker">Football History Archive · 1930 — 2026</p>
           <BlurText text="HISTORIA" className="grunge-title" delay={80} animateBy="letters" />
           <h2 className="grunge-sub"><span className="orange-line" /> Every World Cup. Every <RotatingText texts={['legend.','champion.','goal.','story.']} rotationInterval={2200} /></h2>
           <p>The definitive chronicle of the greatest tournament on earth. Every final, every legend,
-            every goal and every match that changed football forever — 22 editions, 965 matches, {allPlayers.length.toLocaleString()} players.</p>
+            every goal and every match that changed football forever — {fallbackData.length} editions, {TOTAL_MATCHES.toLocaleString()} matches, {allPlayers.length.toLocaleString()} player records.</p>
           <div className="hero-ctas">
             <button className="cta-black" onClick={() => go('/world-cup/1930')}>Start the journey →</button>
             <button className="cta-link" onClick={() => go('/category/finals')}>View timeline ↗</button>
           </div>
           <div className="search-wrap">
-            <input className="search" placeholder="Search any player, team or year... e.g. Messi, 2022, Brazil"
+            <input className="search" placeholder="Search any player, team or year... e.g. Mbappe, 2026, Spain"
               value={search} onChange={e => { setSearch(e.target.value); setSelectedPlayer(null); setCategory('all'); }} />
             {suggestions.length > 0 && (
               <div className="suggestions">
@@ -455,10 +461,10 @@ export default function App() {
           </div>
           <HeroChampions cups={cups} go={go} />
           <div className="hero-stats">
-            <div><strong><CountUp to={22} duration={1.8} /></strong><span>World Cups</span></div>
-            <div><strong><CountUp to={965} duration={2.2} separator="," /></strong><span>Matches</span></div>
-            <div><strong><CountUp to={allPlayers.length} duration={2.6} separator="," /></strong><span>Players</span></div>
-            <div><strong><CountUp to={8} duration={1.4} /></strong><span>Champion teams</span></div>
+            <div><strong><CountUp to={fallbackData.length} duration={1.8} /></strong><span>World Cups</span></div>
+            <div><strong><CountUp to={TOTAL_MATCHES} duration={2.2} separator="," /></strong><span>Matches</span></div>
+            <div><strong><CountUp to={allPlayers.length} duration={2.6} separator="," /></strong><span>Player records</span></div>
+            <div><strong><CountUp to={titles.length || 8} duration={1.4} /></strong><span>Champion teams</span></div>
           </div>
         </header>
 
@@ -498,7 +504,8 @@ export default function App() {
               </div></Reveal>
 
               {(() => { const awards = fallbackData.flatMap(c=>[
-                  ...(norm(c.topScorer||'').split(', ').includes(norm(selectedPlayer.name)) ? [{label:'Golden Boot',year:c.year,detail:`${c.topScorerGoals} goals`}] : []),
+                  ...(norm(c.topScorer||'').split(', ').includes(norm(selectedPlayer.name)) ? [{label: c.topScorerNote && norm(c.topScorer.split(', ')[0]) !== norm(selectedPlayer.name) ? 'Joint top scorer' : 'Golden Boot',year:c.year,detail:`${c.topScorerGoals} goals`}] : []),
+                  ...(c.youngPlayer && norm(c.youngPlayer)===norm(selectedPlayer.name) ? [{label:'Young Player',year:c.year,detail:'Best young player'}] : []),
                   ...(c.playerOfTournament && norm(c.playerOfTournament)===norm(selectedPlayer.name) ? [{label:'Golden Ball',year:c.year,detail:'Player of the Tournament'}] : []),
                   ...(c.bestGoalkeeper && norm(c.bestGoalkeeper)===norm(selectedPlayer.name) ? [{label:'Golden Glove',year:c.year,detail:'Best Goalkeeper'}] : []),
                 ]);
@@ -576,7 +583,7 @@ export default function App() {
                 <span className="rank">{i + 1}</span>
                 <span className="row-main"><AwardNames names={w.topScorer} award="Golden Boot" year={w.year} /></span>
                 <span className="muted"><button className="year-link" onClick={() => { setTab('overview'); go(`/world-cup/${w.year}`); }}>{w.year}</button> · Champions: <TeamLink team={w.winner} /></span>
-                <strong>{w.topScorerGoals} goals</strong>
+                <strong>{w.topScorerGoals} goals{w.topScorerNote ? <span className="muted"> · {w.topScorerNote.split('· ')[1]}</span> : ''}</strong>
               </div>
             ))}
           </section>
@@ -613,6 +620,7 @@ export default function App() {
         {page === 'home' && !routePlayer && !routeTeam && category === 'finals' && (
           <section className="panel">
             <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>All Finals</GradientText></h2>
+            <p className="muted">1950 had no final: Uruguay beat Brazil in the decisive final-round match.</p>
             {cups.map(w => {
               const fm = finalMatchFor(w.year, w.winner, w.runnerUp);
               const openFinal = () => fm ? go(`/world-cup/${w.year}/match/${fm.id}`) : go(`/world-cup/${w.year}`);
@@ -624,7 +632,7 @@ export default function App() {
                 <span className="final-year">{w.year}</span>
                 <span className="final-main">
                   <MatchLine m={fm} teamA={w.winner} teamB={w.runnerUp} score={w.finalScore} />
-                  <span className="row-meta">Host: {w.host}</span>
+                  <span className="row-meta">Host: {w.host}{w.year === 1950 ? ' · Decisive final-round match, not a final' : ''}</span>
                 </span>
                 <span className="row-chevron" aria-hidden="true">›</span>
               </div>
@@ -642,7 +650,7 @@ export default function App() {
           return (
           <section className="panel teams-panel">
             <h2><GradientText colors={['#141310','#f2620f','#141310']} animationSpeed={6}>Teams — every nation that has played at a World Cup</GradientText></h2>
-            <p className="muted">{ALL_TEAMS.length} teams, 1930 to 2022. Open any team for its full written and statistical history.</p>
+            <p className="muted">{ALL_TEAMS.length} team entries including historical states — 84 nations under the successor convention (Russia including the Soviet Union, Czech Republic including Czechoslovakia, Serbia including Yugoslavia and Serbia and Montenegro, DR Congo including Zaire) — 1930 to 2026. Open any team for its full written and statistical history.</p>
             <div className="teams-controls">
               <input className="search teams-search" placeholder="Search teams... e.g. Brazil, Iceland, Yugoslavia"
                 value={teamQuery} onChange={e=>setTeamQuery(e.target.value)} />
@@ -672,28 +680,30 @@ export default function App() {
               <div>
                 <h2><TeamLink team={selected.winner} /></h2>
                 <p className="muted">FIFA World Cup {selected.year} · Host: {selected.host}</p>
-                <p className="dp-final">Final: <TeamLink team={selected.winner} /> {selected.finalScore} <TeamLink team={selected.runnerUp} /></p>
+                <p className="dp-final">{selected.year === 1950 ? 'Decisive final-round match' : 'Final'}: <TeamLink team={selected.winner} /> {selected.finalScore} <TeamLink team={selected.runnerUp} /></p>
               </div>
             </div>
             <div className="tabs">
-              {[['overview','Overview'],['matches','Matches'],['players','Players & Awards'],['final','Final']].map(([id,label]) => (
+              {[['overview','Overview'],['matches','Matches'],['players','Players & Awards'],['final',selected.year === 1950 ? 'Decisive Match' : 'Final']].map(([id,label]) => (
                 <button key={id} className={tab === id ? 'tab active' : 'tab'} onClick={() => setTab(id)}>{label}</button>
               ))}
             </div>
             <AnimatePresence mode="wait"><motion.div key={tab} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.32, ease: 'easeOut' }}>
-            {tab === 'overview' && (
+            {tab === 'overview' && (<>
+              {selected.summary && <p className="dp-summary">{selected.summary}</p>}
               <div className="facts">
                 <div className="fact"><span>Champions</span><strong><TeamLink team={selected.winner} /></strong><em>{selected.year}</em></div>
                 <div className="fact"><span>Runner-up</span><strong><TeamLink team={selected.runnerUp} /></strong><em>Final {selected.finalScore}</em></div>
                 <div className="fact"><span>Host</span><strong>{selected.host}</strong><em>FIFA World Cup</em></div>
-                <div className="fact"><span>Top Scorer</span><strong><AwardNames names={selected.topScorer} award="Golden Boot" year={selected.year} /></strong><em>{selected.topScorerGoals} goals</em></div>
+                <div className="fact"><span>Top Scorer</span><strong><AwardNames names={selected.topScorer} award="Golden Boot" year={selected.year} /></strong><em>{selected.topScorerNote || `${selected.topScorerGoals} goals`}</em></div>
+                {selected.thirdPlace && <div className="fact"><span>Third place</span><strong><TeamLink team={selected.thirdPlace} /></strong><em>{selected.thirdPlaceScore}</em></div>}
               </div>
-            )}
+            </>)}
 
             {tab === 'matches' && (
               <section className="panel">
                 <h2>All matches — {selected.year}</h2>
-                <p className="muted">{(matchesData[selected.year] || []).length} matches. Open any match for goal scorers with minutes, venue and date.</p>
+                <p className="muted">{(matchesData[selected.year] || []).filter(m => !m.walkover).length} matches played. Open any match for goal scorers with minutes, venue and date.</p>
                 {(matchesData[selected.year] || []).map((m, mi) => (
                   <motion.div className="match-row clickable" key={m.id} role="link" tabIndex={0}
                     aria-label={`${m.team1} ${scoreText(m)} ${m.team2}`}
@@ -706,7 +716,7 @@ export default function App() {
                     <span className="match-date">{m.date ? m.date.slice(5) : ''}</span>
                     <span className="match-main">
                       <MatchLine m={m} />
-                      <span className="row-meta">{m.group || m.round}{m.ground ? ` · ${m.ground}` : ''}</span>
+                      <span className="row-meta">{m.walkover ? 'Walkover — Austria withdrew, match not played and not counted' : `${m.group || m.round}${m.ground ? ` · ${m.ground}` : ''}`}</span>
                       {sortedGoals(m).length > 0 &&
                         <span className="match-goals">
                           {sortedGoals(m).map(g=>`${g.name} ${g.minute}'${g.penalty ? ' (pen)' : ''}${g.owngoal ? ' (OG)' : ''}`).join(' · ')}
@@ -719,9 +729,10 @@ export default function App() {
             )}
             {tab === 'players' && (
               <div className="facts">
-                <div className="fact"><span>Golden Boot</span><strong><AwardNames names={selected.topScorer} award="Golden Boot" year={selected.year} /></strong><em>{selected.topScorerGoals} goals</em></div>
+                <div className="fact"><span>Golden Boot</span><strong><AwardNames names={selected.topScorer} award="Golden Boot" year={selected.year} /></strong><em>{selected.topScorerNote || `${selected.topScorerGoals} goals`}</em></div>
                 <div className="fact"><span>Golden Ball</span><strong>{selected.playerOfTournament ? <AwardNames names={selected.playerOfTournament} award="Golden Ball" year={selected.year} /> : 'Award did not exist yet'}</strong><em>Player of the Tournament</em></div>
                 <div className="fact"><span>Golden Glove</span><strong>{selected.bestGoalkeeper ? <AwardNames names={selected.bestGoalkeeper} award="Golden Glove" year={selected.year} /> : 'Award did not exist yet'}</strong><em>Best Goalkeeper</em></div>
+                {selected.youngPlayer && <div className="fact"><span>Young Player</span><strong><AwardNames names={selected.youngPlayer} award="Young Player" year={selected.year} /></strong><em>Best young player</em></div>}
               </div>
             )}
             {tab === 'final' && (() => {
@@ -889,7 +900,7 @@ export default function App() {
           <div className="footer-grid">
             <div className="footer-brand">
               <div className="footer-logo">Historia</div>
-              <p>Every World Cup. Every Legend. One History. The complete archive of the FIFA World Cup, from Uruguay 1930 to Qatar 2022.</p>
+              <p>Every World Cup. Every Legend. One History. The complete archive of the FIFA World Cup, from Uruguay 1930 to USA, Canada and Mexico 2026.</p>
               <div className="made-by">Made by <strong>Saeed</strong></div>
             </div>
             <nav className="footer-col" aria-label="Explore">
@@ -900,10 +911,10 @@ export default function App() {
             </nav>
             <div className="footer-col">
               <h3>The Archive</h3>
-              <div className="footer-stat"><strong>22</strong><span>World Cup editions</span></div>
-              <div className="footer-stat"><strong>965</strong><span>Matches recorded</span></div>
-              <div className="footer-stat"><strong>{allPlayers.length.toLocaleString()}</strong><span>Players profiled</span></div>
-              <div className="footer-stat"><strong>1930 — 2022</strong><span>Years covered</span></div>
+              <div className="footer-stat"><strong>{fallbackData.length}</strong><span>World Cup editions</span></div>
+              <div className="footer-stat"><strong>{TOTAL_MATCHES.toLocaleString()}</strong><span>Matches played</span></div>
+              <div className="footer-stat"><strong>{allPlayers.length.toLocaleString()}</strong><span>Player records in archive</span></div>
+              <div className="footer-stat"><strong>1930 — 2026</strong><span>Years covered</span></div>
             </div>
             <div className="footer-col">
               <h3>Connect</h3>
@@ -925,7 +936,7 @@ export default function App() {
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} Historia. All rights reserved.</span>
-            <span>Football History Archive · 1930 — 2022</span>
+            <span>Football History Archive · 1930 — 2026</span>
           </div>
           <div className="giant-wordmark" aria-hidden="true">{"HISTORIA".split("").map((ch,i)=><span key={i} style={{animationDelay:`${i*60}ms`}}>{ch}</span>)}</div>
         </footer>
