@@ -927,10 +927,10 @@ img{max-width:100%}
 .site-topnav .home-nav-link:focus-visible{outline:2px solid #f6c453;outline-offset:2px}
 .site-topnav .home-button{border:0;padding:.42rem .72rem;background:transparent;color:#fff}
 .nav-search{order:3;flex:1 1 100%;position:relative;z-index:210;margin:0;width:100%;
-  transition:width .45s cubic-bezier(.22,1,.36,1),flex-basis .45s cubic-bezier(.22,1,.36,1),max-width .45s cubic-bezier(.22,1,.36,1)}
+  transition:width .45s cubic-bezier(.65,0,.35,1),flex-basis .45s cubic-bezier(.65,0,.35,1),max-width .45s cubic-bezier(.65,0,.35,1)}
 .nav-search .search{width:100%;min-height:2.6rem;padding:.55rem 1rem;font-size:16px;
   background:rgba(20,16,6,.9);color:#fff;border:1px solid rgba(246,196,83,.55);border-radius:999px;
-  transition:min-height .35s cubic-bezier(.22,1,.36,1),border-color .25s,box-shadow .25s,background .25s}
+  transition:min-height .35s cubic-bezier(.65,0,.35,1),border-color .25s,box-shadow .25s,background .25s}
 .nav-search:focus-within .search,.nav-search:has(.search:not(:placeholder-shown)) .search{
   border-color:#f6c453;box-shadow:0 0 0 3px rgba(246,196,83,.28),0 10px 30px rgba(0,0,0,.45);outline:none}
 /* Phone: search is already a full row; expand height on focus. */
@@ -998,6 +998,26 @@ img{max-width:100%}
 .footer-bottom{display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;justify-content:space-between}
 .giant-wordmark{width:100%;text-align:center;white-space:nowrap;overflow:hidden;font-size:clamp(2.6rem,11vw,9rem)}
 
+
+/* --- World Cup detail: tap pill glide tabs, phone 2x2 all visible --- */
+.detail-page{max-width:100%;overflow-x:clip}
+.detail-page .dp-hero,.detail-page .dp-summary{min-width:0;max-width:100%}
+.detail-page .dp-summary{padding-inline:.15rem;overflow-wrap:break-word}
+.detail-tabs{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.55rem;width:100%;max-width:100%;
+  overflow:visible;margin:1rem 0 1.2rem}
+.detail-tabs .detail-tab{position:relative;isolation:isolate;min-width:0;width:100%;height:100%;
+  min-height:3rem;padding:.7rem .55rem;white-space:normal;line-height:1.15;text-align:center;
+  background:transparent;color:#f7f1e3;border:1.5px solid var(--line-2);border-radius:2px;cursor:pointer;
+  transition:color .5s cubic-bezier(.65,0,.35,1),border-color .5s cubic-bezier(.65,0,.35,1),background-color .5s cubic-bezier(.65,0,.35,1)}
+.detail-tabs .detail-tab-pill{position:absolute;inset:0;z-index:-1;border-radius:2px;
+  background:linear-gradient(180deg,#ffd479,#e0aa3e);box-shadow:0 4px 18px rgba(224,170,62,.35);
+  will-change:transform;backface-visibility:hidden}
+.detail-tabs .detail-tab-label{position:relative;z-index:1}
+.detail-tabs .detail-tab.active{background:transparent;color:#171006;border-color:#e0aa3e;box-shadow:none}
+.detail-tabs .detail-tab:hover{background:rgba(246,196,83,.12);color:#f6c453;border-color:#e0aa3e}
+.detail-tabs .detail-tab.active:hover{background:transparent;color:#171006}
+.detail-tabs .detail-tab:focus-visible{outline:2px solid #f6c453;outline-offset:2px}
+
 /* --- sm >=640 tablet --- */
 @media(min-width:40rem){
   .site-topnav{padding:.8rem 1.6rem;gap:.6rem 1.2rem}
@@ -1018,6 +1038,8 @@ img{max-width:100%}
   .site-footer{padding-inline:1.6rem}
   .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr;
     grid-template-areas:"brand explore archive connect"}
+  .detail-tabs{display:flex;flex-wrap:nowrap}
+  .detail-tabs .detail-tab{flex:1 1 0;width:auto;padding:.8rem 1rem;white-space:nowrap}
 }
 /* --- lg >=1024 laptop: one nav row, search top-right --- */
 @media(min-width:64rem){
@@ -1039,7 +1061,7 @@ img{max-width:100%}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .site-topnav .home-nav-link .nav-pill{transition:none!important}
+  .site-topnav .home-nav-link .nav-pill,.detail-tabs .detail-tab-pill{transition:none!important}
   .magnetic-btn{transition:none!important}
   .nav-search,.nav-search .search{transition:none!important}
 }
