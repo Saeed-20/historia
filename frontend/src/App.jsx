@@ -317,19 +317,29 @@ const ScrambleText = ({ words }) => {
   return <span className="scramble-word" aria-label={words.join(', ')}>{display}</span>;
 };
 
-// Magnetic glow button: drifts toward cursor, springs back.
+// Magnetic glow button (ReactBits/Motion pattern): desktop fine-pointer
+// hover pulls the button toward the cursor; touch/phone stays normal.
 const MagneticButton = ({ className = '', onClick, children }) => {
   const reduce = useReducedMotion();
   const [t, setT] = useState({ x: 0, y: 0 });
+  const canPull = () => !reduce && typeof window !== 'undefined'
+    && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const onMove = (e) => {
-    if (reduce) return;
+    if (!canPull() || e.pointerType === 'touch') return;
     const r = e.currentTarget.getBoundingClientRect();
-    setT({ x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.35 });
+    const clamp = (v, max) => Math.max(-max, Math.min(max, v));
+    setT({
+      x: clamp((e.clientX - r.left - r.width / 2) * 0.28, 16),
+      y: clamp((e.clientY - r.top - r.height / 2) * 0.38, 11),
+    });
   };
   return (
-    <button type="button" className={`magnetic-btn ${className}`} onClick={onClick}
-      onMouseMove={onMove} onMouseLeave={() => setT({ x: 0, y: 0 })}
-      style={{ transform: `translate(${t.x}px, ${t.y}px)` }}>{children}</button>
+    <motion.button type="button" className={`magnetic-btn ${className}`} onClick={onClick}
+      onPointerMove={onMove} onPointerLeave={() => setT({ x: 0, y: 0 })}
+      animate={{ x: t.x, y: t.y }}
+      transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 18, mass: 0.6 }}>
+      {children}
+    </motion.button>
   );
 };
 
@@ -422,6 +432,7 @@ export default function App() {
   const [selected, setSelected] = useState(null);
   const [category, setCategory] = useState('all');
   const [theme, setTheme] = useState('royal');
+  const reduceMotion = useReducedMotion();
   // (Removed an unused 2.2s rotating-word timer: it re-rendered the whole
   // app forever and made heavy pages like Teams repeatedly recompute.)
   const [tab, setTab] = useState('overview');
@@ -523,10 +534,21 @@ export default function App() {
         <div className={`home-topnav site-topnav${isHome ? '' : ' inner-topnav'}`}>
           <button className="home-logo" onClick={goHome} aria-label="Historia home">HISTORIA</button>
           <nav className="home-nav" aria-label="Main">
-            <button className={`home-nav-link home-button${isHome ? ' active' : ''}`} onClick={goHome}>Home</button>
-            {[['titles','Titles'],['scorers','Top Scorers'],['awards','Awards'],['finals','Finals'],['teams','Teams']].map(([id,label]) => (
-              <button key={id} className={`home-nav-link${!isHome && category===id ? ' active' : ''}`} onClick={() => goSection(id)}>{label}</button>
-            ))}
+            {[['home','Home'],['titles','Titles'],['scorers','Top Scorers'],['awards','Awards'],['finals','Finals'],['teams','Teams']].map(([id,label]) => {
+              const activeNav = isHome ? 'home' : (routeParts[0] === 'category' ? routeParts[1] : null);
+              const active = activeNav === id;
+              return (
+                <button key={id} type="button" aria-current={active ? 'page' : undefined}
+                  className={`home-nav-link${id === 'home' ? ' home-button' : ''}${active ? ' active' : ''}`}
+                  onClick={() => id === 'home' ? goHome() : goSection(id)}>
+                  {active && (
+                    <motion.span className="nav-pill" layoutId="historia-nav-pill" aria-hidden="true"
+                      transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34, mass: 0.7 }} />
+                  )}
+                  <span className="nav-label">{label}</span>
+                </button>
+              );
+            })}
           </nav>
           {isHome && (
           <div className="search-wrap nav-search">
