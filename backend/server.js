@@ -1,7 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const worldCups = require('./data');
-const players = require('./allPlayers.json'); // every World Cup squad player, 1930-2022
+const players = require('./allPlayers.json'); // World Cup player records, 1930-2026
+const matchesData = require('./matches.json');
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
 const app = express();
@@ -30,7 +31,7 @@ app.get('/api/world-cups/:year', (req, res) => {
 // Stats: kis mulk ne kitni dafa jeeta
 app.get('/api/stats/titles', (req, res) => {
   const titles = {};
-  worldCups.forEach(w => { titles[w.winner] = (titles[w.winner] || 0) + 1; });
+  worldCups.forEach(w => { const k = w.winner === 'West Germany' ? 'Germany' : w.winner; titles[k] = (titles[k] || 0) + 1; });
   res.json(Object.entries(titles).map(([team, count]) => ({ team, count }))
     .sort((a, b) => b.count - a.count));
 });
