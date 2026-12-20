@@ -254,6 +254,68 @@ const ageNow = birthDate => {
 
 const IMG = (n) => `${import.meta.env.BASE_URL}images/${n}.jpg`;
 
+
+// Hero word scramble (hero only — scores never scramble).
+const ScrambleText = ({ words }) => {
+  const reduce = useReducedMotion();
+  const [display, setDisplay] = useState(words[0]);
+  useEffect(() => {
+    if (reduce) { setDisplay(words[0]); return; }
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let wi = 0, raf, timer;
+    const scrambleTo = (word) => {
+      let frame = 0;
+      const step = () => {
+        frame++;
+        const revealed = Math.floor(frame / 3);
+        setDisplay(word.split('').map((c, i) => i < revealed ? c : chars[Math.floor(Math.random() * chars.length)]).join(''));
+        if (revealed < word.length) raf = requestAnimationFrame(step);
+        else setDisplay(word);
+      };
+      raf = requestAnimationFrame(step);
+    };
+    scrambleTo(words[0]);
+    timer = setInterval(() => { wi = (wi + 1) % words.length; scrambleTo(words[wi]); }, 2800);
+    return () => { clearInterval(timer); cancelAnimationFrame(raf); };
+  }, [reduce]);
+  return <span className="scramble-word" aria-label={words.join(', ')}>{display}</span>;
+};
+
+// Magnetic glow button: drifts toward cursor, springs back.
+const MagneticButton = ({ className = '', onClick, children }) => {
+  const reduce = useReducedMotion();
+  const [t, setT] = useState({ x: 0, y: 0 });
+  const onMove = (e) => {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    setT({ x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.35 });
+  };
+  return (
+    <button type="button" className={`magnetic-btn ${className}`} onClick={onClick}
+      onMouseMove={onMove} onMouseLeave={() => setT({ x: 0, y: 0 })}
+      style={{ transform: `translate(${t.x}px, ${t.y}px)` }}>{children}</button>
+  );
+};
+
+// Horizontal scroll champions strip: every edition, newest first.
+const ChampionsStrip = ({ cups, go }) => {
+  const list = [...(cups.length ? cups : fallbackData)].sort((a, b) => b.year - a.year);
+  return (
+    <section className="champions-strip" aria-label="Champions by edition">
+      <h3 className="strip-title">Champions — scroll</h3>
+      <div className="strip-track">
+        {list.map(w => (
+          <button key={w.year} type="button" className="strip-card" onClick={() => go(`/world-cup/${w.year}`)}
+            aria-label={`${w.year} ${w.winner}, champions`}>
+            <img src={IMG(`champions/${w.year}`)} alt={`${w.winner}, champions ${w.year}`} loading="lazy" />
+            <span className="strip-label"><Flag team={w.winner} /> {w.year} {w.winner}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+};
+
 // Hero champions carousel: every edition's champion photo, shuffled order.
 const HeroChampions = ({ cups, go }) => {
   const reduce = useReducedMotion();
@@ -295,7 +357,7 @@ const HeroChampions = ({ cups, go }) => {
         initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduce ? 0 : 0.6, delay: reduce ? 0 : 0.25, ease: 'easeOut' }}
         onClick={() => go(`/world-cup/${year}`)}>
-        {cup.winner}, champions of {cup.host} {year}
+        <span className="hero-caption-main"><Flag team={cup.winner} /> {year} · {cup.winner}</span><span className="hero-caption-sub">Champions — {cup.host}</span>
       </motion.button>
       <motion.span key={`yr-${year}`} className="hero-year" aria-hidden="true"
         initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }}
@@ -434,18 +496,20 @@ export default function App() {
           <a className="pill-cta" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
         </div>
         {page === 'home' && !routePlayer && !routeTeam && (<>
-        <header className="hero hero-animated hero-split">
+        <header className="hero hero-animated hero-cine">
+          <HeroChampions cups={cups} go={go} />
+          <div className="hero-shade" aria-hidden="true" />
           <div className="hero-copy">
             <p className="hero-kicker">Football History Archive · 1930 — 2026</p>
-            <BlurText text="HISTORIA" className="grunge-title" delay={80} animateBy="letters" />
-            <h2 className="grunge-sub">Every World Cup. Every <RotatingText texts={['legend.','champion.','goal.','story.']} rotationInterval={2200} /></h2>
-            <p>{fallbackData.length} editions. {TOTAL_MATCHES.toLocaleString()} matches. Every champion, every legend, one archive.</p>
+            <h2 className="cine-every">Every</h2>
+            <h1 className="cine-scramble"><ScrambleText words={['CHAMPIONS', 'LEGENDS', 'GOALS', 'STORIES']} /></h1>
+            <p className="cine-brand">HISTORIA — 1930 to 2026</p>
+            <p className="cine-sub">{fallbackData.length} editions. {TOTAL_MATCHES.toLocaleString()} matches. {allPlayers.length.toLocaleString()} player records.<br />Search any player, team or year.</p>
             <div className="hero-ctas">
-              <button className="cta-black" onClick={() => go('/world-cup/1930')}>Start the journey</button>
-              <button className="cta-link" onClick={() => go('/category/finals')}>View timeline ↗</button>
+              <MagneticButton className="magnetic-gold" onClick={() => go('/world-cup/1930')}>Start the journey</MagneticButton>
+              <MagneticButton className="magnetic-ghost" onClick={() => go('/category/finals')}>View finals</MagneticButton>
             </div>
           </div>
-          <HeroChampions cups={cups} go={go} />
           <div className="search-wrap">
             <input className="search" placeholder="Search any player, team or year... e.g. Mbappe, 2026, Spain"
               value={search} onChange={e => { setSearch(e.target.value); setSelectedPlayer(null); setCategory('all'); }} />
@@ -469,7 +533,7 @@ export default function App() {
           </div>
         </header>
 
-        <ScrollVelocity texts={[cups.map(w => `${w.year} ${w.winner}`).join('  ✦  ') + '  ✦  ']} velocity={55} className="marquee" />
+        <ChampionsStrip cups={cups} go={go} />
         </>)}
 
         {routePlayer && selectedPlayer && (
