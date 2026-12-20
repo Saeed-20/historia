@@ -488,6 +488,24 @@ export default function App() {
             ))}
             <a className="home-nav-link home-github" href="https://github.com/Saeed-20/historia" target="_blank" rel="noreferrer">GitHub</a>
           </nav>
+          {isHome && (
+          <div className="search-wrap nav-search">
+            <input className="search" placeholder="Search player, team or year..."
+              aria-label="Search any player, team or year"
+              value={search} onChange={e => { setSearch(e.target.value); setSelectedPlayer(null); setCategory('all'); }} />
+            {suggestions.length > 0 && (
+              <div className="suggestions">
+                {suggestions.map(p => (
+                  <button key={p.name + p.years.join()} className="suggestion"
+                    onClick={() => go(`/player/${encodeURIComponent(p.name)}`)}>
+                    <span className="suggestion-name"><PlayerPhoto name={p.name} />{p.name}</span>
+                    <span className="muted">{p.team} · {p.years[0]}–{p.years[p.years.length - 1]} · {p.goals} goals</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          )}
         </div>
         {isHome && (<>
         <header className="hero hero-animated hero-cine">
@@ -503,21 +521,6 @@ export default function App() {
               <MagneticButton className="magnetic-gold" onClick={() => go('/world-cup/1930')}>Start the journey</MagneticButton>
               <MagneticButton className="magnetic-ghost" onClick={() => goSection('finals')}>View finals</MagneticButton>
             </div>
-          </div>
-          <div className="search-wrap">
-            <input className="search" placeholder="Search any player, team or year... e.g. Mbappe, 2026, Spain"
-              value={search} onChange={e => { setSearch(e.target.value); setSelectedPlayer(null); setCategory('all'); }} />
-            {suggestions.length > 0 && (
-              <div className="suggestions">
-                {suggestions.map(p => (
-                  <button key={p.name + p.years.join()} className="suggestion"
-                    onClick={() => go(`/player/${encodeURIComponent(p.name)}`)}>
-                    <span className="suggestion-name"><PlayerPhoto name={p.name} />{p.name}</span>
-                    <span className="muted">{p.team} · {p.years[0]}–{p.years[p.years.length - 1]} · {p.goals} goals</span>
-                  </button>
-                ))}
-              </div>
-            )}
           </div>
           <div className="hero-stats">
             <div><strong><CountUp to={fallbackData.length} duration={1.8} /></strong><span>World Cups</span></div>
@@ -582,7 +585,7 @@ export default function App() {
         {page === 'home' && !routePlayer && !routeTeam && q && !selectedPlayer && (
           <section className="panel search-results">
             <h2>Results for "{search}"</h2>
-            {suggestions.length > 0 && <p className="muted">Pick a player from the list under the search bar to see only their full record </p>}
+            {suggestions.length > 0 && <p className="muted">Pick a player from the search list at the top right to see only their full record </p>}
             {foundTeams.length === 0 && filtered.length === 0 && suggestions.length === 0 &&
               <p className="muted">No player, team or World Cup found. Try Messi, Ronaldo, Brazil, 2022...</p>}
             {foundTeams.map(t => (
