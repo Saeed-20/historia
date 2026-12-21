@@ -657,7 +657,10 @@ body{background:#0b0906;color:var(--text)}
 .card-badge{background:#000;color:var(--gold);border:1px solid var(--gold)}
 .card-year{color:var(--gold)}
 .card-winner{color:#fff}.card-host{color:var(--muted)}
-.row{border-bottom-color:var(--line);color:var(--text)}
+.row{border-bottom-color:var(--line);color:var(--text);background:transparent}
+button.row{width:100%;text-align:left;border-top:0;border-inline:0;font:inherit}
+button.row .muted{color:var(--muted)}
+button.row strong{color:#fff8ea}
 .row.clickable:hover,.final-row.clickable:hover,.match-row.clickable:hover{background:#211a10}
 .rank{color:var(--gold)}
 .bar{background:#332a18}.bar>div,.bar span{background:var(--gold)}
