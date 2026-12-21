@@ -528,10 +528,10 @@ export default function App() {
   const keepers = cups.filter(w => w.bestGoalkeeper);
 
   return (
-    <div className={`layout ${isHome ? 'home-layout' : 'inner-layout'}`} data-theme={theme}>
+    <div className={`layout min-h-dvh ${isHome ? 'home-layout' : 'inner-layout'}`} data-theme={theme}>
 
       <div className="main">
-        <div className={`home-topnav site-topnav${isHome ? '' : ' inner-topnav'}`}>
+        <div className={`home-topnav site-topnav sticky top-0 z-[200]${isHome ? '' : ' inner-topnav'}`}>
           <button className="home-logo" onClick={goHome} aria-label="Historia home">HISTORIA</button>
           <nav className="home-nav" aria-label="Main">
             {[['home','Home'],['titles','Titles'],['scorers','Top Scorers'],['awards','Awards'],['finals','Finals'],['teams','Teams']].map(([id,label]) => {
@@ -570,7 +570,7 @@ export default function App() {
           )}
         </div>
         {isHome && (<>
-        <header className="hero hero-animated hero-cine">
+        <header className="hero hero-animated hero-cine relative overflow-hidden">
           <HeroChampions cups={cups} go={go} />
           <div className="hero-shade" aria-hidden="true" />
           <div className="hero-copy">
@@ -668,7 +668,7 @@ export default function App() {
         {page === 'home' && !routePlayer && !routeTeam && isHome && (<>
           <div className="section-head exact-head single-section" id="section-all"><h2>ALL WORLD CUPS</h2>
             <p className="muted">{fallbackData.length} editions · 2026 — 1930</p></div>
-          <main className="grid single-grid">
+          <main className="grid single-grid gap-4 sm:gap-[1.4rem] grid-cols-[repeat(auto-fill,minmax(min(100%,10rem),1fr))] sm:grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] lg:grid-cols-[repeat(auto-fill,minmax(min(100%,15rem),1fr))]">
             {[...filtered].sort((a, b) => b.year - a.year).map((w, i) => (
               <button key={w.year} style={{ animationDelay: `${i * 40}ms` }}
                 className={'card' + (selected?.year === w.year ? ' active' : '')}
@@ -1020,7 +1020,7 @@ export default function App() {
             <button className="back" onClick={() => history.back()}>← Back</button>
           </div>); })()}
 
-        <footer className="site-footer">
+        <footer className="site-footer w-full">
           <div className="footer-grid">
             <div className="footer-brand">
               <div className="footer-logo">Historia</div>

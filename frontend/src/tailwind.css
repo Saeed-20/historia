@@ -1,0 +1,17 @@
+/* Tailwind CSS v4 — theme + utilities only.
+   Preflight is intentionally not imported: Historia already has its own
+   reset in style.css, and importing Preflight would change the approved
+   design. Utilities are used for layout/spacing in App.jsx; complex
+   component/animation CSS stays in style.css. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --color-historia-gold: #e0aa3e;
+  --color-historia-gold-light: #ffd479;
+  --color-historia-ink: #171006;
+  --color-historia-cream: #fff8ea;
+  --font-historia: "Plus Jakarta Sans", system-ui, sans-serif;
+  --breakpoint-sm: 40rem;
+  --breakpoint-lg: 64rem;
+}

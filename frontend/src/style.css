@@ -23,7 +23,7 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.12}
   margin-right:.35em;box-shadow:0 1px 4px rgba(0,0,0,.22);display:inline-block}
 
 /* Layout: fluid sidebar + content */
-.layout{display:grid;grid-template-columns:clamp(12.5rem,22vw,18rem) minmax(0,1fr);min-height:100dvh}
+.layout{display:grid;grid-template-columns:clamp(12.5rem,22vw,18rem) minmax(0,1fr)} /* min-height: Tailwind min-h-dvh */
 .main{padding:clamp(1rem,3.5vw,2.5rem);display:grid;gap:clamp(1rem,2.5vw,1.75rem);
   align-content:start;width:min(100%,74rem);margin-inline:auto}
 
@@ -80,7 +80,7 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;line-height:1.12}
 .panel{background:#fff;border:1px solid var(--line);border-radius:.75rem;box-shadow:var(--shadow);
   padding:clamp(1rem,2.6vw,1.75rem);animation:rise .4s var(--ease) both}
 .panel h2{font-size:clamp(1.2rem,2.4vw,1.5rem);margin-bottom:1rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:var(--gap)}
+.grid{display:grid} /* columns/gap: Tailwind utilities in App.jsx */
 .card{position:relative;overflow:hidden;text-align:left;background:#fff;color:var(--text);
   border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
   padding-bottom:1.1rem;display:grid;gap:.3rem;align-content:start;
@@ -729,7 +729,7 @@ body{background:#0b0906;color:var(--text)}
 @media(prefers-reduced-motion:reduce){.hero-split .hero-carousel::after{animation:none}}
 
 /* ===== Scramble + Magnetic + Champions Strip cinematic hero ===== */
-.hero-cine{position:relative;overflow:hidden;border:1px solid var(--line);background:#0b0906;min-height:min(88dvh,52rem);display:flex;flex-direction:column;justify-content:flex-end}
+.hero-cine{/* relative/overflow: Tailwind utilities */border:1px solid var(--line);background:#0b0906;min-height:min(88dvh,52rem);display:flex;flex-direction:column;justify-content:flex-end}
 .hero-cine .hero-carousel{position:absolute;inset:0;margin:0;width:100%;height:100%}
 .hero-cine .hero-carousel>img,.hero-cine .hero-carousel img:not(.flag-img){position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;filter:saturate(1.05) contrast(1.08)}
 .hero-cine .hero-preload{display:none}
@@ -908,7 +908,7 @@ html,body{overflow-x:clip;max-width:100%}
 img{max-width:100%}
 
 /* --- Top nav: sticky, solid, wraps cleanly (never clips) --- */
-.site-topnav{position:sticky;top:0;z-index:200;display:flex;flex-wrap:wrap;align-items:center;
+.site-topnav{display:flex; /* sticky/top/z: Tailwind utilities */flex-wrap:wrap;align-items:center;
   gap:.45rem .8rem;padding:.65rem 1rem;background:rgba(5,4,2,.97);
   border-bottom:1px solid rgba(246,196,83,.28)}
 .home-logo{order:1;font-size:1.35rem;line-height:1;flex:0 0 auto}
@@ -979,7 +979,7 @@ img{max-width:100%}
 
 /* --- Content grids: Bootstrap gutters, auto-fit --- */
 .home-layout .single-section,.home-layout .single-grid{margin-inline:1rem}
-.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,10rem),1fr));gap:1rem}
+/* .grid columns/gap migrated to Tailwind utilities */
 .panel{padding:1rem;overflow-x:auto}
 .final-row,.match-row{flex-wrap:wrap}
 
@@ -1035,7 +1035,7 @@ img{max-width:100%}
   .home-layout .hero-cine .hero-copy{padding:3rem 1.6rem 5rem}
   .home-layout .cine-scramble{font-size:clamp(3.6rem,9vw,5.5rem)}
   .home-layout .cine-every{font-size:2rem}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,13rem),1fr));gap:1.4rem}
+  /* .grid sm columns/gap: Tailwind sm: utilities */
   .home-layout .single-section,.home-layout .single-grid{margin-inline:1.6rem}
   .site-footer{padding-inline:1.6rem}
   .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr;
@@ -1056,7 +1056,7 @@ img{max-width:100%}
   .home-layout .hero-cine .hero-copy{padding:4rem clamp(1.6rem,4.4vw,3.5rem) 5.5rem}
   .home-layout .cine-scramble{font-size:clamp(5rem,8.5vw,7.6rem)}
   .home-layout .cine-every{font-size:2.9rem}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+  /* .grid lg columns: Tailwind lg: utility */
   .home-layout .single-section,.home-layout .single-grid{margin-inline:clamp(1.6rem,4vw,3.5rem)}
   .site-footer{padding-inline:clamp(1.6rem,4vw,3.5rem)}
   .panel{padding:1.6rem}
